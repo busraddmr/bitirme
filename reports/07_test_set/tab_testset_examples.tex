@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Her senaryodan bir örnek talep ve altın etiketleri.}
+\label{tab:testset_examples}
+\begin{tabular}{lp{6cm}lll}
+\toprule
+Senaryo & Talep (kısaltılmış) & Beklenen & Miktar / birim & Net ihtiyaç \\
+\midrule
+normal & Merhaba, üç adet hp 61 xl tri-color high yield ink talep ediyoruz. 12 … & recommendation & 3 / each & 1 \\
+missing\_field & Depoda birkaç paket avery notarial seals inkjet specialty labels 2 kal… & missing\_info & — / pack & — \\
+out\_of\_catalog & Selam, 2 adet klima lazım. Teslim: 8 aralık. & not\_in\_catalog & 2 / each & — \\
+ambiguous\_variant & Selam, 2 takım sharpie king size permanent marker chisel point 4/pack … & needs\_clarification & 2 / set & — \\
+stock\_sufficient & Merhaba, 3 kutu avery trueblock laser/inkjet file folder labels 2/3 ta… & no\_purchase\_needed & 3 / box & 0 \\
+past\_due\_date & Merhaba, 7 düzine staples recycled bond cash register/pos rolls 1-ply … & needs\_clarification & 7 / dozen & — \\
+multi\_item & Merhaba, aşağıdaki kalemlere ihtiyacımız var: - bir kt staples 2-pocke… & missing\_info & 1 / — & — \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize Çok kalemli örnekte son kalemin etiketi gösterilmiştir.}
+\end{table}

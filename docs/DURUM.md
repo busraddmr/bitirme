@@ -23,7 +23,8 @@
 | D – SQLite yükleme | Tamamlandı: 14.242 ürün, 227 tedarikçi, 34.720 sipariş kalemi; integrity ok, FK ihlali 0. C'ye B8 (yinelenen 19 kalem) eklendi. |
 | E – Sentetik stok | Tamamlandı: 1.651 stok kaydı (USAID 146, BR 1.505); kovalar zero 551 / partial 524 / sufficient 576; iki çalıştırma bayt bayt aynı. |
 | F – Tedarikçi kapsamı | Tamamlandı: USAID 184 üründen 84ünde (%45,7) ≥2 sıralanabilir tedarikçi, hepsinde teslim kaydı; 72 tedarikçinin 36sında <5 teslim kaydı (Wilson gerekçesi). BR 14.058 üründen 106 (%0,8). |
-| G–I | Bekliyor |
+| G – Test talepleri | Tamamlandı: 67 talep / 74 kalem, 18 dev; 13 metin kalıbı; katalog dışı ürünler aramayla kanıtlandı (out_of_catalog_evidence.json). Metinler taslak, Ravza yeniden yazacak. |
+| H–I | Bekliyor |
 
 ## Alınan kararlar
 1. **USAID verisi:** data.usaid.gov Şubat 2025'te kapandı. Dosya, resmî adresin Internet Archive kopyasından alındı (snapshot 2025-01-29). `data/raw/usaid.csv`: 10.324 × 33, sha256 `c9ca9530…a537`. Sütun başlıkları küçük harf. Lisans metadata'da iki türlü geçiyor (CC BY-ND 4.0 / CC-BY); provenance'a ikisi de yazılır. AmeriGEOSS datastore bağlantısı 404 veriyor; Kaggle kopyası kullanılmaz.

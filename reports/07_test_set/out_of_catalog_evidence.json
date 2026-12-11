@@ -1,0 +1,103 @@
+[
+  {
+    "domain": "br_office",
+    "text": "ergonomik ofis sandalyesi",
+    "patterns": {
+      "\\bchairs?\\b": 42
+    },
+    "rejected": true
+  },
+  {
+    "domain": "br_office",
+    "text": "projeksiyon cihazı",
+    "patterns": {
+      "\\bprojectors?\\b": 3
+    },
+    "rejected": true
+  },
+  {
+    "domain": "br_office",
+    "text": "klima",
+    "patterns": {
+      "\\bair\\s+condition": 0,
+      "\\bac\\s+unit": 0
+    }
+  },
+  {
+    "domain": "br_office",
+    "text": "su sebili",
+    "patterns": {
+      "\\bwater\\s+(?:cooler|dispenser)": 0
+    }
+  },
+  {
+    "domain": "br_office",
+    "text": "bekleme salonu kanepesi",
+    "patterns": {
+      "\\bsofas?\\b": 0,
+      "\\bcouch": 0
+    }
+  },
+  {
+    "domain": "br_office",
+    "text": "pencere perdesi",
+    "patterns": {
+      "\\bcurtains?\\b": 0,
+      "\\bdrapes?\\b": 0,
+      "\\bblinds?\\b": 1
+    },
+    "rejected": true
+  },
+  {
+    "domain": "br_office",
+    "text": "bulaşık makinesi",
+    "patterns": {
+      "\\bdishwash": 1
+    },
+    "rejected": true
+  },
+  {
+    "domain": "br_office",
+    "text": "televizyon",
+    "patterns": {
+      "\\btelevision": 0,
+      "\\btvs?\\b": 0
+    }
+  },
+  {
+    "domain": "br_office",
+    "text": "forklift",
+    "patterns": {
+      "\\bforklifts?\\b": 0
+    }
+  },
+  {
+    "domain": "usaid_health",
+    "text": "cerrahi maske",
+    "patterns": {
+      "\\bmasks?\\b": 0
+    }
+  },
+  {
+    "domain": "usaid_health",
+    "text": "tekerlekli sandalye",
+    "patterns": {
+      "\\bwheelchairs?\\b": 0
+    }
+  },
+  {
+    "domain": "usaid_health",
+    "text": "insülin kalemi",
+    "patterns": {
+      "\\binsulin\\b": 0
+    }
+  },
+  {
+    "domain": "br_office",
+    "text": "lobi için akvaryum",
+    "patterns": {
+      "\\baquariums?\\b": 0,
+      "\\bfish\\s+tank": 0
+    }
+  }
+]
