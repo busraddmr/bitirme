@@ -1,6 +1,6 @@
 \begin{table}[htbp]
 \centering
-\caption{Baton Rouge ofis malzemesi alt kümesi temizleme kuralları ve satır sayıları (B1–B7).}
+\caption{Baton Rouge ofis malzemesi alt kümesi temizleme kuralları ve satır sayıları (B1–B8).}
 \label{tab:cleaning_br}
 \begin{tabular}{llrrr}
 \toprule
@@ -12,9 +12,10 @@ B3 & Ofis malzemesi / yazıcı sarfı filtresi (emtia kodu; kod boşsa anahtar k
 B4 & Açıklamalar normalize edildi (HTML varlıkları, kâğıt boyutu, kısaltma sözlüğü, sayı-birim ayrımı); boş açıklama dışlandı & 24.593 & 24.593 & 22.954 \\
 B5 & Birimler kanonik birime eşlendi; eşlenemeyen 'unknown', boş birim NULL (satır korunur, katalog dışı) & 24.593 & 24.593 & 178 \\
 B6 & quantity <= 0 veya unit\_price < 0 dışlandı; ürün içi IQR dışı fiyatlar silinmeden işaretlendi & 24.593 & 24.593 & 0 \\
-B7 & Ürün kataloğu oluşturuldu (aynı name\_norm + base\_unit tek ürün) & 24.593 & 24.593 & 14.058 \\
+B8 & Aynı PO ve kalem numarasıyla yinelenen kalemlerden ilki tutuldu & 24.593 & 24.574 & 19 \\
+B7 & Ürün kataloğu oluşturuldu (aynı name\_norm + base\_unit tek ürün) & 24.574 & 24.574 & 14.058 \\
 \bottomrule
 \end{tabular}
 \par\vspace{0.3em}
-{\footnotesize Satır sayıları kalem (D) satırlarıdır. B4 ve B5'te etkilenen sayı değiştirilen veya işaretlenen satırları gösterir; B7 satırında ürün sayısı verilmiştir.}
+{\footnotesize Satır sayıları kalem (D) satırlarıdır. B4 ve B5'te etkilenen sayı değiştirilen veya işaretlenen satırları gösterir; B7 satırında ürün sayısı verilmiştir; B8 tekilleştirme katalog oluşturulmadan önce uygulanmıştır.}
 \end{table}

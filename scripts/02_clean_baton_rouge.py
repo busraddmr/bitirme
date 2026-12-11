@@ -238,6 +238,17 @@ def clean_br_dataframe(
     m["order_date"] = parse_br_date(m["order_date_raw"])
     m["supplier_name_norm"] = m["supplier_name_raw"].map(normalize_supplier_name)
     m["source_record_id"] = "BRO-L-" + m["po_number"].astype(str) + "-" + m["item_number"].astype(str)
+
+    # B8: Aynı PO + kalem numarasıyla birden çok kez gelen kalemler (kaynak kimliği tekil olmalı)
+    dup = m["source_record_id"].duplicated(keep="first")
+    content_cols = ["source_record_id", "name_raw", "quantity", "unit_price", "line_value", "supplier_name_raw"]
+    identical = m.duplicated(subset=content_cols, keep="first")
+    before = len(m)
+    summary["b8_duplicate_lines"] = int(dup.sum())
+    summary["b8_conflicting_duplicates"] = int((dup & ~identical).sum())
+    m = m[~dup].copy()
+    log_rule(log, "B8", "Aynı PO ve kalem numarasıyla yinelenen kalemlerden ilki tutuldu",
+             before, len(m), note=f"içerik_aynı={int((dup & identical).sum())}, içerik_farklı={summary['b8_conflicting_duplicates']}")
     m["in_catalog"] = catalogable.loc[m.index]
 
     # B7: Ürün kataloğu (name_norm + base_unit)
@@ -305,10 +316,10 @@ def main() -> int:
         df_log[["rule_id", "description", "rows_before", "rows_after", "affected"]].rename(columns={
             "rule_id": "Kural", "description": "Açıklama", "rows_before": "Önce", "rows_after": "Sonra", "affected": "Etkilenen"}),
         reports_dir / "tab_cleaning_br.tex",
-        caption="Baton Rouge ofis malzemesi alt kümesi temizleme kuralları ve satır sayıları (B1–B7).",
+        caption="Baton Rouge ofis malzemesi alt kümesi temizleme kuralları ve satır sayıları (B1–B8).",
         label="tab:cleaning_br",
         align="llrrr",
-        footnote="Satır sayıları kalem (D) satırlarıdır. B4 ve B5'te etkilenen sayı değiştirilen veya işaretlenen satırları gösterir; B7 satırında ürün sayısı verilmiştir.",
+        footnote="Satır sayıları kalem (D) satırlarıdır. B4 ve B5'te etkilenen sayı değiştirilen veya işaretlenen satırları gösterir; B7 satırında ürün sayısı verilmiştir; B8 tekilleştirme katalog oluşturulmadan önce uygulanmıştır.",
     )
 
     # tab_office_keywords.tex (eşleşme kaynağı | satır)

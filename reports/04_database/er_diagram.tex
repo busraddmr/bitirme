@@ -1,0 +1,24 @@
+% TedarIQ veri şeması – basit kutu-ok çizimi (TikZ; \usetikzlibrary{positioning} gerekir)
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  tbl/.style={draw, rounded corners=2pt, align=left, font=\footnotesize, inner sep=4pt, minimum width=3.4cm},
+  rel/.style={-latex, thick}]
+\node[tbl] (prod) {\textbf{products}\\ product\_id (PK)\\ domain, name\_norm\\ base\_unit, pack\_size};
+\node[tbl, right=2.2cm of prod] (ph) {\textbf{purchase\_history}\\ po\_line\_id (PK)\\ product\_id (FK)\\ supplier\_id (FK)\\ tarihler, miktar, fiyat};
+\node[tbl, right=2.2cm of ph] (sup) {\textbf{suppliers}\\ supplier\_id (PK)\\ supplier\_type\\ include\_in\_ranking};
+\node[tbl, below=1.4cm of prod] (inv) {\textbf{inventory}\\ inventory\_id (PK)\\ product\_id (FK)\\ on\_hand\_qty (sentetik)};
+\node[tbl, below=1.4cm of ph] (ri) {\textbf{request\_items}\\ (request\_id, item\_no) (PK)\\ gold\_product\_id (FK)\\ altın etiketler};
+\node[tbl, below=1.4cm of sup] (req) {\textbf{requests}\\ request\_id (PK)\\ raw\_text, scenario\_type};
+\node[tbl, above=1.0cm of ph] (etl) {\textbf{etl\_runs}\\ run\_id (PK), step, git\_commit};
+\draw[rel] (ph) -- node[above, font=\scriptsize]{product\_id} (prod);
+\draw[rel] (ph) -- node[above, font=\scriptsize]{supplier\_id} (sup);
+\draw[rel] (inv) -- node[left, font=\scriptsize]{product\_id} (prod);
+\draw[rel] (ri) -- node[above, font=\scriptsize]{request\_id} (req);
+\draw[rel] (ri) -- node[above, sloped, font=\scriptsize]{gold\_product\_id} (prod);
+\draw[rel, dashed] (prod) |- node[pos=0.75, above, font=\scriptsize]{created\_run\_id} (etl);
+\draw[rel, dashed] (sup) |- (etl);
+\end{tikzpicture}
+\caption{TedarIQ ortak veri şeması: beş ana tablo, talep kalemleri ve ETL çalıştırma kaydı.}
+\label{fig:er_diagram}
+\end{figure}

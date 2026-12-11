@@ -1,0 +1,62 @@
+erDiagram
+    products ||--o{ purchase_history : "product_id"
+    suppliers ||--o{ purchase_history : "supplier_id"
+    products ||--o{ inventory : "product_id"
+    requests ||--|{ request_items : "request_id"
+    products |o--o{ request_items : "gold_product_id"
+    etl_runs ||--o{ products : "created_run_id"
+    etl_runs ||--o{ suppliers : "created_run_id"
+    etl_runs ||--o{ purchase_history : "created_run_id"
+    etl_runs ||--o{ inventory : "created_run_id"
+    products {
+        TEXT product_id PK
+        TEXT domain
+        TEXT name_norm
+        TEXT base_unit
+        REAL pack_size
+        INTEGER is_synthetic
+    }
+    suppliers {
+        TEXT supplier_id PK
+        TEXT domain
+        TEXT name_norm
+        TEXT supplier_type
+        INTEGER include_in_ranking
+    }
+    purchase_history {
+        TEXT po_line_id PK
+        TEXT product_id FK
+        TEXT supplier_id FK
+        TEXT order_date
+        TEXT scheduled_delivery_date
+        TEXT actual_delivery_date
+        REAL quantity
+        REAL unit_price
+    }
+    inventory {
+        TEXT inventory_id PK
+        TEXT product_id FK
+        REAL on_hand_qty
+        REAL reserved_qty
+        TEXT generation_method
+    }
+    requests {
+        TEXT request_id PK
+        TEXT domain
+        TEXT raw_text
+        TEXT scenario_type
+        TEXT split
+    }
+    request_items {
+        TEXT request_id PK
+        INTEGER item_no PK
+        TEXT gold_product_id FK
+        REAL gold_quantity
+        TEXT gold_expected_outcome
+    }
+    etl_runs {
+        TEXT run_id PK
+        TEXT step
+        TEXT git_commit
+        TEXT input_sha256
+    }

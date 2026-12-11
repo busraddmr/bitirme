@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\centering
+\caption{Veri şemasındaki tablolar ve karşıladıkları gereksinimler.}
+\label{tab:schema_tables}
+\begin{tabular}{llll}
+\toprule
+Tablo & Amaç & İlgili gereksinim & Kaynak \\
+\midrule
+products & Ürün kataloğu; talep eşleştirmenin hedefi & FG3 & USAID, Baton Rouge \\
+suppliers & Tedarikçiler; dağıtım merkezi sıralama dışı & FG5 & USAID, Baton Rouge \\
+purchase\_history & Geçmiş sipariş kalemleri; fiyat, teslim süresi ve teslim durumu kanıtı & FG5, FOG1 & USAID, Baton Rouge \\
+inventory & Stok anlık görüntüsü & FG4 & Sentetik (gerçek siparişlerden türetilmiş) \\
+requests & Serbest metin satın alma talepleri & FG1–FG2 & Sentetik test seti \\
+request\_items & Talep kalemi başına altın etiketler & FG1–FG4 değerlendirmesi & Sentetik test seti \\
+etl\_runs & Veri hazırlama adımlarının çalıştırma kaydı & FOG2 & Betikler \\
+\bottomrule
+\end{tabular}
+\end{table}

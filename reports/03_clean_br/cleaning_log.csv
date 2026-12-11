@@ -5,4 +5,5 @@ B3,Ofis malzemesi / yazıcı sarfı filtresi (emtia kodu; kod boşsa anahtar kel
 B4,"Açıklamalar normalize edildi (HTML varlıkları, kâğıt boyutu, kısaltma sözlüğü, sayı-birim ayrımı); boş açıklama dışlandı",24593,24593,22954,"boş_açıklama=0, benzersiz_ham=15337, benzersiz_normalize=14009"
 B5,"Birimler kanonik birime eşlendi; eşlenemeyen 'unknown', boş birim NULL (satır korunur, katalog dışı)",24593,24593,178,"NULL=11, unknown=167"
 B6,quantity <= 0 veya unit_price < 0 dışlandı; ürün içi IQR dışı fiyatlar silinmeden işaretlendi,24593,24593,0,"geçersiz_miktar=0, negatif_fiyat=0, IQR_işaretli=597"
-B7,Ürün kataloğu oluşturuldu (aynı name_norm + base_unit tek ürün),24593,24593,14058,"katalog_satırı=24415, ürün=14058, ≥2 tedarikçili ürün=106"
+B8,Aynı PO ve kalem numarasıyla yinelenen kalemlerden ilki tutuldu,24593,24574,19,"içerik_aynı=19, içerik_farklı=0"
+B7,Ürün kataloğu oluşturuldu (aynı name_norm + base_unit tek ürün),24574,24574,14058,"katalog_satırı=24396, ürün=14058, ≥2 tedarikçili ürün=106"
