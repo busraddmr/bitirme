@@ -25,7 +25,7 @@
 | F – Tedarikçi kapsamı | Tamamlandı: USAID 184 üründen 84ünde (%45,7) ≥2 sıralanabilir tedarikçi, hepsinde teslim kaydı; 72 tedarikçinin 36sında <5 teslim kaydı (Wilson gerekçesi). BR 14.058 üründen 106 (%0,8). |
 | G – Test talepleri | Tamamlandı: 67 talep / 74 kalem, 18 dev; 13 metin kalıbı; katalog dışı ürünler aramayla kanıtlandı (out_of_catalog_evidence.json). Metinler taslak, Ravza yeniden yazacak. |
 | H – Birim test senaryoları | Tamamlandı: ihtiyaç 11, sıralama 8, onay 8, Wilson 6, RFQ 3 vaka; tests/test_fixtures_consistent.py bağımsız yeniden hesaplıyor. |
-| I – Testler ve tek komut | Sırada |
+| I – Testler ve tek komut | Tamamlandı: `scripts/run_all.py` A→H + pytest (72 test: 68 geçti, 4 Bitirme II iskeleti atlandı); yeniden çalıştırma commitli çıktıları değiştirmiyor. Dizin: `reports/00_index.md`. |
 
 ## Alınan kararlar
 1. **USAID verisi:** data.usaid.gov Şubat 2025'te kapandı. Dosya, resmî adresin Internet Archive kopyasından alındı (snapshot 2025-01-29). `data/raw/usaid.csv`: 10.324 × 33, sha256 `c9ca9530…a537`. Sütun başlıkları küçük harf. Lisans metadata'da iki türlü geçiyor (CC BY-ND 4.0 / CC-BY); provenance'a ikisi de yazılır. AmeriGEOSS datastore bağlantısı 404 veriyor; Kaggle kopyası kullanılmaz.
@@ -42,6 +42,12 @@
 8. **`insufficient_data`:** Yalnızca FG5 anlamında kullanılır (sıralanabilir tedarikçi yok). Stok kaydı olmayan test vakası `no_stock_record` olarak işaretlenir.
 9. **ONAY NOKTASI 2 (11.12.2026, kullanıcı kararı Claude'a bıraktı):** Ofis filtresi = emtia kodu `615`/`620`/`645` + `203`/`204`/`207` kodlarında yalnız toner/kartuş + kod boşsa kelime kalıpları (negatif liste ile). `600` (fotokopi kiralama/servis) dışarıda. `staple` kelimesi "Staples" markası yüzünden `stapler` kalıplarıyla değiştirildi. Kurallar `config/column_map.yaml` → `office_filter`.
 10. **Baton Rouge rolü:** Kalemlerin %78'i tek tedarikçiden (Staples); katalogda ≥2 tedarikçili ürün 106. Bu yüzden `br_office` FG1–FG3 (metin ve katalog eşleştirme) için kullanılır; tedarikçi sıralamasının ana alanı `usaid_health`'tir. Bulgu Aşama F'de sayılarla rapora yazılır.
+
+## Açık konular
+- GitHub: depo yok; kullanıcı private repo açıp adresini verecek, Claude push edecek.
+- Test talebi metinleri taslak (`text_status=draft`); Ravza yeniden yazacak, ardından çift etiketleme (kappa).
+- BR'de aynı şirketin iki adı ("staples" / "staples contract & commercial llc") ayrı tedarikçi; BR sıralamada kullanılmadığı için birleştirilmedi.
+- Literatür: GPT Deep Research prompt'u kullanıcıya verildi; sonuç gelince DOI'ler Crossref'ten doğrulanıp `kaynakca.bib`'e eklenecek.
 
 ## Rapor
 - Dosyalar `Desktop\bitirme` klasöründe: `rapor_iskelet.tex` (bölüm ↔ aşama haritası ve durum), `rapor_parcalari.tex` (hazır metin parçaları), `kaynakca.bib` (17 makale, DOI'leri Crossref'ten doğrulandı, ayrıca `usaid` ve `batonrouge` girdileri).
