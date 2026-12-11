@@ -1,4 +1,89 @@
-# Aşama A (ONAY NOKTASI 1) sonrası doldurulacak kaynak sütun eşlemeleri.
+# Kaynak sütun adı -> ortak şema eşlemesi (ONAY NOKTASI 1'de onaylandı)
 # USAID başlıkları Internet Archive kopyasında küçük harf olduğundan eşleme büyük/küçük harfe duyarsızdır.
-usaid_health: {}
-br_office: {}
+
+usaid_health:
+  case_insensitive: true
+  domain: "usaid_health"
+  source: "usaid"
+  id_prefix: "USA"
+  columns:
+    source_record_id: "id"
+    po_number: "po / so #"
+    order_date: "po sent to vendor date"
+    scheduled_delivery_date: "scheduled delivery date"
+    actual_delivery_date: "delivered to client date"
+    supplier_name_raw: "vendor"
+    fulfill_via: "fulfill via"
+    shipment_mode: "shipment mode"
+    country: "country"
+    category: "product group"
+    subcategory: "sub classification"
+    brand: "brand"
+    item_description: "item description"
+    molecule_test_type: "molecule/test type"
+    dosage: "dosage"
+    dosage_form: "dosage form"
+    pack_size: "unit of measure (per pack)"
+    quantity: "line item quantity"
+    line_value: "line item value"
+    unit_price: "pack price"
+    unit_constant: "pack"
+  rules:
+    distribution_center_vendor: "SCMS from RDC"
+    excluded_textual_columns:
+      - "weight (kilograms)"
+      - "freight cost (usd)"
+      - "line item insurance (usd)"
+
+br_office:
+  domain: "br_office"
+  source: "baton_rouge"
+  id_prefix: "BRO"
+  columns:
+    record_type: "RECORD TYPE"
+    po_number: "DOCUMENT NUMBER"
+    source_document_type: "SOURCE DOCUMENT TYPE"
+    document_description: "DOCUMENT DESCRIPTION"
+    order_date: "INPUT DATE"
+    supplier_name_raw: "VENDOR NAME 1"
+    vendor_class: "CLASS"
+    independent_contractor: "INDEPENDENT CONTRACTOR"
+    item_number: "ITEM NUMBER"
+    item_description: "ITEM DESCRIPTION"
+    quantity: "ITEM QUANTITY ORDERED"
+    unit: "ITEM UNIT OF MEASURE"
+    unit_price: "ITEM UNIT COST"
+    line_value: "ITEM TOTAL COST"
+    commodity_code: "COMMODITY CODE"
+    commodity_description: "COMMODITY DESCRIPTION"
+  delivery_columns:
+    scheduled_delivery_date: null
+    actual_delivery_date: null
+  fog4_exclusions:
+    class_equals: "SOLE"
+    independent_contractor_when_class_empty: "Y"
+  office_filter:
+    primary_commodity_prefixes: ["615", "620"]
+    candidate_commodity_prefixes: ["600", "645"]
+    keywords_fallback_only_when_commodity_code_empty: true
+  unit_map:
+    EACH: "each"
+    EA: "each"
+    BOX: "box"
+    BX: "box"
+    PACK: "pack"
+    PK: "pack"
+    PKG: "pack"
+    CASE: "case"
+    CS: "case"
+    CT: "carton"
+    CARTON: "carton"
+    RM: "ream"
+    REAM: "ream"
+    DZ: "dozen"
+    DOZEN: "dozen"
+    ST: "set"
+    SET: "set"
+    CARTRIDGE: "cartridge"
+    CART: "cartridge"
+  empty_unit_policy: "keep_null_and_report"

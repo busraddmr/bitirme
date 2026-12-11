@@ -16,16 +16,24 @@
 | Aşama | Durum |
 |---|---|
 | 0 – Veri indirme | Onaylandı ve commit'lendi (`br_current`, kesim `2026-10-16`). |
-| A – Profil | Sırada. Sonunda ONAY NOKTASI 1 var. |
-| B–I | Bekliyor |
+| A – Profil | Onaylandı ve commit'lendi (`config/column_map.yaml` yazıldı). |
+| B – USAID temizleme | Çalışıyor |
+| C – Baton Rouge temizleme | Sırada. B3 sonunda ONAY NOKTASI 2 var. |
+| D–I | Bekliyor |
 
 ## Alınan kararlar
 1. **USAID verisi:** data.usaid.gov Şubat 2025'te kapandı. Dosya, resmî adresin Internet Archive kopyasından alındı (snapshot 2025-01-29). `data/raw/usaid.csv`: 10.324 × 33, sha256 `c9ca9530…a537`. Sütun başlıkları küçük harf. Lisans metadata'da iki türlü geçiyor (CC BY-ND 4.0 / CC-BY); provenance'a ikisi de yazılır. AmeriGEOSS datastore bağlantısı 404 veriyor; Kaggle kopyası kullanılmaz.
 2. **FOG4, genişletilmiş liste:** Cinsiyet ve etnik kökenin yanında, aynı bilgiyi dolaylı taşıyan azınlık/kadın/gazi/engelli bayrakları da atılır: br_current'ta 12 sütun. br_legacy'de azınlık kodu, iletişim kişisi ve çalışan adları atılır: 8 sütun. Bu sütunların adları rapora ve ara dosyalara yazılmaz, yalnızca sayıları yazılır.
 3. **SOLE:** br_current'ta `VENDOR TYPE` değil, `CLASS` sütununda: 8.251 satır, 504 tedarikçi.
 4. **Baton Rouge kaynağı (ONAY NOKTASI 0'da onaylandı):** `br_source: "br_current"`, `br_snapshot_cutoff: "2026-10-16"` (`INPUT DATE` ≤ 16.10.2026). Sonuç 343.543 satır (H 92.720 / D 250.823), 4.033 tedarikçi; ara rapor ile fark +24 satır. `br_legacy` kullanılmıyor; `SOLE` dışlaması `CLASS == 'SOLE'` ile yapılacak.
-5. **Yuvarlama:** Sentetik stokta `round()` yerine `floor(x + 0.5)` kullanılır, çünkü `round(0.5) = 0` olur.
-6. **`insufficient_data`:** Yalnızca FG5 anlamında kullanılır (sıralanabilir tedarikçi yok). Stok kaydı olmayan test vakası `no_stock_record` olarak işaretlenir.
+5. **1. ara rapor sayıları bağlayıcı değil, referanstır:** Amaç ara rapora benzemek değil, doğru ve savunulabilir veridir; fark çıkarsa açıklanır.
+6. **Baton Rouge ofis filtresi ve FOG4 ek kuralları (ONAY NOKTASI 1 kararları):**
+   - Ofis filtresi (B3) `D` satırlarında `COMMODITY CODE` ilk 3 hanesi `615` veya `620` kuralına dayanır; `600` ve `645` aday olarak ONAY NOKTASI 2'de örneklere bakılarak değerlendirilecektir. `office_keywords` yalnızca `COMMODITY CODE` boş olan `D` satırlarında yedek olarak kullanılır.
+   - `SOLE` kesim öncesi `8.251` satır / `504` tedarikçi, `2026-10-16` kesimi sonrası `8.175` satır / `498` tedarikçidir.
+   - FOG4 ek kuralı: `CLASS == 'SOLE'` yanında `CLASS` boşken `INDEPENDENT CONTRACTOR == 'Y'` olan satırlar da (`2.792` satır) dışlanır; yalnızca sayı raporlanır.
+   - Birim eşlemesine `DZ/DOZEN -> dozen`, `RM -> ream`, `CT -> carton`, `ST -> set` eklendi; birimi boş `D` satırları (`7.396` satır) atılmaz, temizlemede `unit` `NULL` bırakılır ve sayısı raporlanır.
+7. **Yuvarlama:** Sentetik stokta `round()` yerine `floor(x + 0.5)` kullanılır, çünkü `round(0.5) = 0` olur.
+8. **`insufficient_data`:** Yalnızca FG5 anlamında kullanılır (sıralanabilir tedarikçi yok). Stok kaydı olmayan test vakası `no_stock_record` olarak işaretlenir.
 
 ## Rapor
 - Dosyalar `Desktop\bitirme` klasöründe: `rapor_iskelet.tex` (bölüm ↔ aşama haritası ve durum), `rapor_parcalari.tex` (hazır metin parçaları), `kaynakca.bib` (17 makale, DOI'leri Crossref'ten doğrulandı, ayrıca `usaid` ve `batonrouge` girdileri).
