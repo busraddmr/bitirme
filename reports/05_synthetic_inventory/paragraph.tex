@@ -1,0 +1,5 @@
+Açık veri setlerinde stok bilgisi bulunmadığından stok kayıtları, gerçek sipariş geçmişinden türetilen sentetik veri olarak üretilmiştir. Her ürün için gerçek sipariş satırlarındaki miktarların medyanı tipik sipariş miktarı ($q$) olarak alınmış, ürün kimliği ve sabit tohum değerinin SHA-256 özeti ile ürün sıfır, kısmi veya yeterli stok kovalarından birine atanmıştır. Eldeki stok miktarı
+\begin{equation}
+  s = \left\lfloor q \cdot k_b + 0{,}5 \right\rfloor, \qquad k_{\text{sıfır}} = 0,0,\; k_{\text{kısmi}} = 0,5,\; k_{\text{yeterli}} = 1,5
+\end{equation}
+bağıntısıyla hesaplanmıştır. Gerçek sipariş sayısı 3'ten az olan ürünlere stok kaydı üretilmemiştir. Sonuçta USAID alanında 146, Baton Rouge alanında 1.505 ürün için stok kaydı oluşmuştur. Yöntem deterministik olduğundan aynı tohum değeriyle yapılan her çalıştırma aynı stok tablosunu üretmektedir. Bu stok seviyeleri gerçek değildir; yalnız ihtiyaç analizinin farklı durumlarını sınamak amacıyla gerçek sipariş büyüklüğüne göre ölçeklenmiştir.

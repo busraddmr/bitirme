@@ -21,7 +21,8 @@
 | B – USAID temizleme | Tamamlandı ve commit'lendi: 10.324 satır korundu, 184 ürün, 73 tedarikçi; teslim dağılımı ara raporla aynı (%27,3 / %61,3 / %11,5), RDC hariç zamanında teslim %86,5. |
 | C – Baton Rouge temizleme | Tamamlandı (ONAY NOKTASI 2, Claude kararıyla): 24.593 ofis kalemi, 14.058 ürün, 154 tedarikçi; ≥2 tedarikçili ürün yalnız 106. |
 | D – SQLite yükleme | Tamamlandı: 14.242 ürün, 227 tedarikçi, 34.720 sipariş kalemi; integrity ok, FK ihlali 0. C'ye B8 (yinelenen 19 kalem) eklendi. |
-| E–I | Bekliyor |
+| E – Sentetik stok | Tamamlandı: 1.651 stok kaydı (USAID 146, BR 1.505); kovalar zero 551 / partial 524 / sufficient 576; iki çalıştırma bayt bayt aynı. |
+| F–I | Bekliyor |
 
 ## Alınan kararlar
 1. **USAID verisi:** data.usaid.gov Şubat 2025'te kapandı. Dosya, resmî adresin Internet Archive kopyasından alındı (snapshot 2025-01-29). `data/raw/usaid.csv`: 10.324 × 33, sha256 `c9ca9530…a537`. Sütun başlıkları küçük harf. Lisans metadata'da iki türlü geçiyor (CC BY-ND 4.0 / CC-BY); provenance'a ikisi de yazılır. AmeriGEOSS datastore bağlantısı 404 veriyor; Kaggle kopyası kullanılmaz.
