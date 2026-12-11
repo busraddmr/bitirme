@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{USAID SCMS veri seti temizleme kuralları ve satır sayıları (U1–U9).}
+\label{tab:cleaning_usaid}
+\begin{tabular}{llrrr}
+\toprule
+Kural & Açıklama & Önce & Sonra & Etkilenen \\
+\midrule
+U1/U2 & Tarih alanları ISO YYYY-MM-DD biçimine dönüştürüldü; metinsel değerler NULL yapıldı & 10.324 & 10.324 & 5.732 \\
+U3 & scheduled < order\_date veya actual < order\_date satırlarında order\_date NULL yapıldı (satır korundu) & 10.324 & 10.324 & 5 \\
+U4 & Birim tutarlılığı sağlandı: unit='pack', unit\_price=Pack Price, pack\_size=Unit of Measure (Per Pack) & 10.324 & 10.324 & 10.324 \\
+U5 & quantity <= 0 satırları dışlandı; Pack Price == 0 satırları korunup unit\_price NULL yapıldı & 10.324 & 10.324 & 18 \\
+U6 & Metinsel ağırlık, navlun ve sigorta sütunları kapsam dışı bırakıldı & 10.324 & 10.324 & 3 \\
+U7 & Ürün anahtarı (normalize Item Description + Dosage Form + pack\_size) ve attributes\_json oluşturuldu & 10.324 & 10.324 & 184 \\
+U8 & Tedarikçi adları normalize edildi; 'SCMS from RDC' distribution\_center / include\_in\_ranking=0 olarak işaretlendi & 10.324 & 10.324 & 5.404 \\
+U9 & Tam yinelenen satırlar dışlandı & 10.324 & 10.324 & 0 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize U1 satırında etkilenen sayı üç tarih sütunundaki toplam NULL dönüşümüdür (order\_date: 5.732); U5 sıfır fiyatlı 18 satırda yalnız unit\_price NULL yapılmıştır.}
+\end{table}

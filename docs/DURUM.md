@@ -4,6 +4,7 @@
 > Bu dosya her ONAY NOKTASI'ndan sonra güncellenir. Son güncelleme: 2026-12-11.
 
 ## Kim ne yapıyor
+- **11 Aralık 2026:** Gemini kotası 18 Aralık'a kadar doldu; Aşama B'den itibaren kodu Claude yazıyor ve çalıştırıyor.
 - **Gemini (Antigravity):** Kodu yazıyor ve çalıştırıyor. Görev tanımının tamamı `docs/vscode_prompt.md`'de.
 - **Claude (VS Code, Claude Code):** Her ONAY NOKTASI çıktısını denetliyor, raporu yazıyor.
 - **Kullanıcı:** Onay noktalarında karar veriyor; çıktıları iki ajan arasında taşıyor.
@@ -17,7 +18,7 @@
 |---|---|
 | 0 – Veri indirme | Onaylandı ve commit'lendi (`br_current`, kesim `2026-10-16`). |
 | A – Profil | Onaylandı ve commit'lendi (`config/column_map.yaml` yazıldı). |
-| B – USAID temizleme | Çalışıyor |
+| B – USAID temizleme | Tamamlandı ve commit'lendi: 10.324 satır korundu, 184 ürün, 73 tedarikçi; teslim dağılımı ara raporla aynı (%27,3 / %61,3 / %11,5), RDC hariç zamanında teslim %86,5. |
 | C – Baton Rouge temizleme | Sırada. B3 sonunda ONAY NOKTASI 2 var. |
 | D–I | Bekliyor |
 

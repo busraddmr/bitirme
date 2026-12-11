@@ -1,0 +1,9 @@
+rule_id,description,rows_before,rows_after,affected,note
+U1/U2,Tarih alanları ISO YYYY-MM-DD biçimine dönüştürüldü; metinsel değerler NULL yapıldı,10324,10324,5732,"order_date NULL=5732, scheduled NULL=0, actual NULL=0"
+U3,scheduled < order_date veya actual < order_date satırlarında order_date NULL yapıldı (satır korundu),10324,10324,5,"scheduled<order=4, actual<order=5"
+U4,"Birim tutarlılığı sağlandı: unit='pack', unit_price=Pack Price, pack_size=Unit of Measure (Per Pack)",10324,10324,10324,
+U5,quantity <= 0 satırları dışlandı; Pack Price == 0 satırları korunup unit_price NULL yapıldı,10324,10324,18,"dışlanan_miktar=0, sıfır_fiyat_NULL=18"
+U6,"Metinsel ağırlık, navlun ve sigorta sütunları kapsam dışı bırakıldı",10324,10324,3,"weight (kilograms), freight cost (usd), line item insurance (usd)"
+U7,Ürün anahtarı (normalize Item Description + Dosage Form + pack_size) ve attributes_json oluşturuldu,10324,10324,184,benzersiz_ürün=184
+U8,Tedarikçi adları normalize edildi; 'SCMS from RDC' distribution_center / include_in_ranking=0 olarak işaretlendi,10324,10324,5404,"benzersiz_tedarikçi=73, RDC_satır=5404"
+U9,Tam yinelenen satırlar dışlandı,10324,10324,0,"tam_yineleme=0, id_hariç_özdeş=4 (korundu)"
