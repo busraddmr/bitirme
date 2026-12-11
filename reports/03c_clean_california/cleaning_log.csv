@@ -1,0 +1,9 @@
+rule_id,description,rows_before,rows_after,affected,note
+CA1,"Tedarikçi nitelik, posta kodu ve konum sütunları okunurken atıldı",344504,344504,12,sütun sayısı
+CA2,"Yalnız mal alımları (IT Goods, NON-IT Goods) tutuldu; hizmet ve telekom alımları dışlandı",344504,264474,80030,
+CA3,"UNSPSC hizmet segmentleri (70+), UNSPSC kodu boş ve hizmet ifadeli kalemler dışlandı",264474,232007,32467,"{""service_segment"": 23723, ""no_unspsc"": 948, ""service_text"": 7796}"
+CA4,Kalem adları normalize edildi; boş/anlamsız adlar dışlandı,232007,231989,18,"benzersiz_ham=125038, benzersiz_normalize=109798"
+CA5,"Miktarı 0/boş, birim fiyatı 0/boş veya tedarikçisi boş satırlar dışlandı",231989,227989,4000,"{""bad_quantity"": 0, ""zero_or_bad_price"": 3978, ""no_supplier"": 22}"
+CA6,Ürün içi IQR dışı birim fiyatlar silinmeden işaretlendi,227989,227989,7282,
+CA7,"Aynı PO içinde tamamen aynı kalemler sayıldı, tutuldu",227989,227989,2367,
+CA8,Ürün kataloğu oluşturuldu (aynı name_norm + UNSPSC tek ürün),227989,227989,134426,"{""products"": 134426, ""suppliers"": 8181, ""products_with_2plus_suppliers"": 9594, ""products_with_3plus_suppliers"": 3844, ""lines_on_multi_supplier_products"": 72216}"

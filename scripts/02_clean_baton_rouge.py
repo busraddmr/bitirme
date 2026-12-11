@@ -117,8 +117,11 @@ def flag_iqr_outliers(df: pd.DataFrame, min_obs: int = 4) -> pd.Series:
     valid = df["unit_price"].notna() & df["base_unit"].notna()
     grp = df[valid].groupby(["name_norm", "base_unit"])["unit_price"]
     counts = grp.transform("size")
-    q1 = grp.transform(lambda x: x.quantile(0.25))
-    q3 = grp.transform(lambda x: x.quantile(0.75))
+    sub = df.loc[valid, ["name_norm", "base_unit"]]
+    qs = grp.quantile([0.25, 0.75]).unstack()
+    idx = pd.MultiIndex.from_frame(sub)
+    q1 = pd.Series(qs[0.25].reindex(idx).to_numpy(), index=sub.index)
+    q3 = pd.Series(qs[0.75].reindex(idx).to_numpy(), index=sub.index)
     iqr = q3 - q1
     price = df.loc[valid, "unit_price"]
     out = (counts >= min_obs) & ((price < q1 - 1.5 * iqr) | (price > q3 + 1.5 * iqr))
@@ -131,6 +134,7 @@ def clean_br_dataframe(
     *,
     col_cfg: dict[str, Any],
     abbrev_map: Optional[dict[str, str]] = None,
+    scope: str = "office",
 ) -> tuple[pd.DataFrame, pd.DataFrame, list[dict[str, Any]], dict[str, Any]]:
     log: list[dict[str, Any]] = []
     c = col_cfg["columns"]
@@ -186,18 +190,43 @@ def clean_br_dataframe(
              before, len(m),
              note=f"SOLE={summary['b1_sole_rows']}, sınıfı boş bağımsız yüklenici={summary['b1_indiv_rows']} (yalnız kalem satırları)")
 
-    # B3: Ofis malzemesi / yazıcı sarfı filtresi
-    m["desc_prepared"] = m["name_raw"].map(prepare_description)
+    # B3: Kapsam filtresi. office: ofis malzemesi / yazıcı sarfı; general: ofis dışı mal alımları (NIGP < 900)
+    uniq_desc = m["name_raw"].dropna().unique()
+    prep_map = {d: prepare_description(d) for d in uniq_desc}
+    m["desc_prepared"] = m["name_raw"].map(prep_map).fillna("")
     is_office, source = classify_office(m["desc_prepared"], m["commodity_code"], col_cfg["office_filter"])
-    m["office_match_source"] = source
     before = len(m)
+    if scope == "office":
+        m["office_match_source"] = source
+        keep_mask = is_office
+        rule_text = "Ofis malzemesi / yazıcı sarfı filtresi (emtia kodu; kod boşsa anahtar kelime) uygulandı"
+    elif scope == "general":
+        gcfg = col_cfg["general_filter"]
+        prefix = m["commodity_code"].astype("string").str.strip().str[:3]
+        num = pd.to_numeric(prefix, errors="coerce")
+        goods = num.notna() & (num <= gcfg["goods_max_prefix"]) & ~prefix.isin(gcfg["exclude_prefixes"])
+        service_re = re.compile(gcfg["service_regex"], re.IGNORECASE)
+        service_like = m["desc_prepared"].str.contains(service_re, na=False)
+        no_supplier = m["supplier_name_raw"].isna()
+        keep_mask = goods & ~is_office & ~service_like & ~no_supplier
+        summary["b3_general_excluded"] = {
+            "no_supplier_name": int((goods & ~is_office & ~service_like & no_supplier).sum()),
+            "office_lines": int(is_office.sum()),
+            "no_or_service_code": int((~goods & ~is_office).sum()),
+            "service_like_text": int((goods & ~is_office & service_like).sum()),
+        }
+        m["office_match_source"] = "nigp:" + prefix.fillna("")
+        source = m.loc[keep_mask, "office_match_source"]
+        rule_text = "Ofis dışı mal alımı filtresi: NIGP emtia kodu 900 altı (hizmet kodları hariç), ofis kalemleri, hizmet ifadeli açıklamalar ve tedarikçisi boş satırlar dışlandı"
+    else:
+        raise ValueError(f"bilinmeyen kapsam: {scope}")
     summary["b3_match_source_counts"] = {k: int(v) for k, v in source.value_counts().items()}
-    m = m[is_office].copy()
-    log_rule(log, "B3", "Ofis malzemesi / yazıcı sarfı filtresi (emtia kodu; kod boşsa anahtar kelime) uygulandı",
-             before, len(m))
+    m = m[keep_mask].copy()
+    log_rule(log, "B3", rule_text, before, len(m))
 
     # B4: Açıklama normalizasyonu (ham metin name_raw'da korunur)
-    m["name_norm"] = m["desc_prepared"].map(lambda x: normalize_product_text(x, abbrev_map=abbrev_map))
+    norm_map = {d: normalize_product_text(d, abbrev_map=abbrev_map) for d in m["desc_prepared"].unique()}
+    m["name_norm"] = m["desc_prepared"].map(norm_map)
     empty_name = m["name_norm"] == ""
     before = len(m)
     m = m[~empty_name].copy()
@@ -236,8 +265,10 @@ def clean_br_dataframe(
 
     # Ortak alanlar
     m["order_date"] = parse_br_date(m["order_date_raw"])
-    m["supplier_name_norm"] = m["supplier_name_raw"].map(normalize_supplier_name)
-    m["source_record_id"] = "BRO-L-" + m["po_number"].astype(str) + "-" + m["item_number"].astype(str)
+    sup_map = {v: normalize_supplier_name(v) for v in m["supplier_name_raw"].dropna().unique()}
+    m["supplier_name_norm"] = m["supplier_name_raw"].map(sup_map)
+    id_prefix = "BRO" if scope == "office" else "BRG"
+    m["source_record_id"] = f"{id_prefix}-L-" + m["po_number"].astype(str) + "-" + m["item_number"].astype(str)
 
     # B8: Aynı PO + kalem numarasıyla birden çok kez gelen kalemler (kaynak kimliği tekil olmalı)
     dup = m["source_record_id"].duplicated(keep="first")
@@ -264,7 +295,7 @@ def clean_br_dataframe(
         )
         .reset_index()
     )
-    catalog.insert(0, "product_key", [f"BRO-P-{i:06d}" for i in range(1, len(catalog) + 1)])
+    catalog.insert(0, "product_key", [f"{id_prefix}-P-{i:06d}" for i in range(1, len(catalog) + 1)])
     sup_per_prod = catalog["n_suppliers"]
     prod_per_sup = cat_src.groupby("supplier_name_norm")["name_norm"].nunique()
     summary["b7"] = {
@@ -291,7 +322,7 @@ def clean_br_dataframe(
     return clean, catalog, log, summary
 
 
-def main() -> int:
+def main_office() -> int:
     settings = load_yaml(ROOT / "config" / "settings.yaml")
     col_cfg = load_yaml(ROOT / "config" / "column_map.yaml")["br_office"]
     interim_dir = ROOT / settings["paths"]["interim_dir"]
@@ -411,6 +442,95 @@ def main() -> int:
     (reports_dir / "notes.md").write_text(notes, encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return 0
+
+
+def main_general() -> int:
+    """v2: ofis dışı mal alımları (br_general). Ofis çıktılarına dokunmaz."""
+    settings = load_yaml(ROOT / "config" / "settings.yaml")
+    col_cfg = load_yaml(ROOT / "config" / "column_map.yaml")["br_office"]
+    interim_dir = ROOT / settings["paths"]["interim_dir"]
+    reports_dir = ROOT / settings["paths"]["reports_dir"] / "03b_clean_br_general"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    raw_path = interim_dir / "br_raw.parquet"
+    raw = pd.read_parquet(raw_path)
+    abbrev = settings.get("abbreviations") or {}
+    clean, catalog, log, summary = clean_br_dataframe(raw, col_cfg=col_cfg, abbrev_map=abbrev, scope="general")
+    clean = clean.rename(columns={"office_match_source": "nigp_group"})
+    catalog = catalog.rename(columns={"match_source": "nigp_group"})
+    clean.to_parquet(interim_dir / "br_general_clean.parquet", index=False)
+    catalog.to_parquet(interim_dir / "br_general_catalog.parquet", index=False)
+    summary["generated_at_utc"] = utc_now_iso()
+    summary["input_sha256"] = compute_sha256(raw_path)
+    (interim_dir / "br_general_clean_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    df_log = pd.DataFrame(log)
+    df_log.to_csv(reports_dir / "cleaning_log.csv", index=False, encoding="utf-8")
+    write_latex_table(
+        df_log[["rule_id", "description", "rows_before", "rows_after", "affected"]].rename(columns={
+            "rule_id": "Kural", "description": "Açıklama", "rows_before": "Önce", "rows_after": "Sonra", "affected": "Etkilenen"}),
+        reports_dir / "tab_cleaning_br_general.tex",
+        caption="Baton Rouge ofis dışı mal alımları temizleme kuralları ve satır sayıları.",
+        label="tab:cleaning_br_general", align="llrrr",
+        footnote="Kurallar ofis alt kümesiyle aynıdır; yalnız B3 kapsam filtresi farklıdır.",
+    )
+    # NIGP grubu bazında özet
+    cat_src = clean[clean["in_catalog"]]
+    desc = cat_src.groupby("nigp_group")["commodity_description"].agg(lambda x: x.dropna().mode().iat[0] if x.notna().any() else "")
+    grp = cat_src.groupby("nigp_group").agg(lines=("source_record_id", "size"), suppliers=("supplier_name_norm", "nunique"),
+                                            products=("name_norm", "nunique"))
+    multi = catalog[catalog["n_suppliers"] >= 2].groupby("nigp_group").size()
+    grp["multi"] = multi.reindex(grp.index).fillna(0).astype(int)
+    grp["desc"] = desc
+    grp = grp.sort_values("lines", ascending=False)
+    grp.to_csv(reports_dir / "nigp_groups.csv", encoding="utf-8")
+    top = grp.head(15).reset_index()
+    top["nigp_group"] = top["nigp_group"].str.replace("nigp:", "", regex=False)
+    top["desc"] = top["desc"].str.slice(0, 45)
+    write_latex_table(
+        top[["nigp_group", "desc", "lines", "products", "suppliers", "multi"]].rename(columns={
+            "nigp_group": "NIGP", "desc": "Emtia açıklaması", "lines": "Kalem", "products": "Ürün",
+            "suppliers": "Tedarikçi", "multi": "En az 2 tedarikçili ürün"}),
+        reports_dir / "tab_br_general_groups.tex",
+        caption="Baton Rouge ofis dışı mal alımlarında en çok kalem içeren 15 emtia grubu.",
+        label="tab:br_general_groups", align="llrrrr",
+    )
+    b7 = summary["b7"]
+    ex = summary["b3_general_excluded"]
+    para = (
+        f"Ofis malzemesi alt kümesinde ürünlerin çok azının birden fazla tedarikçisi bulunduğundan, Baton Rouge verisinin "
+        f"ofis dışı mal alımları ayrı bir alan olarak ele alınmıştır. Aynı birleştirme, kişisel veri ve normalizasyon kuralları "
+        f"uygulanmış; NIGP emtia kodu 900 ve üzerinde olan hizmet kalemleri ile hizmet ifadesi taşıyan açıklamalar "
+        f"({format_tr_number(ex['no_or_service_code'] + ex['service_like_text'])} satır) dışlanmıştır. "
+        f"Elde edilen {format_tr_number(summary['rows_out'])} kalemden birimi eşlenebilen {format_tr_number(b7['catalog_lines'])} satır, "
+        f"{format_tr_number(b7['suppliers'])} tedarikçiye ait {format_tr_number(b7['products'])} ürünlük bir katalog oluşturmuş; "
+        f"bu ürünlerin {format_tr_number(b7['products_with_2plus_suppliers'])} tanesinin en az iki tedarikçisi bulunmaktadır.\n"
+    )
+    (reports_dir / "paragraph.tex").write_text(para, encoding="utf-8")
+    notes = f"""# Aşama C2 – Baton Rouge ofis dışı mal alımları (v2)
+
+- Komut: `.\\.venv\\Scripts\\python.exe scripts/02_clean_baton_rouge.py --scope general`
+- B3 dışlananlar: {json.dumps(ex, ensure_ascii=False)}
+- B5 birim: NULL {summary['b5_unit_null']}, unknown {summary['b5_unit_unknown']}; en sık eşlenemeyen: {json.dumps(summary['b5_unknown_unit_values'], ensure_ascii=False)}
+- B6: IQR işaretli {summary['b6_iqr_flagged']}; B8 yinelenen {summary['b8_duplicate_lines']}
+- B7: {json.dumps(b7, ensure_ascii=False)}
+- Grup tablosu: `nigp_groups.csv`
+"""
+    (reports_dir / "notes.md").write_text(notes, encoding="utf-8")
+    print(json.dumps({k: summary[k] for k in ("rows_out", "b3_general_excluded", "b5_unit_unknown", "b7")}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--scope", choices=["office", "general", "all"], default="all")
+    args = ap.parse_args()
+    rc = 0
+    if args.scope in ("office", "all"):
+        rc |= main_office()
+    if args.scope in ("general", "all"):
+        rc |= main_general()
+    return rc
 
 
 if __name__ == "__main__":

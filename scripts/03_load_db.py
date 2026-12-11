@@ -143,6 +143,94 @@ def build_br(b: pd.DataFrame, run_id: str) -> tuple[pd.DataFrame, pd.DataFrame, 
     return products, suppliers, ph, n_not_catalog
 
 
+def build_br_general(b: pd.DataFrame, run_id: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, int]:
+    """v2: BR ofis dışı mal alımları (br_general). Kategori = NIGP 3 haneli grup açıklaması."""
+    n_not_catalog = int((~b["in_catalog"]).sum())
+    b = b[b["in_catalog"]].copy()
+    pkey = ["name_norm", "base_unit"]
+    grp_desc = (b.groupby("nigp_group")["commodity_description"]
+                .agg(lambda x: x.dropna().mode().iat[0] if x.notna().any() else None))
+    b["category"] = b["nigp_group"].map(grp_desc)
+    prod = (b.sort_values("source_record_id").groupby(pkey, sort=True)
+            .agg(name_raw=("name_raw", "first"), category=("category", "first"),
+                 subcategory=("commodity_description", lambda s: s.dropna().iloc[0] if s.notna().any() else None),
+                 nigp=("nigp_group", "first"))
+            .reset_index())
+    prod["product_id"] = [f"BRG-P{i:06d}" for i in range(1, len(prod) + 1)]
+    products = pd.DataFrame({
+        "product_id": prod["product_id"], "domain": "br_general", "source": "baton_rouge",
+        "source_product_key": prod["name_raw"], "name_raw": prod["name_raw"], "name_norm": prod["name_norm"],
+        "category": prod["category"], "subcategory": prod["subcategory"], "brand": None,
+        "base_unit": prod["base_unit"], "pack_size": None,
+        "attributes_json": prod["nigp"].map(lambda g: json.dumps({"nigp3": g.replace("nigp:", "")})),
+        "is_synthetic": 0, "created_run_id": run_id,
+    })
+    sup = b.groupby("supplier_name_norm", sort=True).agg(name_raw=("supplier_name_raw", "first")).reset_index()
+    sup["supplier_id"] = [f"BRG-S{i:04d}" for i in range(1, len(sup) + 1)]
+    suppliers = pd.DataFrame({
+        "supplier_id": sup["supplier_id"], "domain": "br_general", "source": "baton_rouge",
+        "source_supplier_key": sup["name_raw"], "name_raw": sup["name_raw"], "name_norm": sup["supplier_name_norm"],
+        "supplier_type": "vendor", "include_in_ranking": 1, "exclusion_reason": None,
+        "is_synthetic": 0, "created_run_id": run_id,
+    })
+    x = b.merge(prod[pkey + ["product_id"]], on=pkey, how="left").merge(
+        sup[["supplier_name_norm", "supplier_id"]], on="supplier_name_norm", how="left")
+    ph = pd.DataFrame({
+        "po_line_id": x["source_record_id"], "domain": "br_general", "source": "baton_rouge",
+        "source_record_id": x["po_number"].astype(str) + "-" + x["item_number"].astype(str),
+        "po_number": x["po_number"].astype(str), "product_id": x["product_id"], "supplier_id": x["supplier_id"],
+        "order_date": x["order_date"], "scheduled_delivery_date": None, "actual_delivery_date": None,
+        "quantity": x["quantity"], "unit": x["base_unit"], "unit_price": x["unit_price"],
+        "line_value": x["line_value"].where(x["line_value"] >= 0, None),
+        "currency": "USD", "fulfill_via": None, "shipment_mode": None, "country": None,
+        "is_synthetic": 0, "created_run_id": run_id,
+    }).sort_values("po_line_id").reset_index(drop=True)
+    return products, suppliers, ph, n_not_catalog
+
+
+def build_ca(c: pd.DataFrame, run_id: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """v2: California mal alımları (ca_general). Ürün = name_norm + UNSPSC; tedarikçi = Supplier Code."""
+    pkey = ["name_norm", "unspsc"]
+    prod = (c.sort_values("source_record_id").groupby(pkey, sort=True)
+            .agg(name_raw=("name_raw", "first"), category=("segment_title", "first"),
+                 subcategory=("commodity_title", "first"), family=("family_title", "first"))
+            .reset_index())
+    prod["product_id"] = [f"CAG-P{i:06d}" for i in range(1, len(prod) + 1)]
+    products = pd.DataFrame({
+        "product_id": prod["product_id"], "domain": "ca_general", "source": "california",
+        "source_product_key": prod["unspsc"] + "|" + prod["name_raw"], "name_raw": prod["name_raw"],
+        "name_norm": prod["name_norm"], "category": prod["category"], "subcategory": prod["subcategory"],
+        "brand": None, "base_unit": "unit", "pack_size": None,
+        "attributes_json": [json.dumps({"unspsc": None if pd.isna(u) else str(u), "family": None if pd.isna(f) else f}, ensure_ascii=False) for u, f in zip(prod["unspsc"], prod["family"])],
+        "is_synthetic": 0, "created_run_id": run_id,
+    })
+    # Aynı normalize ada sahip farklı tedarikçi kodları tek tedarikçi sayılır (BR ile aynı kural)
+    sup = c.groupby("supplier_name_norm", sort=True).agg(name_raw=("supplier_name_raw", "first"),
+                                                          supplier_code=("supplier_code", "first")).reset_index()
+    sup = sup.rename(columns={"supplier_name_norm": "name_norm"})
+    sup["supplier_id"] = [f"CAG-S{i:05d}" for i in range(1, len(sup) + 1)]
+    suppliers = pd.DataFrame({
+        "supplier_id": sup["supplier_id"], "domain": "ca_general", "source": "california",
+        "source_supplier_key": sup["supplier_code"], "name_raw": sup["name_raw"], "name_norm": sup["name_norm"],
+        "supplier_type": "vendor", "include_in_ranking": 1, "exclusion_reason": None,
+        "is_synthetic": 0, "created_run_id": run_id,
+    })
+    x = c.merge(prod[pkey + ["product_id"]], on=pkey, how="left").merge(
+        sup[["name_norm", "supplier_id"]].rename(columns={"name_norm": "supplier_name_norm"}), on="supplier_name_norm", how="left")
+    ph = pd.DataFrame({
+        "po_line_id": x["source_record_id"], "domain": "ca_general", "source": "california",
+        "source_record_id": x["po_number"].astype(str) + "-" + x["po_seq"].astype(str),
+        "po_number": x["po_number"].astype(str), "product_id": x["product_id"], "supplier_id": x["supplier_id"],
+        "order_date": x["order_date"].dt.strftime("%Y-%m-%d").where(x["order_date"].notna(), None),
+        "scheduled_delivery_date": None, "actual_delivery_date": None,
+        "quantity": x["quantity"], "unit": "unit", "unit_price": x["unit_price"],
+        "line_value": x["line_value"].where(x["line_value"] >= 0, None),
+        "currency": "USD", "fulfill_via": None, "shipment_mode": None, "country": None,
+        "is_synthetic": 0, "created_run_id": run_id,
+    }).sort_values("po_line_id").reset_index(drop=True)
+    return products, suppliers, ph
+
+
 def insert(conn: sqlite3.Connection, table: str, df: pd.DataFrame) -> None:
     cols = list(df.columns)
     conn.executemany(
@@ -273,12 +361,25 @@ def main() -> int:
 
     up, us, uph = build_usaid(u, run_id)
     bp, bs, bph, br_not_catalog = build_br(b, run_id)
+    tables = [("products", up), ("products", bp), ("suppliers", us), ("suppliers", bs),
+              ("purchase_history", uph), ("purchase_history", bph)]
+    v2_rows, v2_params = 0, {}
+    # v2 alanları: ara dosya varsa yüklenir (yoksa v1 davranışı aynen korunur)
+    g_path, c_path = interim / "br_general_clean.parquet", interim / "ca_clean.parquet"
+    if g_path.exists():
+        gp, gs, gph, g_not = build_br_general(pd.read_parquet(g_path), run_id)
+        tables += [("products", gp), ("suppliers", gs), ("purchase_history", gph)]
+        v2_rows += len(gph); v2_params["br_general_lines_not_in_catalog"] = g_not
+        v2_params["br_general_clean"] = compute_sha256(g_path)
+    if c_path.exists():
+        cp, cs, cph = build_ca(pd.read_parquet(c_path), run_id)
+        tables += [("products", cp), ("suppliers", cs), ("purchase_history", cph)]
+        v2_rows += len(cph); v2_params["ca_clean"] = compute_sha256(c_path)
     with conn:
-        for tbl, df in (("products", up), ("products", bp), ("suppliers", us), ("suppliers", bs),
-                        ("purchase_history", uph), ("purchase_history", bph)):
+        for tbl, df in tables:
             insert(conn, tbl, df)
-    finish_run(conn, run_id, rows_out=len(uph) + len(bph),
-               params={"br_lines_not_in_catalog": br_not_catalog})
+    finish_run(conn, run_id, rows_out=len(uph) + len(bph) + v2_rows,
+               params={"br_lines_not_in_catalog": br_not_catalog, **v2_params})
 
     integrity = conn.execute("PRAGMA integrity_check").fetchone()[0]
     fk_errors = conn.execute("PRAGMA foreign_key_check").fetchall()

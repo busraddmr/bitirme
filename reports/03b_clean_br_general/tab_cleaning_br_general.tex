@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Baton Rouge ofis dışı mal alımları temizleme kuralları ve satır sayıları.}
+\label{tab:cleaning_br_general}
+\begin{tabular}{llrrr}
+\toprule
+Kural & Açıklama & Önce & Sonra & Etkilenen \\
+\midrule
+B2 & Kalem (D) satırları aynı PO numaralı başlık (H) satırıyla birleştirildi; eşleşmeyenler dışlandı & 250.823 & 250.823 & 0 \\
+B1 & Tek kişilik işletme kayıtları ve sınıfı boş bağımsız yüklenici kayıtları dışlandı (FOG4) & 250.823 & 243.285 & 7.538 \\
+B3 & Ofis dışı mal alımı filtresi: NIGP emtia kodu 900 altı (hizmet kodları hariç), ofis kalemleri, hizmet ifadeli açıklamalar ve tedarikçisi boş satırlar dışlandı & 243.285 & 129.142 & 114.143 \\
+B4 & Açıklamalar normalize edildi (HTML varlıkları, kâğıt boyutu, kısaltma sözlüğü, sayı-birim ayrımı); boş açıklama dışlandı & 129.142 & 129.142 & 102.505 \\
+B5 & Birimler kanonik birime eşlendi; eşlenemeyen 'unknown', boş birim NULL (satır korunur, katalog dışı) & 129.142 & 129.142 & 3.713 \\
+B6 & quantity <= 0 veya unit\_price < 0 dışlandı; ürün içi IQR dışı fiyatlar silinmeden işaretlendi & 129.142 & 129.140 & 2 \\
+B8 & Aynı PO ve kalem numarasıyla yinelenen kalemlerden ilki tutuldu & 129.140 & 129.039 & 101 \\
+B7 & Ürün kataloğu oluşturuldu (aynı name\_norm + base\_unit tek ürün) & 129.039 & 129.039 & 95.836 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize Kurallar ofis alt kümesiyle aynıdır; yalnız B3 kapsam filtresi farklıdır.}
+\end{table}

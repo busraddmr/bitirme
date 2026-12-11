@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{California satın alma verisi temizleme kuralları ve satır sayıları (CA1–CA8).}
+\label{tab:cleaning_ca}
+\begin{tabular}{llrrr}
+\toprule
+Kural & Açıklama & Önce & Sonra & Etkilenen \\
+\midrule
+CA1 & Tedarikçi nitelik, posta kodu ve konum sütunları okunurken atıldı & 344.504 & 344.504 & 12 \\
+CA2 & Yalnız mal alımları (IT Goods, NON-IT Goods) tutuldu; hizmet ve telekom alımları dışlandı & 344.504 & 264.474 & 80.030 \\
+CA3 & UNSPSC hizmet segmentleri (70+), UNSPSC kodu boş ve hizmet ifadeli kalemler dışlandı & 264.474 & 232.007 & 32.467 \\
+CA4 & Kalem adları normalize edildi; boş/anlamsız adlar dışlandı & 232.007 & 231.989 & 18 \\
+CA5 & Miktarı 0/boş, birim fiyatı 0/boş veya tedarikçisi boş satırlar dışlandı & 231.989 & 227.989 & 4.000 \\
+CA6 & Ürün içi IQR dışı birim fiyatlar silinmeden işaretlendi & 227.989 & 227.989 & 7.282 \\
+CA7 & Aynı PO içinde tamamen aynı kalemler sayıldı, tutuldu & 227.989 & 227.989 & 2.367 \\
+CA8 & Ürün kataloğu oluşturuldu (aynı name\_norm + UNSPSC tek ürün) & 227.989 & 227.989 & 134.426 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize CA1 satırında atılan sütun sayısı, CA6 ve CA7'de işaretlenen satır, CA8'de ürün sayısı verilmiştir.}
+\end{table}

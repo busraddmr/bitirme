@@ -63,3 +63,22 @@ sources:
       - "VENDOR CONTACT EXTENSION"
       - "INPUT BY"
       - "PURCHASING AGENT"
+
+  ca_po:
+    # v2 (11.12.2026): üçüncü veri seti; ofis dışı ve sağlık dahil geniş mal kataloğu, çok tedarikçili ürün.
+    title: "State of California – Purchase Order Data 2012-2015 (DGS SCPRS extract)"
+    portal: "data.ca.gov"
+    ckan_id: "purchase-order-data"
+    mode: "download"
+    urls:
+      - "https://publish.data.ca.gov/dataset/ae343670-f827-4bc8-9d44-2af937d60190/resource/bb82edc5-9c78-44e2-8947-68ece26197c5/download/purchase-order-data-2012-2015-.csv"
+    expected_sha256: "45aa37a683e308c17c28c2edaadf08692be18ed17131afe8edf2e701abc6c9b5"
+    expected_rows: 344504
+    target_file: "data/raw/ca_po_2012_2015.csv"
+    catalog_url: "https://catalog.data.gov/dataset/purchase-order-data"
+    licenses:
+      - "Lisans belirtilmemiş (data.ca.gov açık veri portalı)"
+    sensitive_columns:
+      - "Supplier Qualifications"   # SB/DVBE gibi sahiplik nitelikleri (engelli gazi vb.) – okunurken atılır
+      - "Supplier Zip Code"
+      - "Location"

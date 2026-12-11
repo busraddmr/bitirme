@@ -174,21 +174,76 @@ def test_rfq_cases() -> None:
     assert q3["rfq_supplier_id"] != q3["selected_supplier_id"] and cases["Q03"]["expected_error"] == "supplier_not_selected"
 
 
-# ------------------------------------------------------------------ modül iskeletleri
-SKIP = pytest.mark.skip(reason="İP7 – Bitirme II'de modül yazılınca açılacak")
+# ------------------------------------------------------------------ modüller (İP7)
+from tedariq.core import approval as APR, need as NEED, ranking as RNK, rfq as RFQ  # noqa: E402
 
 
-@SKIP
-def test_need_module_against_fixtures() -> None: ...
+@pytest.mark.parametrize("case", load("need_cases.yaml"), ids=lambda c: c["id"])
+def test_need_module_against_fixtures(case) -> None:
+    if case.get("expected_error") == "unit_mismatch":
+        with pytest.raises(NEED.UnitMismatch):
+            NEED.compute_need(case["requested_qty"], case["unit"], case["inventory"])
+        return
+    out = NEED.compute_need(case["requested_qty"], case["unit"], case["inventory"])
+    assert out.status == case["expected_status"]
+    if "expected_net_need" in case:
+        assert out.available_qty == pytest.approx(case["expected_available_qty"])
+        assert out.net_need == pytest.approx(case["expected_net_need"])
 
 
-@SKIP
-def test_ranking_module_against_fixtures() -> None: ...
+@pytest.mark.parametrize("case", load("ranking_cases.yaml"), ids=lambda c: c["id"])
+def test_ranking_module_against_fixtures(case) -> None:
+    cands = [RNK.Candidate(id=s["id"], price=s.get("price"), lead_time=s.get("lead_time"),
+                           on_time_rate=s.get("on_time_rate"), include_in_ranking=s.get("include_in_ranking", True),
+                           exclusion_reason=s.get("exclusion_reason")) for s in case["suppliers"]]
+    if case.get("expected_error") == "weights_must_sum_to_one":
+        with pytest.raises(RNK.WeightsError):
+            RNK.rank_weighted_sum(cands, case["weights"])
+        return
+    out = RNK.rank_weighted_sum(cands, case["weights"])
+    assert [r.id for r in out.ranked] == case["expected_order"]
+    for r in out.ranked:
+        assert r.total == pytest.approx(case["expected_totals"][r.id], abs=1e-3)
+        for crit, v in case["expected_scores"][r.id].items():
+            assert r.scores[crit] == pytest.approx(v, abs=1e-3)
+        assert set(r.scores) == set(case["expected_scores"][r.id])
+    assert out.missing_criteria == case["expected_missing_criteria"]
+    assert out.excluded == case["expected_excluded"]
+    for crit, w in case["effective_weights"].items():
+        assert out.effective_weights[crit] == pytest.approx(w, abs=1e-3)
 
 
-@SKIP
-def test_approval_module_against_fixtures() -> None: ...
+@pytest.mark.parametrize("case", load("approval_cases.yaml"), ids=lambda c: c["id"])
+def test_approval_module_against_fixtures(case) -> None:
+    out = APR.assess(case["policy"], case["net_need"], case["first_supplier_mean_unit_price"],
+                     case["first_supplier_delivery_records"], case["n_rankable_suppliers"], case["synthetic_stock_used"])
+    assert out.amount == pytest.approx(case["expected_amount"])
+    assert sorted(out.triggers) == sorted(case["expected_triggers"])
+    assert out.tier == case["expected_tier"]
 
 
-@SKIP
-def test_rfq_module_against_fixtures() -> None: ...
+@pytest.mark.parametrize("case", load("rfq_cases.yaml"), ids=lambda c: c["id"])
+def test_rfq_module_against_fixtures(case) -> None:
+    inp = dict(case["input"])
+    args = dict(request_id=inp["request_id"], supplier_name=inp["supplier_name"], product_name=inp["product_name"],
+                quantity=inp["quantity"], unit=inp["unit"], due_date=inp["due_date"], refs=inp["refs"],
+                decision=inp["decision"], selected_supplier_id=inp["selected_supplier_id"],
+                rfq_supplier_id=inp["rfq_supplier_id"])
+    if case.get("expected_error") == "supplier_not_selected":
+        with pytest.raises(RFQ.SupplierNotSelected):
+            RFQ.render(**args)
+        return
+    out = RFQ.render(**args)
+    if case["expected"].get("rfq", "x") is None:
+        assert out is None
+        return
+    assert out["subject"] == case["expected"]["subject"]
+    assert out["body"] == case["expected"]["body"]
+
+
+def test_topsis_and_sensitivity_smoke() -> None:
+    cands = [RNK.Candidate("A", 10, 30, 0.9), RNK.Candidate("B", 12, 20, 0.95), RNK.Candidate("C", 15, 25, 0.8)]
+    t = RNK.rank_topsis(cands, {"price": 1 / 3, "lead_time": 1 / 3, "on_time_rate": 1 / 3})
+    assert [i for i, _ in t][0] == "B" and all(0 <= v <= 1 for _, v in t)
+    sens = RNK.sensitivity(cands, step=0.1)
+    assert sens["n_weight_sets"] == 66 and abs(sum(sens["first_place_share"].values()) - 1) < 1e-9

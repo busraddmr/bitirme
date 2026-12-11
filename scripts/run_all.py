@@ -29,6 +29,7 @@ STEPS = [
     ("A", "00_profile.py"),
     ("B", "01_clean_usaid.py"),
     ("C", "02_clean_baton_rouge.py"),
+    ("C3", "02c_clean_california.py"),
     ("D", "03_load_db.py"),
     ("E", "04_make_synthetic_inventory.py"),
     ("F", "05_supplier_coverage.py"),

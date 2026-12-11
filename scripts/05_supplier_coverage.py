@@ -19,7 +19,8 @@ if str(ROOT / "src") not in sys.path:
 
 from tedariq.io_utils import format_tr_number, load_yaml, write_latex_table  # noqa: E402
 
-DOMAIN_TR = {"usaid_health": "USAID (sağlık)", "br_office": "Baton Rouge (ofis)"}
+DOMAIN_TR = {"usaid_health": "USAID (sağlık)", "br_office": "Baton Rouge (ofis)",
+             "br_general": "Baton Rouge (ofis dışı mal)", "ca_general": "California (mal)"}
 
 
 def bin_count(n: int) -> str:

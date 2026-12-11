@@ -58,6 +58,8 @@ class _Strict(BaseModel):
 class Domain(str, Enum):
     usaid_health = "usaid_health"
     br_office = "br_office"
+    br_general = "br_general"   # v2: Baton Rouge ofis dışı mal alımları
+    ca_general = "ca_general"   # v2: California eyaleti mal alımları
 
 
 class InputFormat(str, Enum):

@@ -62,6 +62,11 @@ br_office:
   fog4_exclusions:
     class_equals: "SOLE"
     independent_contractor_when_class_empty: "Y"
+  general_filter:
+    # v2 (11.12.2026): ofis dışı mal alımları ayrı alan (br_general). NIGP 3 haneli kodlarda 900 ve üstü hizmettir.
+    goods_max_prefix: 899
+    exclude_prefixes: ["600"]
+    service_regex: '\bLABOU?R\b|\bSERVICES?\b|\bREPAIRS?\b|\bINSTALL(?:ATION)?\b|\bMAINTENANCE\b|\bRENTAL\b|\bLEASE\b|\bINSPECTION\b|\bFREIGHT\b|\bSHIPPING\b|\bDELIVERY\s+CHARGE|\bTRAINING\b|\bCONSULT|\bSUBSCRIPTION|\bWARRANTY\b|\bLICENSE\b|\bHOURLY\b|\bPER\s+HOUR\b'
   office_filter:
     # ONAY NOKTASI 2 önerisi (11.12.2026): 645 kâğıt ürünleri eklendi; 600 (fotokopi makinesi kiralama/servis) dışarıda.
     primary_commodity_prefixes: ["615", "620", "645"]

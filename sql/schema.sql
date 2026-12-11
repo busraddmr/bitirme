@@ -5,7 +5,7 @@
 -- Sorumlu: Büşra Demir (İP4)  |  Ortak sözleşme: Ravza Çalışkan & Büşra Demir
 --
 -- Tasarım ilkeleri
---   * Tek şema, iki alan (domain): 'usaid_health' ve 'br_office'.
+--   * Tek şema, dört alan (domain): 'usaid_health', 'br_office', v2 ile 'br_general' (BR ofis dışı mal) ve 'ca_general' (California).
 --     İki kurumun verisi BİRLEŞTİRİLMEZ; her kayıt kendi domain'inde kalır.
 --   * FOG1 (açıklanabilirlik): her satırın kaynak kimliği (source_record_id)
 --     saklanır; öneriler bu kimliklere atıf yapar.
@@ -45,8 +45,8 @@ CREATE TABLE IF NOT EXISTS etl_runs (
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS products (
     product_id         TEXT PRIMARY KEY,                -- 'USA-P00001' / 'BRO-P00001'
-    domain             TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office')),
-    source             TEXT NOT NULL CHECK (source IN ('usaid','baton_rouge','synthetic')),
+    domain             TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office','br_general','ca_general')),
+    source             TEXT NOT NULL CHECK (source IN ('usaid','baton_rouge','california','synthetic')),
     source_product_key TEXT,                            -- kaynaktaki ham anahtar (ör. USAID Item Description)
     name_raw           TEXT NOT NULL,                   -- kaynaktaki yazım, olduğu gibi
     name_norm          TEXT NOT NULL,                   -- küçük harf, kısaltma açılmış, boşluk sadeleşmiş
@@ -69,8 +69,8 @@ CREATE INDEX IF NOT EXISTS ix_products_name_norm  ON products(name_norm);
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS suppliers (
     supplier_id        TEXT PRIMARY KEY,                -- 'USA-S0001' / 'BRO-S0001'
-    domain             TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office')),
-    source             TEXT NOT NULL CHECK (source IN ('usaid','baton_rouge','synthetic')),
+    domain             TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office','br_general','ca_general')),
+    source             TEXT NOT NULL CHECK (source IN ('usaid','baton_rouge','california','synthetic')),
     source_supplier_key TEXT,                           -- kaynaktaki ham ad/kod
     name_raw           TEXT NOT NULL,
     name_norm          TEXT NOT NULL,
@@ -90,8 +90,8 @@ CREATE TABLE IF NOT EXISTS suppliers (
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS purchase_history (
     po_line_id              TEXT PRIMARY KEY,           -- 'USA-L-<ID>' / 'BRO-L-<PO>-<satır>'
-    domain                  TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office')),
-    source                  TEXT NOT NULL CHECK (source IN ('usaid','baton_rouge','synthetic')),
+    domain                  TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office','br_general','ca_general')),
+    source                  TEXT NOT NULL CHECK (source IN ('usaid','baton_rouge','california','synthetic')),
     source_record_id        TEXT NOT NULL,              -- kaynaktaki satır kimliği (USAID: ID)
     po_number               TEXT,                       -- USAID: PO / SO # | BR: PO numarası
     product_id              TEXT NOT NULL REFERENCES products(product_id)  ON UPDATE CASCADE,
@@ -164,7 +164,7 @@ CREATE INDEX IF NOT EXISTS ix_inventory_product ON inventory(product_id);
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS requests (
     request_id             TEXT PRIMARY KEY,            -- 'REQ-0001'
-    domain                 TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office')),
+    domain                 TEXT NOT NULL CHECK (domain IN ('usaid_health','br_office','br_general','ca_general')),
     raw_text               TEXT NOT NULL,
     input_format           TEXT NOT NULL DEFAULT 'email'
                              CHECK (input_format IN ('email','note','pdf_text','excel_text')),
