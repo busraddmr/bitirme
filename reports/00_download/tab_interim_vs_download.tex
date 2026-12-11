@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Ara rapor veri özeti ile resmî kaynaklardan indirilen/doğrulanan verilerin karşılaştırması.}
+\label{tab:interim_vs_download}
+\begin{tabular}{lrrr}
+\toprule
+Ölçüt & Ara Rapor & Yeni İndirme / Doğrulama & Fark \\
+\midrule
+USAID satır × sütun & 10.324 × 33 & 10.324 × 33 & 0 satır \\
+BR toplam satır (br\_current) & 343.519 & 347.586 & 4.067 \\
+BR H / D satırları (br\_current) & 92.733 / 250.786 & 93.846 / 253.740 & 1.113 / 2.954 \\
+BR tedarikçi sayısı (br\_current, tüm / H) & 4.035 & 4.067 / 4.067 & 32 \\
+BR toplam satır (br\_legacy) & 343.519 & 49.308 & -294.211 \\
+BR H / D satırları (br\_legacy) & 92.733 / 250.786 & 13.501 / 35.807 & -79.232 / -214.979 \\
+BR toplam satır (birleşim) & 343.519 & 396.894 & 53.375 \\
+En yakın kesim (br\_current, INPUT DATE <= 2026-10-16) & 343.519 & 343.543 & 24 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize Baton Rouge kaynaklarında tarih aralığı br\_current için 2002-07-12..2026-12-10, br\_legacy için 2010-01-04..2017-09-14 olarak gözlenmiştir.}
+\end{table}

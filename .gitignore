@@ -1,0 +1,9 @@
+data/raw/
+data/interim/
+data/processed/
+*.db
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/

@@ -1,0 +1,65 @@
+sources:
+  usaid:
+    title: "USAID Supply Chain Shipment Pricing Data"
+    portal: "data.usaid.gov"
+    socrata_id: "a3rc-nmf6"
+    mode: "manual"
+    manual_source_url: "https://web.archive.org/web/20250129185137id_/https://data.usaid.gov/api/views/a3rc-nmf6/rows.csv?accessType=DOWNLOAD"
+    archived_at: "2025-01-29"
+    portal_last_modified: "2020-11"
+    expected_sha256: "c9ca9530539e7dbf37b377f3fcd383e1faa81c8e41c707e280b20a485508a537"
+    expected_rows: 10324
+    expected_cols: 33
+    target_file: "data/raw/usaid.csv"
+    catalog_url: "https://data.amerigeoss.org/dataset/supply-chain-shipment-pricing-data"
+    licenses:
+      - "CC BY-ND 4.0 (AmeriGEOSS metadata)"
+      - "CC-BY + kaynak ortağa atıf (rights alanı)"
+
+  br_current:
+    title: "City of Baton Rouge – Purchase Orders and Contracts"
+    portal: "data.brla.gov"
+    socrata_id: "2ung-w7t4"
+    mode: "download"
+    urls:
+      - "https://data.brla.gov/api/v3/views/2ung-w7t4/export.csv?accessType=DOWNLOAD"
+      - "https://data.brla.gov/api/views/2ung-w7t4/rows.csv?accessType=DOWNLOAD"
+    soda_url: "https://data.brla.gov/resource/2ung-w7t4.csv"
+    metadata_url: "https://data.brla.gov/api/views/2ung-w7t4.json"
+    target_file: "data/raw/br_current.csv"
+    catalog_url: "https://catalog.data.gov/dataset/purchase-orders-and-contracts"
+    sensitive_columns:
+      - "GENDER"
+      - "ETHNICITY"
+      - "MINORITY"
+      - "DISADVANTAGED"
+      - "DISABLED VETERAN"
+      - "SB DISABLED VET"
+      - "SB MINORITY"
+      - "SB MINORITY WOMAN"
+      - "SB NON-MINORITY"
+      - "SB DISADVANTAGED"
+      - "SB VETERAN"
+      - "SB WOMAN"
+
+  br_legacy:
+    title: "City of Baton Rouge – Legacy Purchase Orders"
+    portal: "data.brla.gov"
+    socrata_id: "54bn-2sqf"
+    mode: "download"
+    urls:
+      - "https://data.brla.gov/api/v3/views/54bn-2sqf/export.csv?accessType=DOWNLOAD"
+      - "https://data.brla.gov/api/views/54bn-2sqf/rows.csv?accessType=DOWNLOAD"
+    soda_url: "https://data.brla.gov/resource/54bn-2sqf.csv"
+    metadata_url: "https://data.brla.gov/api/views/54bn-2sqf.json"
+    target_file: "data/raw/br_legacy.csv"
+    catalog_url: "https://catalog.data.gov/dataset/legacy-purchase-orders"
+    sensitive_columns:
+      - "VENDOR MINORITY CODE"
+      - "VENDOR MINORITY DESCRIPTION"
+      - "VENDOR CONTACT NAME"
+      - "VENDOR CONTACT TITLE"
+      - "VENDOR CONTACT PHONE"
+      - "VENDOR CONTACT EXTENSION"
+      - "INPUT BY"
+      - "PURCHASING AGENT"

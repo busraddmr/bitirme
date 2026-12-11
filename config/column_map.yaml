@@ -1,0 +1,4 @@
+# Aşama A (ONAY NOKTASI 1) sonrası doldurulacak kaynak sütun eşlemeleri.
+# USAID başlıkları Internet Archive kopyasında küçük harf olduğundan eşleme büyük/küçük harfe duyarsızdır.
+usaid_health: {}
+br_office: {}

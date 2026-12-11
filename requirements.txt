@@ -1,0 +1,11 @@
+requests
+pandas
+numpy
+openpyxl
+pyarrow
+pydantic>=2.6
+pyyaml
+scikit-learn
+pytest
+matplotlib
+jupyter

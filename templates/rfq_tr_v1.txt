@@ -1,0 +1,15 @@
+Konu: Teklif Talebi (RFQ) – $product_name ($request_id)
+
+Sayın $supplier_name Yetkilisi,
+
+$request_id numaralı satın alma talebimiz kapsamında aşağıda belirtilen ürün için birim fiyat ve teslim süresi teklifinizi rica ederiz:
+
+- Ürün: $product_name
+- Miktar: $quantity $unit
+- İstenen Teslim Tarihi: $due_date
+
+Dayanak kayıtlar: $refs
+
+Saygılarımızla,
+Satın Alma Birimi
+(Bu metin TedarIQ tarafından taslak olarak hazırlanmıştır; sistem tarafından otomatik gönderilmez.)
