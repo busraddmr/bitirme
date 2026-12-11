@@ -1,0 +1,5 @@
+# Aşama F – Tedarikçi kapsamı notları
+
+- Komut: `.\.venv\Scripts\python.exe scripts/05_supplier_coverage.py`
+- Özet: {"usaid_health": {"products": 184, "products_2plus": 84, "pairs_in_2plus": 299, "pairs_with_delivery": 299, "pairs_with_delivery_pct": 100.0, "rankable_suppliers": 72, "suppliers_lt5_delivery": 36, "suppliers_5_29_delivery": 16, "suppliers_ge30_delivery": 20, "suppliers_zero_delivery": 0, "median_delivery_records": 4.5}, "br_office": {"products": 14058, "products_2plus": 106, "pairs_in_2plus": 259, "pairs_with_delivery": 0, "pairs_with_delivery_pct": 0.0, "rankable_suppliers": 154, "suppliers_lt5_delivery": 154, "suppliers_5_29_delivery": 0, "suppliers_ge30_delivery": 0, "suppliers_zero_delivery": 154, "median_delivery_records": 0.0}}
+- Ürün başına sıralanabilir tedarikçi dağılımı: [{'Alan': 'Baton Rouge (ofis)', '0*': 0, '1': 13952, '2': 73, '3': 26, '4+': 7, 'Toplam ürün': 14058, 'En az 2 (%)': 0.8}, {'Alan': 'USAID (sağlık)', '0*': 10, '1': 90, '2': 29, '3': 21, '4+': 34, 'Toplam ürün': 184, 'En az 2 (%)': 45.7}]
