@@ -60,6 +60,16 @@ abbreviations:
   8.5X11: "letter size"
   11X17: "tabloid size"
 
+# Tedarikçi sıralaması (FG5). Ağırlıklar ÖRNEK değerdir (kurum politikası değildir, literatürden
+# veya veriden optimize edilmemiştir); toplamı 1 olmalı. Verisi olmayan ölçüt sıralamaya katılmaz ve
+# kalan ağırlıklar yeniden ölçeklenir (core/ranking.py). on_time_measure: wilson_lb | raw_rate
+ranking:
+  weights:
+    price: 0.40
+    lead_time: 0.25
+    on_time_rate: 0.35
+  on_time_measure: "wilson_lb"
+
 approval:
   amount_limit: null
   currency: "USD"

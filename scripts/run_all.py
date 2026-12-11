@@ -1,5 +1,5 @@
 """
-TedarIQ – tek komut: Aşama A→H betiklerini sırayla çalıştırır (onay noktaları config'te
+TedarIQ – tek komut: Aşama A→H ve J (eşleştirme değerlendirmesi) betiklerini sırayla çalıştırır (onay noktaları config'te
 onaylanmış hâliyle), ardından pytest çalıştırır ve reports/09_quality/tab_test_summary.tex üretir.
 
 Kullanım:
@@ -35,6 +35,9 @@ STEPS = [
     ("F", "05_supplier_coverage.py"),
     ("G", "06_make_test_requests.py"),
     ("H", "07_make_unit_fixtures.py"),
+    ("J", "08_eval_nlp.py"),
+    ("J-A", "09_eval_challenge.py --part A"),
+    ("J-B", "09_eval_challenge.py --part B"),
 ]
 
 
@@ -81,7 +84,8 @@ def main() -> int:
         if stage == "0" and not args.with_download:
             print("Aşama 0 atlandı (ham veri yerinde varsayılır; --with-download ile çalıştırılır).")
             continue
-        if run([py, str(ROOT / "scripts" / script)]) != 0:
+        name, *extra = script.split()
+        if run([py, str(ROOT / "scripts" / name), *extra]) != 0:
             print(f"Aşama {stage} başarısız; durduruldu.")
             return 1
     junit = ROOT / "reports" / "09_quality" / "pytest_junit.xml"

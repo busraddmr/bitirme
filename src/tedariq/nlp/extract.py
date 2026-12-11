@@ -99,8 +99,10 @@ _DATE_PATTERNS = [
     ("day_of_month", re.compile(r"\bayın\s+(\d{1,2})['’]?\w*", re.I)),
     ("new_year", re.compile(r"\byılbaşı\w*", re.I)),
     ("next_wd", re.compile(rf"\b(?:önümüzdeki|gelecek)\s+({_WD_ALT})\b", re.I)),
-    ("wd_until", re.compile(rf"\b({_WD_ALT})['’]?(?:ya|ye|a|e)?\s+kadar\b", re.I)),
+    # "cumaya kadar", "cuma gününe kadar", "cuma günü"ne kadar
+    ("wd_until", re.compile(rf"\b({_WD_ALT})['’]?(?:ya|ye|a|e)?(?:\s+günü(?:ne)?)?\s+kadar\b", re.I)),
     ("next_week_wd", re.compile(rf"\b(?:haftaya|gelecek\s+hafta|önümüzdeki\s+hafta)\s+({_WD_ALT})\b", re.I)),
+    ("wd_day", re.compile(rf"\b({_WD_ALT})\s+günü\b", re.I)),   # "cuma günü teslim"
     ("this_week_wd", re.compile(rf"\bbu\s+({_WD_ALT})\b", re.I)),
     ("abs_month", re.compile(rf"\b(\d{{1,2}})\s+({_MONTH_ALT})(?:\s+(\d{{4}}))?\b", re.I)),
     ("numeric", re.compile(r"(?<![\w./])(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?![\w/]|\.\d)")),
@@ -131,7 +133,7 @@ def _resolve(kind: str, m: re.Match, ref: date) -> Optional[date]:
         return d
     if kind == "new_year":
         return date(ref.year, 12, 31)
-    if kind in ("next_wd", "wd_until"):
+    if kind in ("next_wd", "wd_until", "wd_day"):
         wd = WEEKDAYS[tr_lower(m.group(1))]
         delta = (wd - ref.weekday()) % 7
         return ref + timedelta(days=delta or 7)

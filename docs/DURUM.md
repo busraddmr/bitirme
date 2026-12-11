@@ -1,7 +1,7 @@
 # TedarIQ – Proje durumu ve alınan kararlar
 
 > Yeni bir oturuma (Claude veya Gemini) başlarken önce bu dosyayı, sonra `docs/vscode_prompt.md`'yi oku.
-> Bu dosya her ONAY NOKTASI'ndan sonra güncellenir. Son güncelleme: 2026-12-11.
+> Bu dosya her ONAY NOKTASI'ndan sonra güncellenir. Son güncelleme: 2026-12-11 (gece, modülerlik ve ML kararları).
 
 ## Kim ne yapıyor
 - **11 Aralık 2026:** Gemini kotası 18 Aralık'a kadar doldu; Aşama B'den itibaren kodu Claude yazıyor ve çalıştırıyor.
@@ -26,6 +26,9 @@
 | G – Test talepleri | Tamamlandı: 67 talep / 74 kalem, 18 dev; 13 metin kalıbı; katalog dışı ürünler aramayla kanıtlandı (out_of_catalog_evidence.json). Metinler taslak, Ravza yeniden yazacak. |
 | H – Birim test senaryoları | Tamamlandı: ihtiyaç 11, sıralama 8, onay 8, Wilson 6, RFQ 3 vaka; tests/test_fixtures_consistent.py bağımsız yeniden hesaplıyor. |
 | I – Testler ve tek komut | Tamamlandı: `scripts/run_all.py` A→H + pytest (72 test: 68 geçti, 4 Bitirme II iskeleti atlandı); yeniden çalıştırma commitli çıktıları değiştirmiyor. Dizin: `reports/00_index.md`. |
+| v2 (commit `ff8a4f8`, `67dfbfc`) | Baton Rouge ofis dışı mallar (`br_general`, 125.326 kalem) ve California (`ca_general`, 227.989 kalem, 9.594 ürün ≥2 tedarikçili) eklendi; karar modülleri (`core/`), Türkçe talep anlama ve hibrit eşleştirme (`nlp/`), değerlendirme (`reports/10_eval_nlp`). |
+| K – Gecikme modeli | Kod ve çıktılar var ama **commit'lenmemiş** (`scripts/10_delay_model.py`, `src/tedariq/ml/`, `reports/11_delay_model/`). Karar 12'ye bakın. |
+| Modülerlik (`moduler` dalı, 11.12.2026) | `data/repository.py`, `core/explain.py`, `pipeline.py`, `python -m tedariq` komutu, mimari testi ve uçtan uca test eklendi. 67 etiketli talebin 77 kaleminin hepsi doğru durum/ürün/net ihtiyaçla çıkıyor (şablon metinler). Rapor çıktıları değişmedi. Ayrıntı: `docs/MIMARI.md`. `main`'e birleştirilmedi. |
 
 ## Alınan kararlar
 1. **USAID verisi:** data.usaid.gov Şubat 2025'te kapandı. Dosya, resmî adresin Internet Archive kopyasından alındı (snapshot 2025-01-29). `data/raw/usaid.csv`: 10.324 × 33, sha256 `c9ca9530…a537`. Sütun başlıkları küçük harf. Lisans metadata'da iki türlü geçiyor (CC BY-ND 4.0 / CC-BY); provenance'a ikisi de yazılır. AmeriGEOSS datastore bağlantısı 404 veriyor; Kaggle kopyası kullanılmaz.
@@ -43,6 +46,10 @@
 9. **ONAY NOKTASI 2 (11.12.2026, kullanıcı kararı Claude'a bıraktı):** Ofis filtresi = emtia kodu `615`/`620`/`645` + `203`/`204`/`207` kodlarında yalnız toner/kartuş + kod boşsa kelime kalıpları (negatif liste ile). `600` (fotokopi kiralama/servis) dışarıda. `staple` kelimesi "Staples" markası yüzünden `stapler` kalıplarıyla değiştirildi. Kurallar `config/column_map.yaml` → `office_filter`.
 10. **Baton Rouge rolü:** Kalemlerin %78'i tek tedarikçiden (Staples); katalogda ≥2 tedarikçili ürün 106. Bu yüzden `br_office` FG1–FG3 (metin ve katalog eşleştirme) için kullanılır; tedarikçi sıralamasının ana alanı `usaid_health`'tir. Bulgu Aşama F'de sayılarla rapora yazılır.
 
+11. **Mimari (11.12.2026, Claude kararı; kullanıcı "proje için en iyisi neyse" dedi):** Katmanlı yapı `docs/MIMARI.md`'deki gibidir ve `tests/test_architecture.py` ile zorlanır. Modüller yalnız `pipeline.py`'de birbirine bağlanır. Tedarikçi sıralamasında zamanında teslim ölçüsü Wilson alt sınırıdır (`config/settings.yaml → ranking`); ağırlıklar örnek değerdir.
+12. **ML kullanımı (11.12.2026):** Danışmanın "ML kullanılmaz" koşulu yok; bu ekibin kendi tercihiydi. Yeni ilke: *ML aday önerir, karar kurallarla verilir.* (a) Eşleştirmede çok dilli embedding (BGE-M3; yedek: multilingual-E5 / MiniLM) + BM25 + RRF, sözcük tabanlı yöntemle **ölçülerek** karşılaştırılacak (Faz 3; gerçekçi test metinleri gelince). (b) Gecikme modeli sıralamaya girmez; raporda kıyas deneyi olarak yer alır (test kümesinde ~19 geç teslim, güven aralıkları geniş). (c) PostgreSQL/pgvector kullanılmaz: katalog küçük, vektörler dosyada tutulur; `Repository` katmanı sayesinde gerekirse sonra geçilir. Rapor kuralı "ML yalnız gelecek çalışmalarda anılır" bu kararla güncellendi.
+13. **Takvim (11.12.2026):** 19 Aralık'a kadar öncelik ara rapordur; yapısal işler `moduler` dalında, rapor sayılarını değiştirmeden yürür. ETL'in `src/tedariq/etl/`'e taşınması 19 Aralık sonrası (Gemini dönünce, Claude denetler; ölçüt: rapor çıktıları bayt bayt aynı).
+
 ## Açık konular
 - GitHub: depo yok; kullanıcı private repo açıp adresini verecek, Claude push edecek.
 - Test talebi metinleri taslak (`text_status=draft`); Ravza yeniden yazacak, ardından çift etiketleme (kappa).
@@ -55,7 +62,7 @@
 - Rapor yazım kuralları: Claude'daki `bitirme-raporu-satin-alma` yeteneği.
   - "Seçildi" ifadesi kullanılmaz.
   - Sayısal başarı eşiği uydurulmaz.
-  - ML, AHP ve LLM ile teklif okuma yalnızca "gelecek çalışmalar" bölümünde anılır.
+  - AHP ve LLM ile teklif okuma yalnızca "gelecek çalışmalar" bölümünde anılır. ML için karar 12'ye bakın.
 - Sıradaki rapor işi: şablon başlıkları kullanıcıdan alınacak; ilk yazılacak bölüm Literatür.
 
 ## Ortam
