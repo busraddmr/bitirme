@@ -36,9 +36,11 @@ TR_EN = {
     "kartuş": "cartridge", "mürekkep": "ink", "pil": "batteries", "siyah": "black", "mavi": "blue",
     "kırmızı": "red", "yeşil": "green", "sarı": "yellow", "beyaz": "white", "renkli": "color",
     "eldiven": "gloves", "maske": "mask", "şırınga": "syringe", "iğne": "needle", "tablet": "tablets",
-    "kapsül": "capsules", "şurup": "oral solution", "test": "test", "kiti": "kit", "kit": "kit",
+    "kapsül": "capsules", "test": "test", "kiti": "kit", "kit": "kit",
     "çözelti": "solution", "dezenfektan": "disinfectant", "sabun": "soap", "havlu": "towel",
     "çöp": "trash", "torbası": "bags", "poşet": "bags", "ampul": "lamp bulb", "lamba": "lamp",
+    "kuru": "dry", "silinebilir": "erase", "uç": "tip", "uçlu": "tip", "uyumlu": "compatible",
+    "şurup": "oral", "tb": "tablets", "makas": "scissors", "pil": "batteries",
 }
 VARIANT_TOKENS = re.compile(
     r"^(?:black|blue|red|green|yellow|cyan|magenta|white|purple|orange|pink|gray|grey|tri|color|colour|assorted|"
@@ -46,13 +48,118 @@ VARIANT_TOKENS = re.compile(
     r"pack|pk|box|ct|count|sheet|sheets|oz|in|inch|mm|cm|ft|x)$")
 
 
+_NOISE_TAIL = re.compile(r"\b(?:supplier\s*part\s*no|manufacturer\s*(?:part|name)|supplier\s*quote|nigp|unspsc)\b.*$")
+_NOISE_HEAD = re.compile(r"^(?:item\s+|office supplies general not otherwise classified\s+)+")
+
+
+def clean_catalog_name(s: str) -> str:
+    """Katalog adındaki satıcı/parça numarası kuyruğunu ve şablon önekini atar (yalnız dizinleme için)."""
+    s = _NOISE_TAIL.sub("", s)
+    s = re.sub(r"(?:corporation|corp|inc|llc|group|company)?supplier\b.*$", "", s)
+    return _NOISE_HEAD.sub("", s).strip()
+
+
 def _tok(s: str) -> list[str]:
     return [t for t in re.split(r"[\s/,-]+", s) if t]
 
 
+COLORS = {"black", "blue", "red", "green", "yellow", "cyan", "magenta", "white", "purple", "orange", "pink",
+          "gray", "grey", "brown", "tri-color", "tricolor", "assorted", "clear", "gold", "silver"}
+STOP = {"for", "with", "and", "of", "the", "a", "an", "-", "in", "per", "item", "x"}
+ATTRS = ("color", "strength", "volume", "paper_size", "pack_count")
+_STRENGTH_RE = re.compile(r"(\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)*)\s*mg\b")
+_PACK_RE = re.compile(r"\b(\d+)\s*(?:tabs|caps|tests|ct|count)\b|\b(\d+)\s*/?\s*(?:pack|pk|box|bx)\b")
+_VOL_RE = re.compile(r"(?<![/\w.])(\d+(?:\.\d+)?)\s*ml\b")
+_SIZE_RE = re.compile(r"\b(letter|legal|tabloid|a4|a3)\b")
+
+
+def attributes(name: str) -> dict:
+    """Varyant nitelikleri: renk, doz (mg), kâğıt boyu, paket içeriği."""
+    n = name.lower()
+    n = re.sub(r"\btru\s+red\b", "trured", n)      # marka adı (Staples Tru Red), renk değil
+    out: dict = {}
+    cols = sorted(t for t in re.split(r"[\s/,]+", n) if t in COLORS)
+    if cols:
+        out["color"] = " ".join(cols)
+    m = _STRENGTH_RE.search(n)
+    if m:
+        out["strength"] = m.group(1)
+    m = _VOL_RE.search(n)
+    if m:
+        out["volume"] = m.group(1)
+    m = _SIZE_RE.search(n)
+    if m:
+        out["paper_size"] = m.group(1)
+    m = _PACK_RE.search(n)
+    if m:
+        out["pack_count"] = m.group(1) or m.group(2)
+    return out
+
+
+def _stem(t: str) -> str:
+    return t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t
+
+
+def soft_tokens(s: str) -> set[str]:
+    """Varyant kontrolü için içerik kelimeleri: tekil biçim, durak kelime ve parça kodu (harf+rakam) atılır."""
+    out = set()
+    for t in _tok(s.lower()):
+        if t in STOP or (re.search(r"\d", t) and re.search(r"[a-z]", t) and len(t) >= 4):
+            continue
+        if t in COLORS:
+            continue
+        out.add(_stem(t))
+    return out
+
+
+_LETTER_DIGIT = re.compile(r"(?<=[a-z])(?=\d)|(?<=\d)(?=[a-z])")
+
+
+def covers(q_tokens: set[str], name_tokens: set[str]) -> bool:
+    """Sorgunun her içerik kelimesi adda var mı? Yazım farkına dayanıklı: ön ek (≥5 harf) veya %88 benzerlik."""
+    for t in q_tokens:
+        if t in name_tokens:
+            continue
+        if len(t) >= 5 and any(n.startswith(t) or t.startswith(n) for n in name_tokens if len(n) >= 5):
+            continue
+        if len(t) >= 5 and any(fuzz.ratio(t, n) >= 88 for n in name_tokens if abs(len(n) - len(t)) <= 2):
+            continue
+        return False
+    return True
+
+
+_TR_SUFFIXES = ("ları", "leri", "lar", "ler", "sı", "si", "su", "sü", "yı", "yi", "yu", "yü", "ı", "i", "u", "ü")
+_SOFT = {"b": "p", "d": "t", "ğ": "k", "c": "ç"}
+
+
+def tr_lookup(t: str) -> Optional[str]:
+    """Sözlük araması Türkçe çekim ekine dayanıklı: ek atılır, ünsüz yumuşaması geri alınır (şurubu → şurup)."""
+    if t in TR_EN:
+        return TR_EN[t]
+    for suf in _TR_SUFFIXES:
+        if t.endswith(suf) and len(t) - len(suf) >= 3:
+            stem = t[: -len(suf)]
+            for cand in (stem, stem[:-1] + _SOFT.get(stem[-1], stem[-1])):
+                if cand in TR_EN:
+                    return TR_EN[cand]
+    return None
+
+
 def expand_query(q: str) -> str:
-    extra = [TR_EN[t] for t in _tok(q.lower()) if t in TR_EN]
-    return q if not extra else q + " " + " ".join(extra)
+    """Türkçe tedarik terimlerini sözlükteki İngilizce karşılığıyla değiştirir; bitişik harf-rakam kodlarını
+    (ör. hp26a) ayrık biçimle de ekler. Çeviri tahmini yapılmaz: sözlükte olmayan kelime olduğu gibi kalır."""
+    toks = []
+    for t in q.split():
+        lt = t.lower()
+        tr = tr_lookup(lt)
+        if tr is not None:
+            toks.append(tr)
+        else:
+            toks.append(t)
+            sp = _LETTER_DIGIT.sub(" ", lt)
+            if sp != lt and re.fullmatch(r"[a-z]+\d+[a-z]*", lt):
+                toks.append(sp)
+    return " ".join(toks)
 
 
 @dataclass
@@ -71,12 +178,16 @@ class MatchOutcome:
     threshold: float
     method: str
     variant_group: list[str] = field(default_factory=list)
+    variant_attr: Optional[str] = None
 
 
 class CatalogIndex:
-    def __init__(self, product_ids: list[str], names: list[str], abbrev: Optional[dict] = None):
+    def __init__(self, product_ids: list[str], names: list[str], abbrev: Optional[dict] = None,
+                 units: Optional[list[str]] = None, already_normalized: bool = False):
         self.ids = list(product_ids)
-        self.names = [normalize_product_text(n, abbrev) for n in names]
+        base = names if already_normalized else [normalize_product_text(n, abbrev) for n in names]
+        self.names = [clean_catalog_name(n) or n for n in base]
+        self.units = list(units) if units is not None else [None] * len(self.ids)
         self.abbrev = abbrev
         self.tokens = [_tok(n) for n in self.names]
         self.bm25 = BM25Okapi(self.tokens)
@@ -93,7 +204,12 @@ class CatalogIndex:
     def bm25_scores(self, q: str) -> np.ndarray:
         return np.asarray(self.bm25.get_scores(_tok(q)), dtype=float)
 
-    def search(self, query: str, method: str = "hybrid", k: int = 10) -> list[Candidate]:
+    UNIT_BONUS = 0.03
+    CONFLICT_PENALTY = 0.10
+    # (karakter benzerliği, token_set_ratio, kapsama) – dev bölümünde ayarlanır, config'e yazılır
+    weights: tuple[float, float, float] = (0.5, 0.3, 0.2)
+
+    def search(self, query: str, method: str = "hybrid", k: int = 10, unit: Optional[str] = None) -> list[Candidate]:
         q = self._norm_query(query)
         if not q:
             return []
@@ -109,40 +225,65 @@ class CatalogIndex:
         if method == "char":
             top = np.argsort(-cs, kind="stable")[:k]
             return [Candidate(self.ids[i], self.names[i], float(cs[i]), {"char": float(cs[i])}) for i in top if cs[i] > 0]
-        # hybrid: iki kaynaktan aday havuzu
+        comps = self.components(query, unit, cs=cs, q=q)
+        return self.score_components(comps, self.weights, k)
+
+    def components(self, query: str, unit: Optional[str] = None, cs: Optional[np.ndarray] = None,
+                   q: Optional[str] = None) -> list[dict]:
+        """Hibrit skorun bileşenleri (ağırlıktan bağımsız); ayar sırasında bir kez hesaplanır."""
+        q = q if q is not None else self._norm_query(query)
+        if not q:
+            return []
+        cs = cs if cs is not None else self.char_scores(q)
         bs = self.bm25_scores(q)
         pool = set(np.argsort(-cs, kind="stable")[:50]) | set(np.argsort(-bs, kind="stable")[:50])
         qt = set(_tok(q))
+        qa = attributes(q)
         out = []
-        for i in pool:
+        for i in sorted(pool):
             nt = set(self.tokens[i])
-            cover = len(qt & nt) / len(qt) if qt else 0.0
-            tsr = fuzz.token_set_ratio(q, self.names[i]) / 100.0
-            sc = 0.5 * float(cs[i]) + 0.3 * tsr + 0.2 * cover
-            out.append(Candidate(self.ids[i], self.names[i], round(min(1.0, sc), 6),
-                                 {"char": float(cs[i]), "token_set": tsr, "coverage": cover}))
+            ca = attributes(self.names[i]) if qa else {}
+            out.append({
+                "i": int(i), "char": float(cs[i]),
+                "token_set": fuzz.token_set_ratio(q, self.names[i]) / 100.0,
+                "coverage": len(qt & nt) / len(qt) if qt else 0.0,
+                "unit_bonus": self.UNIT_BONUS if unit and self.units[i] == unit else 0.0,
+                "attr_penalty": self.CONFLICT_PENALTY * sum(1 for kk, v in qa.items() if ca.get(kk) not in (None, v)),
+            })
+        return out
+
+    def score_components(self, comps: list[dict], weights: tuple[float, float, float], k: int = 10) -> list[Candidate]:
+        wc, wt, wv = weights
+        out = []
+        for c in comps:
+            sc = wc * c["char"] + wt * c["token_set"] + wv * c["coverage"] + c["unit_bonus"] - c["attr_penalty"]
+            i = c["i"]
+            out.append(Candidate(self.ids[i], self.names[i], round(max(0.0, min(1.0, sc)), 6),
+                                 {kk: v for kk, v in c.items() if kk != "i"}))
         out.sort(key=lambda c: (-c.score, c.product_id))
         return out[:k]
 
-    def decide(self, query: str, threshold: float, method: str = "hybrid", delta: float = 0.08, k: int = 10) -> MatchOutcome:
-        cands = self.search(query, method, k)
+    def decide(self, query: str, threshold: float, method: str = "hybrid", delta: float = 0.08, k: int = 10,
+               unit: Optional[str] = None) -> MatchOutcome:
+        cands = self.search(query, method, k, unit=unit)
         if not cands or cands[0].score < threshold:
             return MatchOutcome("not_in_catalog", cands, None, threshold, method)
-        q = self._norm_query(query)
-        qt = set(_tok(normalize_product_text(query, self.abbrev)))
-        top = cands[0]
-        close = [c for c in cands if top.score - c.score <= delta and c.score >= threshold]
-        # Sorgunun tüm kelimelerini içeren ve yalnız varyant kelimeleriyle ayrışan adaylar
-        containing = [c for c in close if qt <= set(_tok(c.name))]
-        if len(containing) >= 2 and not any(set(_tok(c.name)) == qt for c in containing):
-            diffs = set()
-            for c in containing:
-                diffs |= set(_tok(c.name)) - qt
-            if diffs and all(VARIANT_TOKENS.match(t) for t in diffs):
-                return MatchOutcome("ambiguous_variant", cands, None, threshold, method,
-                                    variant_group=[c.product_id for c in containing])
-        _ = q
-        return MatchOutcome("matched", cands, top.product_id, threshold, method)
+        # Varyant kontrolü: sorgudaki tüm içerik kelimelerini taşıyan adaylar bir nitelikte (renk, doz,
+        # kâğıt boyu, paket içeriği) farklı değerler alıyorsa ve sorgu o niteliği belirtmiyorsa sorulur.
+        qn = self._norm_query(query)
+        qs, qa = soft_tokens(qn), attributes(qn)
+        full = [c for c in cands if c.score >= threshold and covers(qs, soft_tokens(c.name))]
+        if qa:   # sorgu bir nitelik belirtiyorsa çelişen adaylar elenir
+            full = [c for c in full if all(attributes(c.name).get(k) in (None, v) for k, v in qa.items())]
+        if len(full) >= 2:
+            for attr in ATTRS:
+                if attr in qa:
+                    continue
+                vals = {attributes(c.name).get(attr) for c in full} - {None}
+                if len(vals) >= 2:
+                    return MatchOutcome("ambiguous_variant", cands, None, threshold, method,
+                                        variant_group=[c.product_id for c in full], variant_attr=attr)
+        return MatchOutcome("matched", cands, cands[0].product_id, threshold, method)
 
 
 def to_contract(request_id: str, item_no: int, query: str, out: MatchOutcome):

@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from typing import Optional
 
-EXTRACTOR_VERSION = "rule_tr_v1"
+EXTRACTOR_VERSION = "rule_tr_v2"
 
 UNIT_WORDS = {
     "adet": "each", "ad": "each", "tane": "each",
@@ -95,10 +95,15 @@ def parse_number(tok: str) -> Optional[float]:
 # ----------------------------------------------------------------- tarih
 _DATE_PATTERNS = [
     ("in_days", re.compile(r"\b(\d+|" + _NUMW_ALT + r")\s+gün\s+(?:içinde|içerisinde|sonra)", re.I)),
+    ("in_weeks", re.compile(r"\b(\d+|" + _NUMW_ALT + r")\s+hafta\s+(?:içinde|içerisinde|sonra)", re.I)),
+    ("day_of_month", re.compile(r"\bayın\s+(\d{1,2})['’]?\w*", re.I)),
+    ("new_year", re.compile(r"\byılbaşı\w*", re.I)),
+    ("next_wd", re.compile(rf"\b(?:önümüzdeki|gelecek)\s+({_WD_ALT})\b", re.I)),
+    ("wd_until", re.compile(rf"\b({_WD_ALT})['’]?(?:ya|ye|a|e)?\s+kadar\b", re.I)),
     ("next_week_wd", re.compile(rf"\b(?:haftaya|gelecek\s+hafta|önümüzdeki\s+hafta)\s+({_WD_ALT})\b", re.I)),
     ("this_week_wd", re.compile(rf"\bbu\s+({_WD_ALT})\b", re.I)),
     ("abs_month", re.compile(rf"\b(\d{{1,2}})\s+({_MONTH_ALT})(?:\s+(\d{{4}}))?\b", re.I)),
-    ("numeric", re.compile(r"\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b")),
+    ("numeric", re.compile(r"(?<![\w./])(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?(?![\w/]|\.\d)")),
     ("tomorrow", re.compile(r"\byarın\b", re.I)),
     ("day_after", re.compile(r"\böbür\s+gün\b", re.I)),
     ("next_week", re.compile(r"\b(?:haftaya|gelecek\s+hafta|önümüzdeki\s+hafta)\b", re.I)),
@@ -109,6 +114,27 @@ _DATE_PATTERNS = [
 def _resolve(kind: str, m: re.Match, ref: date) -> Optional[date]:
     if kind == "in_days":
         n = parse_number(m.group(1)); return ref + timedelta(days=int(n)) if n else None
+    if kind == "in_weeks":
+        n = parse_number(m.group(1)); return ref + timedelta(days=7 * int(n)) if n else None
+    if kind == "day_of_month":
+        dd = int(m.group(1))
+        try:
+            d = date(ref.year, ref.month, dd)
+        except ValueError:
+            return None
+        if d < ref:   # ayın günü geçtiyse sonraki ay
+            nm = date(ref.year + (ref.month == 12), ref.month % 12 + 1, 1)
+            try:
+                d = date(nm.year, nm.month, dd)
+            except ValueError:
+                return None
+        return d
+    if kind == "new_year":
+        return date(ref.year, 12, 31)
+    if kind in ("next_wd", "wd_until"):
+        wd = WEEKDAYS[tr_lower(m.group(1))]
+        delta = (wd - ref.weekday()) % 7
+        return ref + timedelta(days=delta or 7)
     if kind == "next_week_wd":
         monday_next = ref + timedelta(days=7 - ref.weekday())
         return monday_next + timedelta(days=WEEKDAYS[tr_lower(m.group(1))])
@@ -148,8 +174,11 @@ def find_date(text: str, ref: date) -> tuple[Optional[date], Optional[str], Opti
         for m in rx.finditer(low):
             # sayısal kalıp ürün kodlarına (ör. 1/2, 500/25) takılmasın: yalnız tarih bağlamında
             if kind == "numeric":
+                if not (1 <= int(m.group(2)) <= 12 and 1 <= int(m.group(1)) <= 31):
+                    continue
                 ctx = low[max(0, m.start() - 25):m.end() + 25]
-                if not re.search(r"teslim|tarih|kadar|gelmesi|lazım|en\s+geç", ctx):
+                if m.group(3) is None and not re.search(r"teslim|tarih|kadar|gelmesi|lazım|en\s+geç|[.,]\s*$", ctx) \
+                        and m.end() < len(low.rstrip(" .")):
                     continue
             d = _resolve(kind, m, ref)
             if d is not None and (best is None or m.start() < best[2][0]):
@@ -191,31 +220,64 @@ def find_qty_unit(seg: str) -> dict:
     return {"quantity": None, "unit": None, "end": offset, "start": offset}
 
 
-def find_product(seg: str, qu: dict, date_span: Optional[tuple[int, int]]) -> Optional[str]:
-    text = seg
-    if date_span:
-        text = text[:date_span[0]] + " " * (date_span[1] - date_span[0]) + text[date_span[1]:]
-    tail = text[qu["end"]:]
-    if qu.get("start", 0) > 0 and not tail.strip():
-        tail = text[:qu["start"]]
-    tail = tail.split("\n")[0]
-    tail = re.split(r"\(", tail)[0]
-    m = END_MARKERS.search(tail)
-    if m:
-        tail = tail[:m.start()]
-    tail = re.split(r"[?!](?:\s|$)|\.\s+(?=[A-ZÇĞİÖŞÜ])|\.$", tail, maxsplit=1)[0]
-    tail = re.sub(r"\s+", " ", tail).strip()
-    tail = LEAD_FILLER.sub("", tail)
-    prev = None
-    while prev != tail:
-        prev = tail; tail = TRAIL_JUNK.sub("", tail).strip()
-    if len(tail) < 2 or PLACEHOLDER_RE.match(tr_lower(tail)):
+# Talep dilinde ürün adı olmayan kelimeler (selamlama, yüklem, zaman, amaç ifadeleri). Ürün metni, miktar/birim
+# ve tarih parçaları çıkarıldıktan sonra bu kelimeler atılarak kalan içerik kelimelerinden oluşturulur.
+TR_STOP = set("""
+merhaba selam selamlar iyi günler çalışmalar sayın satın alma birimi birimine saygılarımızla saygılarımla teşekkürler
+teşekkür ederim ederiz ediyorum ediyoruz etsem edelim edilmesini edilmesi rica lütfen lazım lazim gerekli gerekiyor
+gerekiyordu gerek gerekecek gereken istiyoruz istiyorum istenmektedir talep sipariş siparişi verelim verebilir geçebilir
+misiniz miyiz alabilir alalım alınması alınsın temin bitti bitmek üzere kalmadı kalmamış tükendi tükenmek gibi acil değil
+olur olsun olursa süper yeter yeterli gelsin gelirse gelmesi teslim teslimi tarih tarihine tarihinde farketmez fark etmez
+kadar en geç kısa sürede mümkünse mümkün depoya depoda depo ofise ofiste ikisi de da ve ile ayrıca bir yine tekrar not
+olanından olandan olan olanı olanlardan aldığımız aldığımızdan aldığımızın elimizde olması lazımdı acilen hemen şimdi bize bizim için ihtiyacımız var
+ihtiyaç listesi listesi aşağıdaki kalemlere dönem yeni geçen ay bu hafta haftaya
+""".split())
+# "X için" amaç öbeği (ör. "Muhasebe için", "Toplantı salonu için") ürün adına girmez
+PURPOSE_RE = re.compile(r"(?:\b[\wçğıöşü]+\s+){0,3}için\b", re.I)
+APOS_SUFFIX_RE = re.compile(r"(\w)['’][a-zçğıöşü]+", re.I)
+PACK_DESC_RE = re.compile(r"\b(\d+)['’](?:li|lı|lu|lü|lik|lık|luk|lük)\s+(?:" + _UNIT_ALT + r")\b", re.I)
+
+
+def _blank(text: str, span: Optional[tuple[int, int]]) -> str:
+    if not span:
+        return text
+    return text[:span[0]] + " " * (span[1] - span[0]) + text[span[1]:]
+
+
+def content_tokens(text: str) -> list[str]:
+    t = PACK_DESC_RE.sub(r"\1/pack", text)          # "12'li paket" → "12/pack" (ürün tanımı, miktar değil)
+    t = APOS_SUFFIX_RE.sub(r"\1", t)                 # "test'lik" → "test", "30'luk" → "30"
+    t = re.sub(r"[()\[\]{}:]", " ", t)
+    t = PURPOSE_RE.sub(" ", t)
+    out = []
+    for tok in t.split():
+        tok = tok.strip(",;!?\"'“”")
+        core = tok.rstrip(".")
+        if not core or core in {"-", "–", "+", "/"}:
+            continue
+        if tr_lower(core) in TR_STOP:
+            continue
+        out.append(tok)
+    # son kelimedeki cümle sonu noktası atılır (ör. "pack." → "pack")
+    if out:
+        out[-1] = out[-1].rstrip(".")
+    return [o for o in out if o]
+
+
+def product_from(text: str) -> Optional[str]:
+    toks = content_tokens(text)
+    if not toks:
         return None
-    return tail
+    prod = " ".join(toks)
+    if len(prod) < 2 or PLACEHOLDER_RE.match(tr_lower(prod)):
+        return None
+    return prod
 
 
 # ----------------------------------------------------------------- kalemler
 BULLET_RE = re.compile(r"^\s*(?:[-*•]|\d+[.)])\s+(.+)$", re.M)
+PIECE_SPLIT_RE = re.compile(r"\n+|;|\s\+\s|[?!](?:\s|$)|\.\s+(?=[A-ZÇĞİÖŞÜ])|\.\s*$|\b(?i:ayrıca|bir de)\b")
+CONNECT_RE = re.compile(r",|\bve\b", re.I)
 
 
 def split_items(text: str) -> tuple[list[str], str]:
@@ -226,35 +288,90 @@ def split_items(text: str) -> tuple[list[str], str]:
     return [text], ""
 
 
+def _pieces(text: str, ref: date) -> list[str]:
+    """Madde işaretsiz metni parçalara ayırır; bir parçada iki miktar+birim varsa aradaki bağlaçtan böler."""
+    out = []
+    for p in PIECE_SPLIT_RE.split(text):
+        if not p or not p.strip():
+            continue
+        _, _, dspan = find_date(p, ref)
+        pl = tr_lower(_blank(p, dspan))
+        ms = list(QTY_UNIT_RE.finditer(pl))
+        while len(ms) >= 2:
+            seg = pl[ms[0].end():ms[1].start()]
+            cs = list(CONNECT_RE.finditer(seg))
+            if not cs:
+                break
+            cut = ms[0].end() + cs[-1].start()
+            # bağlaç ikinci miktarın ürününden önceyse: ürün adı ikinci miktardan önce gelir
+            head = p[:cut]
+            out.append(head)
+            p = p[cut + (cs[-1].end() - cs[-1].start()):]
+            _, _, dspan = find_date(p, ref)
+            pl = tr_lower(_blank(p, dspan))
+            ms = list(QTY_UNIT_RE.finditer(pl))
+        out.append(p)
+    return [o for o in out if o.strip()]
+
+
+def _item_from_piece(piece: str, ref: date) -> dict:
+    d, dtext, dspan = find_date(piece, ref)
+    body = _blank(piece, dspan)
+    qu = find_qty_unit(body)
+    span = (qu["start"], qu["end"]) if (qu.get("quantity") is not None or qu.get("unit") or qu.get("vague")) else None
+    rest = _blank(body, span) if span else body
+    return {"date": d, "dtext": dtext, "qu": qu, "has_q": span is not None, "product": product_from(rest)}
+
+
 def extract(raw_text: str, received_at: datetime) -> list[RawItem]:
     ref = received_at.date()
     segs, rest = split_items(raw_text)
-    doc_date = find_date(rest, ref) if rest else (None, None, None)
+    groups: list[list[dict]] = []
+    if rest:                                                    # madde işaretli talep: her madde bir kalem
+        groups = [[_item_from_piece(sg, ref)] for sg in segs]
+        doc = find_date(rest, ref)
+    else:
+        doc = (None, None, None)
+        for pc in _pieces(raw_text, ref):
+            it = _item_from_piece(pc, ref)
+            if doc[0] is None and it["date"] is not None:
+                doc = (it["date"], it["dtext"], None)
+            if not it["has_q"] and not it["product"]:
+                continue                                        # yalnız tarih/selamlama
+            last = groups[-1] if groups else None
+            l_q = last and any(x["has_q"] for x in last)
+            l_p = last and any(x["product"] for x in last)
+            if it["has_q"] and last and not l_q and l_p:
+                last.append(it)                                 # önce ürün, sonra miktar cümlesi
+            elif not it["has_q"] and last and l_q and not l_p:
+                last.append(it)                                 # önce miktar, sonra ürün cümlesi
+            elif not it["has_q"] and last and l_q and l_p:
+                continue                                        # açıklama cümlesi (ör. "Acil değil")
+            else:
+                groups.append([it])
+        if not groups:
+            groups = [[_item_from_piece(raw_text, ref)]]
     items: list[RawItem] = []
-    for i, seg in enumerate(segs, 1):
-        it = RawItem(item_no=i)
-        d, dspan_text, dspan = find_date(seg, ref)
-        if d is None and doc_date[0] is not None:
-            d, dspan_text = doc_date[0], doc_date[1]
-        body = seg
-        if len(segs) == 1:
-            # tek kalemde ürün cümlesi tarih cümlesinden önce gelir
-            body = seg
-        qu = find_qty_unit(body)
-        prod = find_product(body, qu, dspan if dspan and len(segs) >= 1 else None)
-        it.product_text, it.quantity, it.unit, it.due_date = prod, qu.get("quantity"), qu.get("unit"), d
-        if prod: it.evidence_spans["product"] = prod
-        if qu.get("q_span"): it.evidence_spans["quantity"] = qu["q_span"]
-        if qu.get("u_span"): it.evidence_spans["unit"] = qu["u_span"]
-        if dspan_text: it.evidence_spans["due_date"] = dspan_text
+    for i, g in enumerate(groups, 1):
+        r = RawItem(item_no=i)
+        qx = next((x for x in g if x["has_q"]), g[0])
+        qu = qx["qu"]
+        r.quantity, r.unit = qu.get("quantity"), qu.get("unit")
+        r.product_text = next((x["product"] for x in g if x["product"]), None)
+        own = next((x for x in g if x["date"] is not None), None)
+        r.due_date, dtext = (own["date"], own["dtext"]) if own else (doc[0], doc[1])
+        if r.product_text: r.evidence_spans["product"] = r.product_text
+        if qu.get("q_span"): r.evidence_spans["quantity"] = qu["q_span"]
+        if qu.get("u_span"): r.evidence_spans["unit"] = qu["u_span"]
+        if dtext: r.evidence_spans["due_date"] = dtext
         if qu.get("vague"):
-            it.risk_flags.append("vague_quantity"); it.evidence_spans["quantity"] = qu["vague"]
-        if d is not None and d < ref:
-            it.risk_flags.append("due_date_in_past")
+            r.risk_flags.append("vague_quantity"); r.evidence_spans["quantity"] = qu["vague"]
+        if r.due_date is not None and r.due_date < ref:
+            r.risk_flags.append("due_date_in_past")
         for f in ("product", "quantity", "unit", "due_date"):
-            if getattr(it, "product_text" if f == "product" else f) is None:
-                it.missing_fields.append(f)
-        items.append(it)
+            if getattr(r, "product_text" if f == "product" else f) is None:
+                r.missing_fields.append(f)
+        items.append(r)
     return items
 
 

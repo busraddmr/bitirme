@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Katalog eşleştirme yöntemlerinin test bölümündeki başarımı.}
+\label{tab:eval_matching}
+\begin{tabular}{llrrrr}
+\toprule
+Yöntem & Sorgu & Kalem & Top-1 & Recall@5 & MRR \\
+\midrule
+BM25 & altın & 45 & 0,978 & 1,000 & 0,989 \\
+BM25 & çıkarılan & 45 & 0,978 & 1,000 & 0,989 \\
+Karakter n-gram & altın & 45 & 0,911 & 0,978 & 0,944 \\
+Karakter n-gram & çıkarılan & 45 & 0,911 & 0,978 & 0,944 \\
+Hibrit & altın & 45 & 1,000 & 1,000 & 1,000 \\
+Hibrit & çıkarılan & 45 & 1,000 & 1,000 & 1,000 \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize Hibrit ağırlıklar (karakter, token kümesi, kapsama) = (0.0, 0.5, 0.5) katalogdan üretilen ve test ürünlerini içermeyen ayar sorgularında, katalog dışı eşiği = 0.58 dev bölümünde seçilmiştir. Altın sorgu: etiketteki ürün metni; çıkarılan sorgu: bilgi çıkarıcının bulduğu metin.}
+\end{table}

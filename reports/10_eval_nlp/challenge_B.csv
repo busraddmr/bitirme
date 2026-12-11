@@ -1,0 +1,15 @@
+id,item,n_items_ok,qty_ok,unit_ok,date_ok,missing_ok,product_text,got_qty,got_unit,got_date,status,selected,top,top_score,expected,decision_ok
+CH-13,1,True,True,True,True,True,Combivir lamivudine/zidovudine 150/300 60 tabletlik a,500.0,pack,2026-12-19,matched,USA-P00119,lamivudine/zidovudine 150/300 mg combivir tablets 60 tabs,0.850455,matched,True
+CH-14,1,True,True,True,True,True,Atripla tb 30 önce,80.0,pack,2026-12-31,matched,USA-P00058,efavirenz/emtricitabine/tenofovir disoproxil fumarate 600/200/300 mg atripla tablets 30 tabs,0.844024,matched,True
+CH-15,1,True,True,True,True,True,abacavir şurubu,25.0,bottle,,matched,USA-P00006,abacavir 20 mg/ml don oral solution bottle 240 ml,1.0,ambiguous_variant,False
+CH-16,1,True,True,True,True,True,Cerrahi önlük,200.0,each,2026-12-28,not_in_catalog,,109435 hiv oraquick controls kit 3 vials,0.132075,not_in_catalog,True
+CH-16,2,True,True,True,True,True,steril gazlı bez,50.0,pack,2026-12-28,not_in_catalog,,efavirenz 30 mg/ml stocrin/sustiva oral solution bottle 180 ml,0.196667,not_in_catalog,True
+CH-17,1,True,True,True,True,True,Determine chase buffer 100 test,12.0,pack,2026-12-06,matched,USA-P00031,chase buffer determine 100 tests 2.5 ml x 1 vial,0.88614,matched,True
+CH-18,1,True,True,True,True,True,emtricitabine tenofovir 200/300 tablet 30,,pack,2026-12-20,ambiguous_variant,,emtricitabine/tenofovir disoproxil fumarate 200/300 mg tablets 30 tabs,0.896071,matched,False
+CH-19,1,True,True,True,True,True,duracell quantum alkaline batteries aaa 16 pack,6.0,pack,2026-12-17,matched,BRO-P03988,duracell quantum alkaline batteries aaa. 16 pack,0.953308,matched,True
+CH-20,1,True,True,True,True,True,Westcott all purpose 8 inç paslanmaz makas siyah 3/pack,2.0,pack,2026-12-15,matched,BRO-P01561,acm16907 westcott all purpose 8 stainless steel multipurpose scissors pointed tip black 3/pack 16907 2 3/pk 5.02 10.04,0.831373,matched,True
+CH-21,1,True,True,True,True,True,mini buzdolabı,1.0,each,2026-12-31,not_in_catalog,,mini binder clips,0.570323,matched,False
+CH-22,1,True,True,True,True,True,post-it super sticky 3x3 canary yellow 12 pads,10.0,pack,2026-12-08,matched,BRO-P08971,post-it super sticky notes 3 x 3 canary yellow 12 pads/pack 65412 sscy,0.933488,matched,True
+CH-23,1,True,True,True,True,True,fosforlu kalem sarı,5.0,box,2026-12-11,matched,BRO-P01391,757792 bic brite liner retractable highlighter with grip chisel tip yellow dozen blr11-yw 1 dz 7.37 7.37,0.783333,ambiguous_variant,False
+CH-24,1,True,True,True,True,True,staples manila folders letter 3 tab 100/pack,4.0,box,2026-12-21,matched,BRO-P10983,staples colored top-tab file folders 3 tab 5 color assortment letter size 100/pack,0.92429,matched,False
+CH-24,2,True,True,True,True,True,binder 1 inch,1.0,each,2026-12-21,ambiguous_variant,,binder 1 inch ave17011,1.0,matched,False

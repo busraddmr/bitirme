@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Eşleştirme kararının (eşleşti / katalogda yok / varyant belirsiz) beklenen sonuçla uyumu.}
+\label{tab:eval_match_decisions}
+\begin{tabular}{llrr}
+\toprule
+Bölüm & Beklenen durum & Doğru & Kalem \\
+\midrule
+dev & ambiguous\_variant & 2 & 2 \\
+dev & matched & 15 & 15 \\
+dev & not\_in\_catalog & 3 & 3 \\
+test & ambiguous\_variant & 4 & 4 \\
+test & matched & 45 & 45 \\
+test & not\_in\_catalog & 6 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}

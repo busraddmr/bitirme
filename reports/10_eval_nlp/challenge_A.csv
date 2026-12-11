@@ -1,0 +1,15 @@
+id,item,n_items_ok,qty_ok,unit_ok,date_ok,missing_ok,product_text,got_qty,got_unit,got_date,status,selected,top,top_score,expected,decision_ok
+CH-01,1,True,True,True,True,True,efavirenz 600mg tablet 30,200.0,box,2026-12-20,matched,USA-P00056,efavirenz 600 mg stocrin/sustiva tablets 30 tabs,1.0,matched,True
+CH-02,1,True,True,True,True,True,Coartem 20/120 24 blister,50.0,pack,,matched,USA-P00021,artemether/lumefantrine 20/120 mg coartem scored tablets blister 30 x 24 tabs,1.0,matched,True
+CH-03,1,True,True,True,True,True,Determine HIV test kiti,30.0,pack,2026-12-18,matched,USA-P00071,hiv 1/2 determine complete hiv kit 100 tests,0.840897,ambiguous_variant,False
+CH-04,1,True,True,True,True,True,nevirapin şurup oral suspension 10mg/ml,40.0,bottle,2026-12-16,ambiguous_variant,,nevirapine 10 mg/ml oral suspension bottle 240 ml,0.83046,ambiguous_variant,True
+CH-05,1,True,True,True,True,True,Uni-Gold HIV kit 20 test,15.0,pack,2026-12-23,matched,USA-P00090,hiv 1/2 uni-gold hiv kit 20 tests,0.899497,matched,True
+CH-05,2,True,True,True,True,True,abacavir oral solution ziagen 240ml,10.0,pack,2026-12-23,matched,USA-P00009,abacavir 20 mg/ml ziagen oral solution bottle 240 ml,1.0,matched,True
+CH-06,1,True,True,True,True,True,dijital tansiyon aleti,100.0,each,2026-12-31,not_in_catalog,,didanosine 25 mg videx chewable tablets 60 tabs,0.217391,not_in_catalog,True
+CH-07,1,True,True,True,True,True,Expo kuru silinebilir kalem siyah chisel uç 12/pack,3.0,dozen,2026-12-11,matched,BRO-P04286,expo dry erase markers chisel tip black 12/pack 80001,0.950054,matched,True
+CH-08,1,True,True,True,True,True,Duracell AA pil,4.0,pack,,ambiguous_variant,,duracell alkaline aa batteries 1.5 v 20/pack,1.0,ambiguous_variant,True
+CH-09,1,True,True,True,True,True,makas,2.0,each,2026-12-15,ambiguous_variant,,229690 description westcott all purpose 8 stainless steel standard scissors pointed tip assorted colors 3/pack,1.0,ambiguous_variant,True
+CH-09,2,True,True,True,True,True,ataş,5.0,box,2026-12-15,ambiguous_variant,,472480 staples smooth paper clips,1.0,ambiguous_variant,True
+CH-10,1,True,True,True,True,True,hp26a uyumlu toner tru red remanufactured,6.0,each,2026-12-24,matched,BRO-P13352,tru red remanufactured black standard yield toner cartridge replacement for hp 26 a cf226 a,0.82798,matched,True
+CH-11,1,True,True,True,True,True,projektör perdesi,1.0,each,2026-12-22,not_in_catalog,,paper order,0.28,not_in_catalog,True
+CH-12,1,True,True,True,True,True,bic atlantis comfort retractable ballpoint siyah,2.0,dozen,2026-12-07,matched,BRO-P02382,bic atlantis comfort retractable ballpoint pens medium point black ink dozen vcgc11 bk,1.0,matched,True

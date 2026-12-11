@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
+from tedariq.nlp.match import soft_tokens  # noqa: E402  (etiket geçerliliği eşleştiriciyle aynı kelime tanımını kullanır)
 from tedariq.io_utils import finish_run, format_tr_number, load_yaml, start_run, write_latex_table  # noqa: E402
 from tedariq.schemas import LabeledItem, LabeledRequest  # noqa: E402
 
@@ -167,6 +168,9 @@ class Generator:
         self.used: set[str] = set()
         self.ooc_evidence: list[dict[str, Any]] = []
         self.templates_used: set[str] = set()
+        self._tok_cache: dict[str, list[set[str]]] = {}
+        self._text_cache: dict[str, Optional[str]] = {}
+        self.label_rejects = 0
 
     # ---------- ürün seçimi ----------
     def pick(self, domain: str, buckets: tuple[str, ...]) -> pd.Series:
@@ -175,14 +179,46 @@ class Generator:
         if domain == "br_office":  # okunabilir kısa ad ve makul miktar
             cand = cand[cand["name_norm"].map(lambda s: len(short_name(s).split()) >= 2)
                         & (cand["typical_qty"] <= 500)]
-        row = cand.iloc[self.rng.randrange(len(cand))]
-        self.used.add(row["product_id"])
-        return row
+        # v2: talep metnindeki kısa ad katalogda yalnız bu ürünü işaret etmeli; aksi hâlde etiket
+        # "recommendation" değil "needs_clarification" olurdu (etiket geçerliliği). Tekil kısa ad yoksa ürün atlanır.
+        while True:
+            row = cand.iloc[self.rng.randrange(len(cand))]
+            self.used.add(row["product_id"])
+            cand = cand[cand["product_id"] != row["product_id"]]
+            if self.unique_text(row) is not None:
+                return row
+            self.label_rejects += 1
+
+    def _token_sets(self, domain: str) -> list[set[str]]:
+        if domain not in self._tok_cache:
+            names = self.prod.loc[self.prod["domain"] == domain, "name_norm"]
+            self._tok_cache[domain] = [soft_tokens(n) for n in names]
+        return self._tok_cache[domain]
+
+    def unique_text(self, row: pd.Series) -> Optional[str]:
+        pid = row["product_id"]
+        if pid in self._text_cache:
+            return self._text_cache[pid]
+        start = 6 if row["domain"] == "usaid_health" else 7
+        full = short_name(row["name_norm"], max_words=99)
+        sets = self._token_sets(row["domain"])
+        out = None
+        for mw in range(start, 40):
+            t = short_name(row["name_norm"], max_words=mw)
+            toks = soft_tokens(t)
+            if toks and sum(1 for s in sets if toks <= s) == 1:
+                out = t
+                break
+            if t == full:
+                break
+        self._text_cache[pid] = out
+        return out
 
     def product_text(self, row: pd.Series) -> str:
-        if row["domain"] == "usaid_health":
-            return short_name(row["name_norm"], max_words=6)
-        return short_name(row["name_norm"])
+        t = self.unique_text(row)
+        if t is None:
+            raise RuntimeError(f"{row['product_id']}: tekil kısa ad yok")
+        return t
 
     def due(self, received: datetime) -> date:
         return (received + timedelta(days=self.rng.randint(3, 20))).date()
@@ -246,14 +282,27 @@ class Generator:
         if domain == "br_office":
             key = p["name_norm"].map(lambda s: re.sub(r"\s+", " ", re.sub(COLOR_WORDS, " ", short_name(s, 9))).strip())
             has_color = p["name_norm"].str.contains(COLOR_WORDS, regex=True)
-            g = p[has_color].assign(key=key[has_color]).groupby("key")["product_id"].apply(list)
-            g = g[(g.map(len) >= 2) & (g.index.str.split().str.len() >= 3)]
+            sub = p[has_color].assign(key=key[has_color],
+                                      color=p.loc[has_color, "name_norm"].map(lambda s: " ".join(sorted(set(re.findall(COLOR_WORDS, s))))))
+            # v2: grup gerçekten renk varyantı olmalı (aynı renkli yinelenen kayıtlar belirsizlik değildir)
+            n_colors = sub.groupby("key")["color"].nunique()
+            g = sub.groupby("key")["product_id"].apply(list)
+            g = g[(g.map(len) >= 2) & (g.index.str.split().str.len() >= 3) & (n_colors.reindex(g.index) >= 2)]
             g = g[~g.index.str.contains(r"copier|lease|service|maintenance|rental|scan", regex=True)]
         else:
             attrs = p["attributes_json"].map(lambda s: json.loads(s) if s else {})
-            key = attrs.map(lambda a: f"{(a.get('molecule_test_type') or '').lower()} {(a.get('dosage_form') or '').lower()}".strip())
-            g = p.assign(key=key).groupby("key")["product_id"].apply(list)
-            g = g[(g.map(len) >= 2) & (g.index.str.len() > 3)]
+            # v2: kullanıcı dozu belirtmeden "molekül + biçim" yazar (ör. "nevirapine tablets"); grup dozla ayrışmalı
+            def form_word(a: dict) -> str:
+                f = (a.get("dosage_form") or "").lower()
+                return ("tablets" if "tablet" in f else "capsules" if "capsule" in f else
+                        "oral solution" if "solution" in f or "suspension" in f else "")
+            key = attrs.map(lambda a: f"{(a.get('molecule_test_type') or '').lower()} {form_word(a)}".strip())
+            strength = p["name_norm"].str.extract(r"(\d+(?:\.\d+)?(?:/\d+(?:\.\d+)?)*)\s*mg", expand=False)
+            sub = p.assign(key=key, strength=strength)
+            sub = sub[attrs.map(form_word) != ""]
+            n_str = sub.groupby("key")["strength"].nunique()
+            g = sub.groupby("key")["product_id"].apply(list)
+            g = g[(g.map(len) >= 2) & (g.index.str.len() > 3) & (n_str.reindex(g.index) >= 2)]
         return sorted(g.items())
 
     def item_ambiguous(self, domain: str, received: datetime, groups: list) -> Item:
@@ -500,7 +549,8 @@ Metinler yeniden yazıldıktan sonra `dev` bölümündeki taleplerin tamamı ve 
         f"senaryo tipine göre tabakalı olarak {format_tr_number(n_dev)} talep geliştirme (dev), "
         f"{format_tr_number(len(reqs) - n_dev)} talep test bölümüne ayrılmıştır. Her kalemin altın etiketleri (ürün, miktar, birim, "
         "teslim tarihi, eksik alanlar ve beklenen sonuç) veritabanındaki katalogdan ve sentetik stok kayıtlarından doldurulmuş, "
-        "net ihtiyaç değerleri elle doğrulanabilir biçimde hesaplanmıştır. Katalog dışı ürünlerin katalogda bulunmadığı anahtar "
+        "net ihtiyaç değerleri elle doğrulanabilir biçimde hesaplanmıştır. Talepte geçen kısa ürün adının katalogda yalnız etiketlenen "
+        "ürünü işaret ettiği denetlenmiş, birden çok ürüne uyan adlar varyant belirsizliği yarattığı için normal senaryolarda kullanılmamıştır. Katalog dışı ürünlerin katalogda bulunmadığı anahtar "
         f"kelime aramasıyla doğrulanmıştır. Talep metinleri {format_tr_number(len(g.templates_used))} farklı kalıpla üretilmiş taslaklardır; "
         "göreli tarih, yazıyla yazılmış sayı ve kısaltma gibi çeşitlilikler içermektedir ve ekip tarafından yeniden yazılacaktır. "
         "Etiketleme kuralları ve iki etiketçi arasındaki uyumun Cohen's kappa ile ölçülmesine ilişkin plan etiketleme kılavuzunda tanımlanmıştır.\n"
@@ -512,7 +562,9 @@ Metinler yeniden yazıldıktan sonra `dev` bölümündeki taleplerin tamamı ve 
         f"- Talep: {len(reqs)}, kalem: {n_items}, dev: {n_dev}\n"
         f"- Kullanılan metin kalıbı: {len(g.templates_used)} ({', '.join(sorted(g.templates_used))})\n"
         f"- Sonuç dağılımı (kalem): {json.dumps(pd.Series([i.gold_expected_outcome for r in reqs for i in r.items]).value_counts().to_dict(), ensure_ascii=False)}\n"
-        "- Katalog dışı kanıtı: `out_of_catalog_evidence.json`\n", encoding="utf-8")
+        "- Katalog dışı kanıtı: `out_of_catalog_evidence.json`\n"
+        f"- Etiket geçerliliği (v2): kısa adı katalogda birden çok ürüne uyduğu için atlanan ürün sayısı: {g.label_rejects}\n",
+        encoding="utf-8")
     print(json.dumps({"requests": len(reqs), "items": n_items, "dev": n_dev, "templates": len(g.templates_used)}, ensure_ascii=False))
     return 0
 

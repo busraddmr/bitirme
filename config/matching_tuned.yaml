@@ -1,0 +1,19 @@
+generated_by: scripts/08_eval_nlp.py
+method_version: match_hybrid_v1
+extractor_version: rule_tr_v2
+hybrid_weights:
+  char: 0.0
+  token_set: 0.5
+  coverage: 0.5
+threshold: 0.58
+delta_variant: 0.08
+unit_bonus: 0.03
+tuning:
+  tuning_queries: 413
+  tuning_mrr: 0.989104
+  dev_threshold_range:
+  - 0.23
+  - 0.94
+  dev_threshold_acc: 1.0
+  dev_pos_min: 1.0
+  dev_neg_max: 0.224444

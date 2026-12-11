@@ -1,0 +1,176 @@
+# Elle yazılmış zorlu test seti (v2). Şablon dışı dil: yazım hatası, Türkçe ürün adı, farklı kelime sırası,
+# "ayın 20'si" gibi tarih ifadeleri, tek cümlede birden çok kalem. Etiketler katalog sorgusuyla elle belirlendi.
+# accept: kabul edilen ürün kimlikleri (katalogda aynı ürünün yinelenen kayıtları olabildiği için liste).
+# expected: matched | not_in_catalog | ambiguous_variant.  part: A (geliştirme) | B (kapalı, yalnız sonda bir kez ölçülür)
+- id: CH-01
+  part: A
+  domain: usaid_health
+  received_at: "2026-12-10T09:30:00"
+  text: "Merhaba, efavirenz 600mg tablet (30'luk) 200 kutu lazım, ayın 20'sine kadar gelirse süper olur."
+  items:
+    - {accept: [USA-P00057, USA-P00056], expected: matched, quantity: 200, unit: box, due_date: "2026-12-20", missing: []}
+- id: CH-02
+  part: A
+  domain: usaid_health
+  received_at: "2026-12-10T09:30:00"
+  text: "Coartem 20/120 lazım, 24'lük blister olanından 50 paket. Acil değil."
+  items:
+    - {accept: [USA-P00021], expected: matched, quantity: 50, unit: pack, due_date: null, missing: [due_date]}
+- id: CH-03
+  part: A
+  domain: usaid_health
+  received_at: "2026-12-11T14:00:00"
+  text: "Determine HIV test kiti bitmek üzere, 30 paket sipariş verelim. Teslim 18.12.2026"
+  items:
+    - {accept: [], expected: ambiguous_variant, quantity: 30, unit: pack, due_date: "2026-12-18", missing: [variant]}
+- id: CH-04
+  part: A
+  domain: usaid_health
+  received_at: "2026-12-07T10:00:00"
+  text: "nevirapin şurup lazım (oral suspension 10mg/ml), 40 şişe. haftaya çarşamba"
+  items:
+    - {accept: [], expected: ambiguous_variant, quantity: 40, unit: bottle, due_date: "2026-12-16", missing: [variant]}
+- id: CH-05
+  part: A
+  domain: usaid_health
+  received_at: "2026-12-09T16:20:00"
+  text: "Uni-Gold HIV kit 20 test'lik, 15 pk. Bir de abacavir oral solution ziagen 240ml 10 pk. İkisi de 23 Aralık'a kadar."
+  items:
+    - {accept: [USA-P00090], expected: matched, quantity: 15, unit: pack, due_date: "2026-12-23", missing: []}
+    - {accept: [USA-P00009], expected: matched, quantity: 10, unit: pack, due_date: "2026-12-23", missing: []}
+- id: CH-06
+  part: A
+  domain: usaid_health
+  received_at: "2026-12-08T11:00:00"
+  text: "Klinik için 100 adet dijital tansiyon aleti istiyoruz, 31 aralık"
+  items:
+    - {accept: [], expected: not_in_catalog, quantity: 100, unit: each, due_date: "2026-12-31", missing: []}
+- id: CH-07
+  part: A
+  domain: br_office
+  received_at: "2026-12-10T10:00:00"
+  text: "Expo kuru silinebilir kalem siyah chisel uç 12'li paket, 3 düzine. Cuma'ya kadar."
+  items:
+    - {accept: [BRO-P04267, BRO-P04274, BRO-P04286], expected: matched, quantity: 3, unit: dozen, due_date: "2026-12-11", missing: []}
+- id: CH-08
+  part: A
+  domain: br_office
+  received_at: "2026-12-10T10:00:00"
+  text: "Duracell AA pil lazım, 4 paket. En kısa sürede."
+  items:
+    - {accept: [], expected: ambiguous_variant, quantity: 4, unit: pack, due_date: null, missing: [due_date, variant]}
+- id: CH-09
+  part: A
+  domain: br_office
+  received_at: "2026-12-04T15:00:00"
+  text: "Muhasebe için 2 adet makas + 5 kutu ataş gerekli. 15 aralık"
+  items:
+    - {accept: [], expected: ambiguous_variant, quantity: 2, unit: each, due_date: "2026-12-15", missing: [variant]}
+    - {accept: [], expected: ambiguous_variant, quantity: 5, unit: box, due_date: "2026-12-15", missing: [variant]}
+- id: CH-10
+  part: A
+  domain: br_office
+  received_at: "2026-12-10T08:45:00"
+  text: "hp26a uyumlu toner (tru red remanufactured) 6 adet, 2 hafta içinde"
+  items:
+    - {accept: [BRO-P13352], expected: matched, quantity: 6, unit: each, due_date: "2026-12-24", missing: []}
+- id: CH-11
+  part: A
+  domain: br_office
+  received_at: "2026-12-10T08:45:00"
+  text: "Toplantı salonu için projektör perdesi lazım 1 adet. 22 aralık"
+  items:
+    - {accept: [], expected: not_in_catalog, quantity: 1, unit: each, due_date: "2026-12-22", missing: []}
+- id: CH-12
+  part: A
+  domain: br_office
+  received_at: "2026-12-02T13:00:00"
+  text: "bic atlantis comfort retractable ballpoint siyah, iki düzine lütfen. teslim önümüzdeki pazartesi"
+  items:
+    - {accept: [BRO-P02382], expected: matched, quantity: 2, unit: dozen, due_date: "2026-12-07", missing: []}
+- id: CH-13
+  part: B
+  domain: usaid_health
+  received_at: "2026-12-09T09:00:00"
+  text: "Combivir (lamivudine/zidovudine 150/300) 60 tabletlik 500 paket rica ediyorum. 19 Aralık'a kadar."
+  items:
+    - {accept: [USA-P00119], expected: matched, quantity: 500, unit: pack, due_date: "2026-12-19", missing: []}
+- id: CH-14
+  part: B
+  domain: usaid_health
+  received_at: "2026-12-09T09:00:00"
+  text: "Atripla tb 30'luk lazim 80 pk, yılbaşından önce"
+  items:
+    - {accept: [USA-P00058], expected: matched, quantity: 80, unit: pack, due_date: "2026-12-31", missing: []}
+- id: CH-15
+  part: B
+  domain: usaid_health
+  received_at: "2026-12-11T10:30:00"
+  text: "Depoya abacavir şurubu gelsin, 25 şişe. tarih farketmez"
+  items:
+    - {accept: [], expected: ambiguous_variant, quantity: 25, unit: bottle, due_date: null, missing: [due_date, variant]}
+- id: CH-16
+  part: B
+  domain: usaid_health
+  received_at: "2026-12-11T10:30:00"
+  text: "Cerrahi önlük 200 adet ve steril gazlı bez 50 paket, 28 aralık"
+  items:
+    - {accept: [], expected: not_in_catalog, quantity: 200, unit: each, due_date: "2026-12-28", missing: []}
+    - {accept: [], expected: not_in_catalog, quantity: 50, unit: pack, due_date: "2026-12-28", missing: []}
+- id: CH-17
+  part: B
+  domain: usaid_health
+  received_at: "2026-12-03T12:00:00"
+  text: "Determine chase buffer 100 test, 12 pk. 3 gün sonra olsun."
+  items:
+    - {accept: [USA-P00031], expected: matched, quantity: 12, unit: pack, due_date: "2026-12-06", missing: []}
+- id: CH-18
+  part: B
+  domain: usaid_health
+  received_at: "2026-12-03T12:00:00"
+  text: "emtricitabine tenofovir 200/300 tablet 30'lu, birkaç paket yeter. 20.12"
+  items:
+    - {accept: [USA-P00061], expected: matched, quantity: null, unit: pack, due_date: "2026-12-20", missing: [quantity], flags: [vague_quantity]}
+- id: CH-19
+  part: B
+  domain: br_office
+  received_at: "2026-12-10T14:00:00"
+  text: "duracell quantum alkaline batteries aaa 16 pack, 6 paket. 17 aralık"
+  items:
+    - {accept: [BRO-P03988], expected: matched, quantity: 6, unit: pack, due_date: "2026-12-17", missing: []}
+- id: CH-20
+  part: B
+  domain: br_office
+  received_at: "2026-12-10T14:00:00"
+  text: "Westcott all purpose 8 inç paslanmaz makas, siyah, 3'lü paket - 2 pk. haftaya salı"
+  items:
+    - {accept: [BRO-P01561], expected: matched, quantity: 2, unit: pack, due_date: "2026-12-15", missing: []}
+- id: CH-21
+  part: B
+  domain: br_office
+  received_at: "2026-12-10T14:00:00"
+  text: "Ofise mini buzdolabı alınması gerekiyor, 1 adet, ay sonuna kadar"
+  items:
+    - {accept: [BRO-P01632, BRO-P01829, BRO-P03688, BRO-P12756], expected: matched, quantity: 1, unit: each, due_date: "2026-12-31", missing: []}
+- id: CH-22
+  part: B
+  domain: br_office
+  received_at: "2026-12-01T09:00:00"
+  text: "post-it super sticky 3x3 canary yellow 12 pads, 10 paket. 8 aralık"
+  items:
+    - {accept: [BRO-P08971, BRO-P08972], expected: matched, quantity: 10, unit: pack, due_date: "2026-12-08", missing: []}
+- id: CH-23
+  part: B
+  domain: br_office
+  received_at: "2026-12-01T09:00:00"
+  text: "fosforlu kalem sarı lazım 5 kutu, 10 gün içinde"
+  items:
+    - {accept: [], expected: ambiguous_variant, quantity: 5, unit: box, due_date: "2026-12-11", missing: [variant]}
+- id: CH-24
+  part: B
+  domain: br_office
+  received_at: "2026-12-11T16:00:00"
+  text: "staples manila folders letter 3 tab 100'lük kutu, 4 kt; ayrıca 1 adet binder 1 inch. 21 aralık"
+  items:
+    - {accept: [BRO-P11656], expected: matched, quantity: 4, unit: box, due_date: "2026-12-21", missing: []}
+    - {accept: [BRO-P02657], expected: matched, quantity: 1, unit: each, due_date: "2026-12-21", missing: []}

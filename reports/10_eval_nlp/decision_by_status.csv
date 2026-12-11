@@ -1,0 +1,7 @@
+split,expected,sum,count
+dev,ambiguous_variant,2,2
+dev,matched,15,15
+dev,not_in_catalog,3,3
+test,ambiguous_variant,4,4
+test,matched,45,45
+test,not_in_catalog,6,6
