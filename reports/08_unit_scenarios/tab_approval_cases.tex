@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Onay seviyesi birim test vakaları.}
+\label{tab:approval_cases}
+\begin{tabular}{llrll}
+\toprule
+Vaka & Durum & Tutar & Tetikleyiciler & Seviye \\
+\midrule
+P01 & Limit altı, gerçek stok & 150,00 & — & standart \\
+P02 & Limit üstü & 750,00 & amount\_over\_limit & yönetici \\
+P03 & Limite tam eşit (aşmaz) & 500,00 & — & standart \\
+P04 & Teslim kaydı az tedarikçi & 150,00 & low\_supplier\_history & yönetici \\
+P05 & Tutar limiti tanımsız & 150,00 & policy\_not\_configured & yönetici \\
+P06 & Yalnız sentetik stok bayrağı & 150,00 & synthetic\_stock\_used & standart \\
+P07 & Tek sıralanabilir tedarikçi & 150,00 & single\_supplier & yönetici \\
+P08 & Varsayılan config (iki limit de null) & 150,00 & policy\_not\_configured, synthetic\_stock\_used & yönetici \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize Tutar = net ihtiyaç × birinci sıradaki tedarikçinin ortalama birim fiyatı. Limitler örnek değerdir, kurum politikası değildir.}
+\end{table}

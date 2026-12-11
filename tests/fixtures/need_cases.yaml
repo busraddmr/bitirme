@@ -1,0 +1,126 @@
+# Aşama H – elle hesaplanmış vakalar (need_cases.yaml). scripts/07_make_unit_fixtures.py ile üretildi.
+- id: N01
+  description: Stok sıfır
+  requested_qty: 100
+  unit: box
+  inventory:
+    on_hand_qty: 0
+    reserved_qty: 0
+    unit: box
+  expected_available_qty: 0
+  expected_net_need: 100
+  expected_status: purchase_required
+  calculation: available = 0 − 0 = 0; net_need = max(0, 100 − 0) = 100
+- id: N02
+  description: Stok talepten az (ara rapor örneği)
+  requested_qty: 100
+  unit: box
+  inventory:
+    on_hand_qty: 40
+    reserved_qty: 0
+    unit: box
+  expected_available_qty: 40
+  expected_net_need: 60
+  expected_status: purchase_required
+  calculation: available = 40 − 0 = 40; net_need = max(0, 100 − 40) = 60
+- id: N03
+  description: Stok talebe eşit
+  requested_qty: 100
+  unit: box
+  inventory:
+    on_hand_qty: 100
+    reserved_qty: 0
+    unit: box
+  expected_available_qty: 100
+  expected_net_need: 0.0
+  expected_status: no_purchase_needed
+  calculation: available = 100 − 0 = 100; net_need = max(0, 100 − 100) = 0
+- id: N04
+  description: Stok talepten fazla
+  requested_qty: 100
+  unit: box
+  inventory:
+    on_hand_qty: 150
+    reserved_qty: 0
+    unit: box
+  expected_available_qty: 150
+  expected_net_need: 0.0
+  expected_status: no_purchase_needed
+  calculation: available = 150 − 0 = 150; net_need = max(0, 100 − 150) = 0
+- id: N05
+  description: Rezerve stok var
+  requested_qty: 100
+  unit: box
+  inventory:
+    on_hand_qty: 80
+    reserved_qty: 30
+    unit: box
+  expected_available_qty: 50
+  expected_net_need: 50
+  expected_status: purchase_required
+  calculation: available = 80 − 30 = 50; net_need = max(0, 100 − 50) = 50
+- id: N06
+  description: Ondalıklı miktar
+  requested_qty: 2.5
+  unit: ream
+  inventory:
+    on_hand_qty: 1.0
+    reserved_qty: 0
+    unit: ream
+  expected_available_qty: 1.0
+  expected_net_need: 1.5
+  expected_status: purchase_required
+  calculation: available = 1 − 0 = 1; net_need = max(0, 2.5 − 1) = 1.5
+- id: N07
+  description: Tüm stok rezerve
+  requested_qty: 10
+  unit: each
+  inventory:
+    on_hand_qty: 25
+    reserved_qty: 25
+    unit: each
+  expected_available_qty: 0
+  expected_net_need: 10
+  expected_status: purchase_required
+  calculation: available = 25 − 25 = 0; net_need = max(0, 10 − 0) = 10
+- id: N08
+  description: Büyük miktar (USAID)
+  requested_qty: 4700
+  unit: pack
+  inventory:
+    on_hand_qty: 2350
+    reserved_qty: 0
+    unit: pack
+  expected_available_qty: 2350
+  expected_net_need: 2350
+  expected_status: purchase_required
+  calculation: available = 2350 − 0 = 2350; net_need = max(0, 4700 − 2350) = 2350
+- id: N09
+  description: Bir birim eksik
+  requested_qty: 12
+  unit: each
+  inventory:
+    on_hand_qty: 11
+    reserved_qty: 0
+    unit: each
+  expected_available_qty: 11
+  expected_net_need: 1
+  expected_status: purchase_required
+  calculation: available = 11 − 0 = 11; net_need = max(0, 12 − 11) = 1
+- id: N10
+  description: Birim uyuşmazlığı (talep kutu, stok adet)
+  requested_qty: 10
+  unit: box
+  inventory:
+    on_hand_qty: 50
+    reserved_qty: 0
+    unit: each
+  expected_error: unit_mismatch
+  calculation: Birimler farklı (box ≠ each); dönüşüm katsayısı tanımlı değil → hesap yapılmaz, hata beklenir
+- id: N11
+  description: Stok kaydı yok
+  requested_qty: 5
+  unit: each
+  inventory: null
+  expected_status: no_stock_record
+  calculation: Ürünün stok kaydı yok → net ihtiyaç hesaplanmaz; durum no_stock_record (FG5'teki insufficient_data ile aynı şey değildir)

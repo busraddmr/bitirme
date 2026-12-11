@@ -1,0 +1,144 @@
+# Aşama H – elle hesaplanmış vakalar (approval_cases.yaml). scripts/07_make_unit_fixtures.py ile üretildi.
+- id: P01
+  description: Limit altı, gerçek stok
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy: &id001
+    amount_limit: 500.0
+    currency: USD
+    min_delivery_records: 5
+    wilson_z: 1.96
+  net_need: 60
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 20
+  n_rankable_suppliers: 3
+  synthetic_stock_used: false
+  expected_amount: 150.0
+  expected_triggers: []
+  expected_tier: standard
+  calculation:
+  - tutar = 60 × 2.5 = 150
+  - 150 ≤ 500
+- id: P02
+  description: Limit üstü
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy: *id001
+  net_need: 300
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 20
+  n_rankable_suppliers: 3
+  synthetic_stock_used: false
+  expected_amount: 750.0
+  expected_triggers:
+  - amount_over_limit
+  expected_tier: manager_required
+  calculation:
+  - tutar = 300 × 2.5 = 750
+  - 750 > 500
+- id: P03
+  description: Limite tam eşit (aşmaz)
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy: *id001
+  net_need: 200
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 20
+  n_rankable_suppliers: 3
+  synthetic_stock_used: false
+  expected_amount: 500.0
+  expected_triggers: []
+  expected_tier: standard
+  calculation:
+  - tutar = 200 × 2.5 = 500
+  - 500 ≤ 500
+- id: P04
+  description: Teslim kaydı az tedarikçi
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy: *id001
+  net_need: 60
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 2
+  n_rankable_suppliers: 3
+  synthetic_stock_used: false
+  expected_amount: 150.0
+  expected_triggers:
+  - low_supplier_history
+  expected_tier: manager_required
+  calculation:
+  - tutar = 60 × 2.5 = 150
+  - 150 ≤ 500
+  - teslim kaydı 2 < 5
+- id: P05
+  description: Tutar limiti tanımsız
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy:
+    amount_limit: null
+    currency: USD
+    min_delivery_records: 5
+    wilson_z: 1.96
+  net_need: 60
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 20
+  n_rankable_suppliers: 3
+  synthetic_stock_used: false
+  expected_amount: 150.0
+  expected_triggers:
+  - policy_not_configured
+  expected_tier: manager_required
+  calculation:
+  - tutar = 60 × 2.5 = 150
+  - limitlerden en az biri tanımsız → policy_not_configured
+- id: P06
+  description: Yalnız sentetik stok bayrağı
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy: *id001
+  net_need: 60
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 20
+  n_rankable_suppliers: 3
+  synthetic_stock_used: true
+  expected_amount: 150.0
+  expected_triggers:
+  - synthetic_stock_used
+  expected_tier: standard
+  calculation:
+  - tutar = 60 × 2.5 = 150
+  - 150 ≤ 500
+  - sentetik stok kullanıldı (bilgi bayrağı, yönetici onayı gerektirmez)
+- id: P07
+  description: Tek sıralanabilir tedarikçi
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy: *id001
+  net_need: 60
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 20
+  n_rankable_suppliers: 1
+  synthetic_stock_used: false
+  expected_amount: 150.0
+  expected_triggers:
+  - single_supplier
+  expected_tier: manager_required
+  calculation:
+  - tutar = 60 × 2.5 = 150
+  - 150 ≤ 500
+  - sıralanabilir tek tedarikçi
+- id: P08
+  description: Varsayılan config (iki limit de null)
+  note: Limitler örnek değerdir, kurum politikası değildir.
+  policy:
+    amount_limit: null
+    currency: USD
+    min_delivery_records: null
+    wilson_z: 1.96
+  net_need: 60
+  first_supplier_mean_unit_price: 2.5
+  first_supplier_delivery_records: 20
+  n_rankable_suppliers: 3
+  synthetic_stock_used: true
+  expected_amount: 150.0
+  expected_triggers:
+  - policy_not_configured
+  - synthetic_stock_used
+  expected_tier: manager_required
+  calculation:
+  - tutar = 60 × 2.5 = 150
+  - limitlerden en az biri tanımsız → policy_not_configured
+  - sentetik stok kullanıldı (bilgi bayrağı, yönetici onayı gerektirmez)

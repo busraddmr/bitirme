@@ -1,0 +1,338 @@
+# Aşama H – elle hesaplanmış vakalar (ranking_cases.yaml). scripts/07_make_unit_fixtures.py ile üretildi.
+- id: R01
+  description: Eşit ağırlık
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 0.3333333
+    lead_time: 0.3333333
+    on_time_rate: 0.3333334
+  suppliers: &id001
+  - &id002
+    id: A
+    price: 10.0
+    lead_time: 30.0
+    on_time_rate: 0.9
+  - &id003
+    id: B
+    price: 12.0
+    lead_time: 20.0
+    on_time_rate: 0.95
+  - id: C
+    price: 15.0
+    lead_time: 25.0
+    on_time_rate: 0.8
+  expected_scores:
+    A:
+      price: 1.0
+      lead_time: 0.0
+      on_time_rate: 0.6667
+    B:
+      price: 0.6
+      lead_time: 1.0
+      on_time_rate: 1.0
+    C:
+      price: 0.0
+      lead_time: 0.5
+      on_time_rate: 0.0
+  expected_totals:
+    A: 0.5556
+    B: 0.8667
+    C: 0.1667
+  expected_order:
+  - B
+  - A
+  - C
+  expected_missing_criteria: []
+  expected_excluded: []
+  effective_weights:
+    price: 0.3333
+    lead_time: 0.3333
+    on_time_rate: 0.3333
+  calculation:
+  - 'price: min = 10, max = 15 → A = 1, B = 0.6, C = 0'
+  - 'lead_time: min = 20, max = 30 → A = 0, B = 1, C = 0.5'
+  - 'on_time_rate: min = 0.8, max = 0.95 → A = 0.6667, B = 1, C = 0'
+  - toplam(A) = 0.3333×1 + 0.3333×0 + 0.3333×0.6667 = 0.5556
+  - toplam(B) = 0.3333×0.6 + 0.3333×1 + 0.3333×1 = 0.8667
+  - toplam(C) = 0.3333×0 + 0.3333×0.5 + 0.3333×0 = 0.1667
+- id: R02
+  description: Yalnız fiyat (en ucuz tedarikçi taban çizgisi)
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 1.0
+    lead_time: 0.0
+    on_time_rate: 0.0
+  suppliers: *id001
+  expected_scores:
+    A:
+      price: 1.0
+    B:
+      price: 0.6
+    C:
+      price: 0.0
+  expected_totals:
+    A: 1.0
+    B: 0.6
+    C: 0.0
+  expected_order:
+  - A
+  - B
+  - C
+  expected_missing_criteria: []
+  expected_excluded: []
+  effective_weights:
+    price: 1.0
+  calculation:
+  - 'price: min = 10, max = 15 → A = 1, B = 0.6, C = 0'
+  - toplam(A) = 1×1 = 1
+  - toplam(B) = 1×0.6 = 0.6
+  - toplam(C) = 1×0 = 0
+- id: R03
+  description: Ucuz ama geç teslim eden tedarikçi geriye düşer (H5)
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 0.4
+    lead_time: 0.3
+    on_time_rate: 0.3
+  suppliers:
+  - id: A
+    price: 10.0
+    lead_time: 40.0
+    on_time_rate: 0.6
+  - id: B
+    price: 11.0
+    lead_time: 30.0
+    on_time_rate: 0.95
+  expected_scores:
+    A:
+      price: 1.0
+      lead_time: 0.0
+      on_time_rate: 0.0
+    B:
+      price: 0.0
+      lead_time: 1.0
+      on_time_rate: 1.0
+  expected_totals:
+    A: 0.4
+    B: 0.6
+  expected_order:
+  - B
+  - A
+  expected_missing_criteria: []
+  expected_excluded: []
+  effective_weights:
+    price: 0.4
+    lead_time: 0.3
+    on_time_rate: 0.3
+  calculation:
+  - 'price: min = 10, max = 11 → A = 1, B = 0'
+  - 'lead_time: min = 30, max = 40 → A = 0, B = 1'
+  - 'on_time_rate: min = 0.6, max = 0.95 → A = 0, B = 1'
+  - toplam(A) = 0.4×1 + 0.3×0 + 0.3×0 = 0.4
+  - toplam(B) = 0.4×0 + 0.3×1 + 0.3×1 = 0.6
+- id: R04
+  description: 'Eşitlik bozma: toplam eşit → düşük fiyat'
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 0.5
+    lead_time: 0.5
+    on_time_rate: 0.0
+  suppliers:
+  - id: B
+    price: 20.0
+    lead_time: 20.0
+    on_time_rate: 0.9
+  - id: A
+    price: 10.0
+    lead_time: 40.0
+    on_time_rate: 0.9
+  expected_scores:
+    B:
+      price: 0.0
+      lead_time: 1.0
+    A:
+      price: 1.0
+      lead_time: 0.0
+  expected_totals:
+    B: 0.5
+    A: 0.5
+  expected_order:
+  - A
+  - B
+  expected_missing_criteria: []
+  expected_excluded: []
+  effective_weights:
+    price: 0.5
+    lead_time: 0.5
+  calculation:
+  - 'price: min = 10, max = 20 → B = 0, A = 1'
+  - 'lead_time: min = 20, max = 40 → B = 1, A = 0'
+  - toplam(B) = 0.5×0 + 0.5×1 = 0.5
+  - toplam(A) = 0.5×1 + 0.5×0 = 0.5
+- id: R05
+  description: Teslim ölçütleri tüm adaylarda eksik (Baton Rouge)
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 0.5
+    lead_time: 0.2
+    on_time_rate: 0.3
+  suppliers:
+  - id: A
+    price: 4.5
+    lead_time: null
+    on_time_rate: null
+  - id: B
+    price: 3.0
+    lead_time: null
+    on_time_rate: null
+  - id: C
+    price: 6.0
+    lead_time: null
+    on_time_rate: null
+  expected_scores:
+    A:
+      price: 0.5
+    B:
+      price: 1.0
+    C:
+      price: 0.0
+  expected_totals:
+    A: 0.5
+    B: 1.0
+    C: 0.0
+  expected_order:
+  - B
+  - A
+  - C
+  expected_missing_criteria:
+  - lead_time
+  - on_time_rate
+  expected_excluded: []
+  effective_weights:
+    price: 1.0
+  calculation:
+  - 'Eksik ölçüt: lead_time, on_time_rate; kalan ağırlıklar oransal ölçeklendi: price = 0.5/0.5 = 1'
+  - 'price: min = 3, max = 6 → A = 0.5, B = 1, C = 0'
+  - toplam(A) = 1×0.5 = 0.5
+  - toplam(B) = 1×1 = 1
+  - toplam(C) = 1×0 = 0
+- id: R06
+  description: Dağıtım merkezi sıralamaya alınmaz
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 0.4
+    lead_time: 0.3
+    on_time_rate: 0.3
+  suppliers:
+  - *id002
+  - *id003
+  - id: DC
+    price: 8.0
+    lead_time: 15.0
+    on_time_rate: 0.99
+    include_in_ranking: false
+    exclusion_reason: distribution_center
+  expected_scores:
+    A:
+      price: 1.0
+      lead_time: 0.0
+      on_time_rate: 0.0
+    B:
+      price: 0.0
+      lead_time: 1.0
+      on_time_rate: 1.0
+  expected_totals:
+    A: 0.4
+    B: 0.6
+  expected_order:
+  - B
+  - A
+  expected_missing_criteria: []
+  expected_excluded:
+  - supplier_id: DC
+    reason: distribution_center
+  effective_weights:
+    price: 0.4
+    lead_time: 0.3
+    on_time_rate: 0.3
+  calculation:
+  - 'price: min = 10, max = 12 → A = 1, B = 0'
+  - 'lead_time: min = 20, max = 30 → A = 0, B = 1'
+  - 'on_time_rate: min = 0.9, max = 0.95 → A = 0, B = 1'
+  - toplam(A) = 0.4×1 + 0.3×0 + 0.3×0 = 0.4
+  - toplam(B) = 0.4×0 + 0.3×1 + 0.3×1 = 0.6
+- id: R07
+  description: Ağırlık toplamı 1 değil → hata
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 0.5
+    lead_time: 0.3
+    on_time_rate: 0.3
+  suppliers: *id001
+  expected_error: weights_must_sum_to_one
+  calculation: Σ ağırlık = 1.1 ≠ 1
+- id: R08
+  description: Dört tedarikçi, fiyat ağırlıklı
+  rule: 'min-max: küçük iyi (max−x)/(max−min), büyük iyi (x−min)/(max−min), max = min ise 1; toplam = Σ ağırlık × skor; eşitlikte düşük fiyat, sonra supplier_id'
+  weights:
+    price: 0.5
+    lead_time: 0.2
+    on_time_rate: 0.3
+  suppliers:
+  - id: A
+    price: 2.0
+    lead_time: 60.0
+    on_time_rate: 0.7
+  - id: B
+    price: 2.5
+    lead_time: 45.0
+    on_time_rate: 0.85
+  - id: C
+    price: 3.0
+    lead_time: 30.0
+    on_time_rate: 0.95
+  - id: D
+    price: 2.2
+    lead_time: 50.0
+    on_time_rate: 0.9
+  expected_scores:
+    A:
+      price: 1.0
+      lead_time: 0.0
+      on_time_rate: 0.0
+    B:
+      price: 0.5
+      lead_time: 0.5
+      on_time_rate: 0.6
+    C:
+      price: 0.0
+      lead_time: 1.0
+      on_time_rate: 1.0
+    D:
+      price: 0.8
+      lead_time: 0.3333
+      on_time_rate: 0.8
+  expected_totals:
+    A: 0.5
+    B: 0.53
+    C: 0.5
+    D: 0.7067
+  expected_order:
+  - D
+  - B
+  - A
+  - C
+  expected_missing_criteria: []
+  expected_excluded: []
+  effective_weights:
+    price: 0.5
+    lead_time: 0.2
+    on_time_rate: 0.3
+  calculation:
+  - 'price: min = 2, max = 3 → A = 1, B = 0.5, C = 0, D = 0.8'
+  - 'lead_time: min = 30, max = 60 → A = 0, B = 0.5, C = 1, D = 0.3333'
+  - 'on_time_rate: min = 0.7, max = 0.95 → A = 0, B = 0.6, C = 1, D = 0.8'
+  - toplam(A) = 0.5×1 + 0.2×0 + 0.3×0 = 0.5
+  - toplam(B) = 0.5×0.5 + 0.2×0.5 + 0.3×0.6 = 0.53
+  - toplam(C) = 0.5×0 + 0.2×1 + 0.3×1 = 0.5
+  - toplam(D) = 0.5×0.8 + 0.2×0.3333 + 0.3×0.8 = 0.7067

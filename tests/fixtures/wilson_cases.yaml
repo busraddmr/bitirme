@@ -1,0 +1,52 @@
+# Aşama H – elle hesaplanmış vakalar (wilson_cases.yaml). scripts/07_make_unit_fixtures.py ile üretildi.
+- id: W01
+  n_not_late: 2
+  n_delivery_records: 2
+  z: 1.96
+  expected_raw_rate: 1.0
+  expected_wilson_lb: 0.342
+  calculation: p = 2/2 = 1; z = 1,96; LB = (p + z²/2n − z√(p(1−p)/n + z²/4n²)) / (1 + z²/n) = 0.342
+- id: W02
+  n_not_late: 95
+  n_delivery_records: 100
+  z: 1.96
+  expected_raw_rate: 0.95
+  expected_wilson_lb: 0.888
+  calculation: p = 95/100 = 0.95; z = 1,96; LB = (p + z²/2n − z√(p(1−p)/n + z²/4n²)) / (1 + z²/n) = 0.888
+- id: W03
+  n_not_late: 0
+  n_delivery_records: 5
+  z: 1.96
+  expected_raw_rate: 0.0
+  expected_wilson_lb: 0.0
+  calculation: p = 0/5 = 0; z = 1,96; LB = (p + z²/2n − z√(p(1−p)/n + z²/4n²)) / (1 + z²/n) = 0.0
+- id: W04
+  n_not_late: 0
+  n_delivery_records: 0
+  z: 1.96
+  expected_raw_rate: null
+  expected_wilson_lb: null
+  calculation: n = 0 → oran tanımsız, alt sınır None
+- id: W05
+  n_not_late: 9
+  n_delivery_records: 10
+  z: 1.96
+  expected_raw_rate: 0.9
+  expected_wilson_lb: 0.596
+  calculation: p = 9/10 = 0.9; z = 1,96; LB = (p + z²/2n − z√(p(1−p)/n + z²/4n²)) / (1 + z²/n) = 0.596
+- id: W06
+  description: Az kayıtlı tedarikçi ham oranla öne geçer, Wilson alt sınırıyla geriye düşer
+  suppliers:
+  - id: X
+    n_not_late: 2
+    n_delivery_records: 2
+  - id: Y
+    n_not_late: 95
+    n_delivery_records: 100
+  expected_order_by_raw_rate:
+  - X
+  - Y
+  expected_order_by_wilson_lb:
+  - Y
+  - X
+  calculation: 'ham: X = 1,000 > Y = 0,950; Wilson: X = 0.342 < Y = 0.888'

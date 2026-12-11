@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{İhtiyaç analizi birim test vakaları ve beklenen net ihtiyaç.}
+\label{tab:need_cases}
+\begin{tabular}{llrrl}
+\toprule
+Vaka & Durum & Talep & Stok / rezerve & Beklenen \\
+\midrule
+N01 & Stok sıfır & 100 & 0 / 0 & 100 \\
+N02 & Stok talepten az (ara rapor örneği) & 100 & 40 / 0 & 60 \\
+N03 & Stok talebe eşit & 100 & 100 / 0 & 0 \\
+N04 & Stok talepten fazla & 100 & 150 / 0 & 0 \\
+N05 & Rezerve stok var & 100 & 80 / 30 & 50 \\
+N06 & Ondalıklı miktar & 2,50 & 1 / 0 & 1,50 \\
+N07 & Tüm stok rezerve & 10 & 25 / 25 & 10 \\
+N08 & Büyük miktar (USAID) & 4.700 & 2.350 / 0 & 2.350 \\
+N09 & Bir birim eksik & 12 & 11 / 0 & 1 \\
+N10 & Birim uyuşmazlığı (talep kutu, stok adet) & 10 & 50 / 0 & unit\_mismatch \\
+N11 & Stok kaydı yok & 5 & — & no\_stock\_record \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}
+{\footnotesize Net ihtiyaç = max(0, talep − (eldeki − rezerve)).}
+\end{table}
