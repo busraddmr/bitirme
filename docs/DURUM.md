@@ -19,7 +19,7 @@
 | 0 – Veri indirme | Onaylandı ve commit'lendi (`br_current`, kesim `2026-10-16`). |
 | A – Profil | Onaylandı ve commit'lendi (`config/column_map.yaml` yazıldı). |
 | B – USAID temizleme | Tamamlandı ve commit'lendi: 10.324 satır korundu, 184 ürün, 73 tedarikçi; teslim dağılımı ara raporla aynı (%27,3 / %61,3 / %11,5), RDC hariç zamanında teslim %86,5. |
-| C – Baton Rouge temizleme | Sırada. B3 sonunda ONAY NOKTASI 2 var. |
+| C – Baton Rouge temizleme | Tamamlandı (ONAY NOKTASI 2, Claude kararıyla): 24.593 ofis kalemi, 14.058 ürün, 154 tedarikçi; ≥2 tedarikçili ürün yalnız 106. |
 | D–I | Bekliyor |
 
 ## Alınan kararlar
@@ -35,6 +35,8 @@
    - Birim eşlemesine `DZ/DOZEN -> dozen`, `RM -> ream`, `CT -> carton`, `ST -> set` eklendi; birimi boş `D` satırları (`7.396` satır) atılmaz, temizlemede `unit` `NULL` bırakılır ve sayısı raporlanır.
 7. **Yuvarlama:** Sentetik stokta `round()` yerine `floor(x + 0.5)` kullanılır, çünkü `round(0.5) = 0` olur.
 8. **`insufficient_data`:** Yalnızca FG5 anlamında kullanılır (sıralanabilir tedarikçi yok). Stok kaydı olmayan test vakası `no_stock_record` olarak işaretlenir.
+9. **ONAY NOKTASI 2 (11.12.2026, kullanıcı kararı Claude'a bıraktı):** Ofis filtresi = emtia kodu `615`/`620`/`645` + `203`/`204`/`207` kodlarında yalnız toner/kartuş + kod boşsa kelime kalıpları (negatif liste ile). `600` (fotokopi kiralama/servis) dışarıda. `staple` kelimesi "Staples" markası yüzünden `stapler` kalıplarıyla değiştirildi. Kurallar `config/column_map.yaml` → `office_filter`.
+10. **Baton Rouge rolü:** Kalemlerin %78'i tek tedarikçiden (Staples); katalogda ≥2 tedarikçili ürün 106. Bu yüzden `br_office` FG1–FG3 (metin ve katalog eşleştirme) için kullanılır; tedarikçi sıralamasının ana alanı `usaid_health`'tir. Bulgu Aşama F'de sayılarla rapora yazılır.
 
 ## Rapor
 - Dosyalar `Desktop\bitirme` klasöründe: `rapor_iskelet.tex` (bölüm ↔ aşama haritası ve durum), `rapor_parcalari.tex` (hazır metin parçaları), `kaynakca.bib` (17 makale, DOI'leri Crossref'ten doğrulandı, ayrıca `usaid` ve `batonrouge` girdileri).

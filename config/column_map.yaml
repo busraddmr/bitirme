@@ -63,9 +63,35 @@ br_office:
     class_equals: "SOLE"
     independent_contractor_when_class_empty: "Y"
   office_filter:
-    primary_commodity_prefixes: ["615", "620"]
-    candidate_commodity_prefixes: ["600", "645"]
+    # ONAY NOKTASI 2 önerisi (11.12.2026): 645 kâğıt ürünleri eklendi; 600 (fotokopi makinesi kiralama/servis) dışarıda.
+    primary_commodity_prefixes: ["615", "620", "645"]
+    rejected_commodity_prefixes: ["600"]
+    # Yazıcı sarfı: bilgisayar/yazıcı aksesuar kodlarında yalnız toner/kartuş/drum kalemleri
+    printer_supply_prefixes: ["203", "204", "207"]
+    printer_supply_regex: '\bTONER\b|\bINK\s+CARTRIDGE|\bPRINTER\s+CARTRIDGE|\bDRUM\s+UNIT|\bIMAGING\s+DRUM'
     keywords_fallback_only_when_commodity_code_empty: true
+    # Emtia kodu boş satırlarda kelime kalıpları (kelime sınırlı, büyük/küçük harf duyarsız).
+    # "staple" kaldırıldı: "Staples" mağaza markası binlerce ilgisiz kalemi yakalıyordu.
+    keyword_patterns:
+      paper: '\bPAPERS?\b'
+      copy: '\bCOPY\b'
+      toner: '\bTONERS?\b'
+      ink: '\bINKS?\b'
+      cartridge: '\bCARTRIDGES?\b'
+      pen: '\bPENS?\b'
+      pencil: '\bPENCILS?\b'
+      marker: '\bMARKERS?\b'
+      folder: '\bFOLDERS?\b'
+      envelope: '\bENVELOPES?\b'
+      stapler: '\bSTAPLERS?\b|\bSTAPLE\s+REMOVERS?\b|\bSTANDARD\s+STAPLES\b'
+      binder: '\bBINDERS?\b'
+      label: '\bLABELS?\b'
+      tape: '\bTAPES?\b'
+      notebook: '\bNOTEBOOKS?\b'
+      file: '\bFILES?\b'
+      clip: '\bCLIPS?\b'
+    # Kelime eşleşse bile ofis malzemesi olmayan kalemleri dışarıda bırakan kalıplar
+    negative_regex: '\bTOWELS?\b|\bTOILET\b|\bTISSUE\b|\bNAPKINS?\b|\bPLATES?\b|\bCUPS?\b|SANITIZER|\bSOAP\b|\bFILTERS?\b|\bLAPTOPS?\b|MICROCOMPUTER|\bFOAM\b|\bDUCT\b|\bCAUTION\b|\bBARRICADE\b|\bMEASURING\b'
   unit_map:
     EACH: "each"
     EA: "each"
@@ -74,6 +100,7 @@ br_office:
     PACK: "pack"
     PK: "pack"
     PKG: "pack"
+    PACKAGE: "pack"
     CASE: "case"
     CS: "case"
     CT: "carton"
@@ -84,6 +111,7 @@ br_office:
     DOZEN: "dozen"
     ST: "set"
     SET: "set"
+    SETS: "set"
     CARTRIDGE: "cartridge"
     CART: "cartridge"
   empty_unit_policy: "keep_null_and_report"

@@ -1,0 +1,8 @@
+rule_id,description,rows_before,rows_after,affected,note
+B2,Kalem (D) satırları aynı PO numaralı başlık (H) satırıyla birleştirildi; eşleşmeyenler dışlandı,250823,250823,0,
+B1,Tek kişilik işletme kayıtları ve sınıfı boş bağımsız yüklenici kayıtları dışlandı (FOG4),250823,243285,7538,"SOLE=5599, sınıfı boş bağımsız yüklenici=1939 (yalnız kalem satırları)"
+B3,Ofis malzemesi / yazıcı sarfı filtresi (emtia kodu; kod boşsa anahtar kelime) uygulandı,243285,24593,218692,
+B4,"Açıklamalar normalize edildi (HTML varlıkları, kâğıt boyutu, kısaltma sözlüğü, sayı-birim ayrımı); boş açıklama dışlandı",24593,24593,22954,"boş_açıklama=0, benzersiz_ham=15337, benzersiz_normalize=14009"
+B5,"Birimler kanonik birime eşlendi; eşlenemeyen 'unknown', boş birim NULL (satır korunur, katalog dışı)",24593,24593,178,"NULL=11, unknown=167"
+B6,quantity <= 0 veya unit_price < 0 dışlandı; ürün içi IQR dışı fiyatlar silinmeden işaretlendi,24593,24593,0,"geçersiz_miktar=0, negatif_fiyat=0, IQR_işaretli=597"
+B7,Ürün kataloğu oluşturuldu (aynı name_norm + base_unit tek ürün),24593,24593,14058,"katalog_satırı=24415, ürün=14058, ≥2 tedarikçili ürün=106"
