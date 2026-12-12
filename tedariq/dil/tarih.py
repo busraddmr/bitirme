@@ -133,6 +133,9 @@ def tarihi_bul(metin: str, bugun: date) -> TarihSonucu:
     if len({b[1] for b in bulunanlar}) > 1:
         sonuc.uyarilar.append("Birden fazla tarih yazdınız; ilk yazılan alındı.")
     if sonuc.tarih < bugun:
-        sonuc.uyarilar.append(
-            f"Son tarih geçmişte kalıyor ({sonuc.tarih:%d.%m.%Y}). Lütfen kontrol edin.")
+        sonuc.uyarilar.append(gecmis_tarih_uyarisi(sonuc.tarih))
     return sonuc
+
+
+def gecmis_tarih_uyarisi(tarih: date) -> str:
+    return f"Son tarih geçmişte kalıyor ({tarih:%d.%m.%Y}). Lütfen kontrol edin."

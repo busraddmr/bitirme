@@ -42,3 +42,11 @@
   - `fosfat` → phosphate, `enjeksiyonluk su` → water injection (etken madde değil, yardımcı kelime).
   - `pirimetamin` ve `primetamin` ikisi de var (iki yazım da görülüyor).
 - Gözlem (ölçüm değil, geliştirme örnekleri): (a) kelime yöntemi "klorokin", "kinin", "izoniasit"i bulamıyor; (b) TF-IDF "izoniasit"i bulamıyor; (c) hepsini aday olarak gösteriyor.
+
+## Aşama 3: Dil modeli bağlantısı — BİTTİ
+- Dosyalar: `tedariq/dil/cikar_llm.py`, `tedariq/dil/talimat.txt`.
+- Gerçek bağlantı kurulmadı, anahtar istenmedi. Testler sahte istemcilerle: doğru cevap, kod bloğu içinde JSON, bozuk cevap (JSON değil, yarım JSON, yanlış tip, kesirli/negatif miktar, listede olmayan birim, geçersiz tarih, dizi), bağlantı hatası, istemci yok. **Bunlar gerçek bir başarı ölçümü değildir.**
+- Test: `pytest` → 110 geçti, 0 başarısız.
+- Kural sürümünde iki yardımcı ortak kullanım için herkese açık yapıldı: `cikar_kural.eksik_alanlari`, `tarih.gecmis_tarih_uyarisi` (davranış değişmedi).
+- Basit seçim: model cevabındaki fazladan alanlar yok sayılıyor; eksik alanlar ve geçmiş tarih uyarısı modelden alınmıyor, kodla hesaplanıyor.
+- **KARAR GEREKİYOR:** Hangi dil modeli (API mi yerel mi)? `varsayilan_istemci()` şimdilik `None` döndürüyor; bu yüzden servis şu an hep kural sürümünü kullanır ve "Dil modeli tanımlı değil" uyarısını ekler.

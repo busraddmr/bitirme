@@ -181,7 +181,8 @@ def _belirsiz_birim(kelimeler: list[str]) -> str | None:
     return None
 
 
-def _eksikler(urun, miktar, birim, son_tarih) -> list[str]:
+def eksik_alanlari(urun, miktar, birim, son_tarih) -> list[str]:
+    """ORTAK.md'deki sırayla: urun, miktar, birim, son_tarih. Kural ve model sürümü ortak kullanır."""
     alanlar = {"urun": urun, "miktar": miktar, "birim": birim, "son_tarih": son_tarih}
     return [ad for ad, deger in alanlar.items() if deger is None]
 
@@ -219,6 +220,6 @@ def cikar(metin: str, bugun: date) -> Talep:
         birim=birim,
         kutu_ici_adet=kutu_ici,
         son_tarih=tarih.tarih,
-        eksik_alanlar=_eksikler(urun_metni, miktar, birim, tarih.tarih),
+        eksik_alanlar=eksik_alanlari(urun_metni, miktar, birim, tarih.tarih),
         uyarilar=uyarilar,
     )
