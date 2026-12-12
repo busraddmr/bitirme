@@ -24,3 +24,21 @@
   - "cuma" bugün cumaysa gelecek cuma sayılıyor. Yılsız tarih bugünse bugün alınıyor.
   - Cümlede stok yazıyorsa kullanılmıyor ve "stok listesinden alınır" uyarısı ekleniyor.
 - Fikir (uygulanmadı, görevde yok): "ocak sonuna kadar" gibi "<ay> sonu" kalıbı tanınmıyor ve ürün metnine karışıyor.
+
+## Aşama 2: Ürün eşleştirme — BİTTİ
+- Dosyalar: `normallestir.py`, `urun_ozellik.py`, `benzerlik.py`, `sozluk.csv`, `eslestir.py`, `esik_olc.py` (eşik ölçümünü tekrar üretir).
+- Görevdeki 7 örnek testin hepsi üçüncü yöntemle (sözlük + TF-IDF) geçiyor. Ek olarak kural 2–5, biçim, kısaltma (3TC), halk arasındaki ad testleri var.
+- Test: `pytest` → 92 geçti, 0 başarısız.
+- Eşikler ve nedeni `eslestir.py` başında yazılı (GEÇİCİ KARAR). Ekip talepleri kullanılmadı.
+- Basit ve geri alınabilir seçimler:
+  - Normalleştirmede Türkçe harfler ASCII'ye katlanıyor (ı→i, ş→s). Neden: katalog İngilizce; Türkçe küçük harf kuralı "Isoniazid"i "ısoniazid" yapıyordu.
+  - Yazılan doz yoksa `bulunamadi` (görev "emin_degil veya bulunamadi" diyordu); yazılan biçim (ör. şurup) yoksa da `bulunamadi`.
+  - "tablet" yazılınca suda dağılan ve çiğneme tableti de aday kalıyor (tahmin edilmiyor).
+  - Birimsiz doz ("izoniazid 300") mg sayılıyor.
+  - Hasta kitleri (TB Kit, TB India) tek "kit" etkeni gibi ele alınıyor; içerikleri ayrıştırılmıyor. TB India PC26/PC31'de ilaç adı doz sütununda (Pyridoxine), oradan alınıyor.
+  - (c) yönteminde sözlüğe tam uymayan kelime, sözlüğün Türkçe yazımlarıyla da TF-IDF ile karşılaştırılıyor.
+- **Sözlükte kontrol edilecek satırlar:** `tedariq/dil/sozluk.csv` içindeki 52 satırın hepsi Claude önerisi, `kontrol_edildi` boş. Özellikle bakılacaklar:
+  - `dörtlü verem ilacı` → RHZE dörtlü kombinasyon (HALK ARASINDAKİ AD olarak işaretli).
+  - `fosfat` → phosphate, `enjeksiyonluk su` → water injection (etken madde değil, yardımcı kelime).
+  - `pirimetamin` ve `primetamin` ikisi de var (iki yazım da görülüyor).
+- Gözlem (ölçüm değil, geliştirme örnekleri): (a) kelime yöntemi "klorokin", "kinin", "izoniasit"i bulamıyor; (b) TF-IDF "izoniasit"i bulamıyor; (c) hepsini aday olarak gösteriyor.

@@ -12,3 +12,22 @@ def kucuk_harf(metin: str) -> str:
     harfini 'i' yapar; ikisi de Türkçe için yanlıştır.
     """
     return metin.replace("I", "ı").replace("İ", "i").lower()
+
+
+TURKCE_HARFLER = str.maketrans("ıiöüşçğâîû", "iiouscgaiu")
+
+
+def normallestir(metin: str) -> str:
+    """Küçük harf, doz yazımı ve noktalama: 'İzoniazid 300MG, 0,5mg' -> 'izoniazid 300 mg 0.5 mg'.
+
+    Türkçe harfler ASCII'ye katlanır: katalog İngilizcedir ("Isoniazid" -> "isoniazid",
+    "ısoniazid" değil) ve kullanıcı Türkçe karakter kullanmadan da yazabilir.
+    '+' ve '/' korunur: birleşik ilaç dozlarını (75/150 mg) ayırırlar.
+    """
+    metin = kucuk_harf(metin).translate(TURKCE_HARFLER)
+    metin = re.sub(r"(\d),(\d)", r"\1.\2", metin)                 # ondalık virgül -> nokta
+    metin = re.sub(r"(\d)\s*(mg|mcg|ml|g)\b", r"\1 \2", metin)   # 300mg -> 300 mg
+    metin = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", metin)            # yalnız sayı içindeki nokta kalır
+    metin = re.sub(r"[^\w\s+/.%]", " ", metin)                   # tire, parantez, virgül vb.
+    metin = metin.replace("_", " ")
+    return re.sub(r"\s+", " ", metin).strip()
