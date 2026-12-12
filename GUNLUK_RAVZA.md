@@ -107,3 +107,12 @@
 - Ravza'nın isteğiyle `testler/dil/talepler_ekip.csv` doldurulmak üzere oluşturuldu. **Cümleleri, miktarı, birimi ve tarihi Claude yazmadı**; o sütunlar boş, Ravza dolduracak.
 - Claude yaptı: 10 satırın türü (4 açık, 2 eksik, 2 dozsuz, 1 listede yok, 1 yazım hatalı), hangi ilaç, katalogdan `urun_kodu`, `beklenen_durum`, `not` sütununda yönerge. Geliştirmede çok kullanılan ilaçlar (izoniazid, etambutol) ve geliştirmede denenen ilgisiz kelimeler (parasetamol, eldiven, maske, şırınga) bilerek seçilmedi. Raporda bunu belirt: "ürün seçimi ve kodlar Claude ile hazırlandı, cümleler ekip tarafından yazıldı".
 - `olc.py`: cümlesi boş satır artık ölçüme katılmıyor, uyarı veriliyor. Test: 131 geçti.
+
+## İlk deneme ölçümü (Claude'un yazdığı 10 talep)
+- Ravza'nın isteğiyle 10 talebi Claude yazdı: `testler/dil/talepler_claude.csv` (ölçümden önce kaydedildi, değiştirilmedi). `talepler_ekip.csv` ekip talepleri için doldurulmayı bekliyor. **Bu sonuç raporda başarı ölçümü olarak kullanılmamalı.**
+- Sonuç (sözlük yöntemi): doğru ürün 2/9, ilk 3 adayda 4/9, bulunamadi 1/1, yanlış "bulundu" 0. Bilgi çıkarma: miktar/birim recall %78 (precision %100), tarih 9/9.
+- Bulunan genel hatalar (düzeltilmedi):
+  1. "mg'dan" → "dan" eki ürün adına karışıyor.
+  2. Dolgu listesinde olmayan fiiller ("edelim", "gelmeli", "olsun") ürün adına giriyor; min-kapsam puanını yarıya indiriyor.
+  3. Virgülden sonra kalan fiil "ikinci ürün" sanılıyor → ürün ve miktar boşaltılıyor.
+- **KARAR GEREKİYOR:** Bu üç hata düzeltilsin mi? Önerilen yol: düzelt, sonra ekibin yazacağı YENİ taleplerle ölç (aynı 10 taleple yeniden ölçmek geçersiz olur).

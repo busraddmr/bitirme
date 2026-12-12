@@ -34,4 +34,22 @@ python -m tedariq.dil.olc
 
 ## Sonuç
 
-Henüz yok: `testler/dil/talepler_ekip.csv` yazılınca `python -m tedariq.dil.olc` çalıştırılıp tablo buraya eklenecek ve yorumlanacaktır.
+### İlk deneme: Claude'un yazdığı 10 talep (13.12.2026)
+
+**Bu bir başarı ölçümü değildir.** Talepleri, sistemi yazan Claude yazdı (`testler/dil/talepler_claude.csv`; ölçümden önce git'e kaydedildi, sonra değiştirilmedi). Raporda "ekip hazırladı" denemez. Yine de sistemin gerçek cümlelerde nerede kırıldığını gösterdi.
+
+| | kelime | tfidf | sozluk |
+|---|---|---|---|
+| Doğru ürün (bulundu + doğru kod) | 2/9 | 2/9 | 2/9 |
+| Doğru ürün ilk 3 adayda | 3/9 | 5/9 | 4/9 |
+| "bulunamadi" başarısı | 1/1 | 1/1 | 1/1 |
+| Yanlış ürüne "bulundu" | 0 | 0 | 0 |
+
+Bilgi çıkarma (kural): miktar ve birim precision %100, recall %78; son tarih 9/9 doğru.
+
+**Yorum:** Sistem hiç yanlış ürüne "bulundu" demedi; tarihleri doğru buldu. Ama doğru ürünü bulma oranı çok düşük. Nedenler incelendi:
+1. **Türkçe ek:** "600 mg'dan" yazımında "dan" eki ayrı kelime kalıyor ve ürün adına karışıyor (3, 6, 10. talepler).
+2. **Fiiller ürün adına karışıyor:** Dolgu listesinde olmayan fiiller ("edelim", "gelmeli", "olsun") ürün adına giriyor. Puan en düşük kapsama göre hesaplandığı için tek bir fazla kelime puanı yarıya düşürüyor.
+3. **Yanlış "birden fazla ürün":** Virgülden sonra fiil kalınca ("…, 2 hafta içinde gelmeli") ikinci ürün sanılıyor; ürün ve miktar boşaltılıyor (1, 2. talepler).
+
+Bunlar kurallardaki genel eksikliklerdir; eşik ayarıyla ilgili değildir. Düzeltmeler bu 10 talebe bakılarak yapılırsa, aynı taleplerle yeniden ölçmek geçersiz olur; düzeltmeden sonraki ölçüm ekibin yazacağı yeni taleplerle yapılmalıdır.
