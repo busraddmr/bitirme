@@ -35,3 +35,19 @@
 - Tasarımdaki `Güncel fiyat gir` bu gecenin görev listesinde olmadığı için yapılmadı.
 - **KARAR GEREKİYOR:** Ortanca fiyat eski fiyatlardan etkileniyor. Dörtlü verem ilacında Macleods ortanca 45,90 $ ile birinci öneriliyor, ama son fiyatı 66,04 $ ve dört firma içinde en pahalısı. Ekranda uyarı var. Son fiyat ya da yalnızca son 2–3 yılın ortancası düşünülebilir.
 - **KARAR GEREKİYOR:** `Sandoz Pty Ltd` ve `Sandoz Pvt Ltd` gibi benzer adlar ayrı firma sayılıyor. Aynı firma oldukları doğrulanmadan birleştirilmedi.
+
+## Aşama 5: Gecikme riski deneyi – bitti
+- Üç dönemde dört yöntem sınandı. Lojistik regresyon AUC 0,615 / 0,658 / 0,670; gradyan artırma 0,617 / 0,697 / 0,693. Firmanın geçmiş oranı 0,50–0,52.
+- Komut iki kez çalıştırıldı, sonuç dosyası birebir aynı çıktı. scikit-learn sürümü değişirse küçük farklar olabilir.
+- Siteye bağlanmadı; önce ekran tasarımı onaylanacak.
+- **KARAR GEREKİYOR:** Lojistik regresyon nedeni tam gösterilebildiği için öneriliyor. Gradyan artırma biraz daha iyi ama nedeni için ek yöntem gerekir.
+- **KARAR GEREKİYOR:** Risk sınırları eğitimdeki siparişlerin üçte birlik dilimleridir, geçicidir.
+- **KARAR GEREKİYOR:** "Yeterli kayıt yok" demek için en az sipariş sayısı henüz denenmedi.
+
+## Sabah özeti
+- Aşama 0–5 bitti. Son test: 96 geçti, 0 kaldı.
+- Site: `baslat.bat` dosyasına çift tıkla. Kapatmak için açılan siyah pencereyi kapat.
+- GitHub'a gönderim yapılmadı. Ham veri dosyası değişmedi.
+- Çalışmayan: Cümleyle talep, Ravza'nın parçasını bekliyor.
+- `PROJE.md` bölüm 9'daki durum cümlesi güncellendi; başka karar değiştirilmedi.
+- Önce konuşulacak karar: ortanca fiyat mı, son fiyat mı (Aşama 4 notu).

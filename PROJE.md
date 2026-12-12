@@ -186,7 +186,7 @@ Büşra'nın tarafında iki ekranlı ilk sürüm:
 1. **Stok listesi:** ürün, stok ve en az miktar girilir; azalınca uyarı çıkar.
 2. **Yeni talep:** ilaç listeden seçilir, miktar yazılır; ihtiyaç hesaplanır, firmalar sıralanır, nedeni gösterilir.
 
-Cümleyle talep yazma Ravza'nın parçasıdır, birleştirince eklenir. Karar kaydetme sonraki sürümdedir. Veri temizleme ve hesap dosyalarının taslağı yazıldı (`veri_hazirla.py`, `hesap.py`); yeni ürün kuralıyla çalıştırıldı. Eski, kutu bazlı halleri `arsiv/kutu_bazli/` içindedir.
+Cümleyle talep yazma Ravza'nın parçasıdır, birleştirince eklenir. Karar kaydetme sonraki sürümdedir. **Durum:** Büşra'nın Aşama 0–5'i bitti (ayrıntı ve bekleyen kararlar: `GUNLUK_BUSRA.md`). Sırada Ravza'nın parçasıyla birleştirme var (`ORTAK.md` bölüm 7). Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `arsiv/kutu_bazli/` içindedir.
 
 Kodlar birleşip testler geçince rapor `GOREV_RAPOR.md` dosyasına göre hazırlanır.
 
