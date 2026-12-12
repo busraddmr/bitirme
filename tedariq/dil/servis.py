@@ -10,7 +10,7 @@ from datetime import date
 from tedariq.dil import cikar_llm
 from tedariq.dil.cikar_kural import BIRDEN_FAZLA_URUN
 from tedariq.dil.eslestir import Eslestirici
-from tedariq.ortak.modeller import Eslesme, TalepYorumu, Urun
+from tedariq.ortak.modeller import Eslesme, Talep, TalepYorumu, Urun
 
 ESLESTIRME_YONTEMI = "sozluk"  # (c) sözlük + TF-IDF; Aşama 5'te üç yöntem karşılaştırılır
 
@@ -26,16 +26,19 @@ def _eslestirici(urunler: list[Urun]) -> Eslestirici:
     return _eslestiriciler[anahtar]
 
 
+def eslesmeyi_bul(talep: Talep, eslestirici: Eslestirici) -> Eslesme:
+    """Çıkarılmış talebin ürününü eşleştirir. Ölçüm (olc.py) de aynı kuralı kullanır."""
+    if BIRDEN_FAZLA_URUN in talep.uyarilar:
+        return Eslesme(durum="emin_degil", adaylar=[],
+                       gerekce="Birden fazla ürün yazıldı; her ürün için ayrı talep girilmeli.")
+    if talep.urun_metni is None:
+        return Eslesme(durum="bulunamadi", gerekce="Cümlede ürün adı bulunamadı.")
+    return eslestirici.eslestir(talep.urun_metni, talep.kutu_ici_adet)
+
+
 def talebi_yorumla(metin: str, urunler: list[Urun], bugun: date) -> TalepYorumu:
     talep = cikar_llm.cikar(metin or "", bugun)
-    if BIRDEN_FAZLA_URUN in talep.uyarilar:
-        eslesme = Eslesme(durum="emin_degil", adaylar=[],
-                          gerekce="Birden fazla ürün yazıldı; her ürün için ayrı talep girilmeli.")
-    elif talep.urun_metni is None:
-        eslesme = Eslesme(durum="bulunamadi", gerekce="Cümlede ürün adı bulunamadı.")
-    else:
-        eslesme = _eslestirici(urunler).eslestir(talep.urun_metni, talep.kutu_ici_adet)
-    return TalepYorumu(talep=talep, eslesme=eslesme)
+    return TalepYorumu(talep=talep, eslesme=eslesmeyi_bul(talep, _eslestirici(urunler)))
 
 
 def _yazdir(yorum: TalepYorumu) -> None:

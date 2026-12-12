@@ -1,5 +1,32 @@
 # Ravza günlüğü (gece çalışması, 13.12.2026)
 
+## SABAH ÖZETİ (önce bunu oku)
+
+**Biten aşamalar:** 0, 1, 2, 3, 4 bitti. 5'in programı hazır, ama **ölçüm yapılamadı**: `testler/dil/talepler_ekip.csv` yok (ilk 10 test talebi yazılmamış). Kurala göre bu dosyayı ben yazmadım.
+
+**Testlerin gerçek sonucu:** `pytest` → **131 geçti, 0 başarısız** (Python 3.13.2; bilgisayarda 3.12 yoktu). Her aşama ayrı yerel git kaydında (6 kayıt). GitHub'a hiçbir şey gönderilmedi.
+
+**Denenecek 3 komut** (proje klasöründe, `.venv\Scripts\activate` sonrası):
+1. `python -m tedariq.dil.servis "1.000 kutu izoniazid 300 mg lazım, elimizde 200 kutu var, 1 Haziran 2027'ye kadar" --bugun 2026-12-13` → bulundu (140a2e170a), miktar 1000, stok uyarısı
+2. `python -m tedariq.dil.servis "500 kutu etambutol haftaya cuma" --bugun 2026-12-13` → emin_degil, 3 aday, son tarih 18.12.2026
+3. `python -m tedariq.dil.servis "200 kutu nitril eldiven lazım" --bugun 2026-12-13` → bulunamadi
+
+**Çalışmayanlar / sınırlar:**
+- Dil modeli bağlı değil (karar bekliyor); servis şimdilik hep kural sürümünü kullanıyor. Aşama 3 testleri sahte cevaplarla; gerçek başarı ölçümü değil.
+- Ölçüm sonucu yok (test talepleri yok).
+- Kural sürümü listede olmayan kalıpları tanımıyor (ör. "ocak sonuna kadar").
+
+**Sözlükte kontrol edilecek satırlar:** `tedariq/dil/sozluk.csv` içindeki 52 satırın hepsi (Claude önerisi, `kontrol_edildi` boş). Öncelikli: `dörtlü verem ilacı` (halk arasındaki ad), `fosfat`, `enjeksiyonluk su`, `pirimetamin`/`primetamin`.
+
+**KARAR GEREKİYOR:**
+1. Dil modeli: API mi yerel mi, hangi model? (`cikar_llm.varsayilan_istemci()`)
+2. Geçici kararlar ekibin onayına: "haftaya cuma" = sonraki takvim haftasının cuması; "tane" → `adet`; yazılan doz veya biçim katalogda yoksa `bulunamadi`; eşleşme eşikleri (`eslestir.py` başında, nedeniyle).
+3. Doz yazılmamış ve 3'ten çok seçenek varsa hangi 3 aday gösterilsin? (Sipariş sayısına göre sıralamak için `Urun` modeline alan eklemek gerekir → ORTAK.md değişikliği.)
+
+**Sabah birleştirme için Büşra'ya gidecekler:** `tedariq/dil/`, `testler/dil/`, `docs/anlatim/dil_0*.md`, bu günlük. `tedariq/ortak/modeller.py` ORTAK.md ile birebir aynı (kontrol edildi).
+
+---
+
 ## Aşama 0: Kurulum — BİTTİ
 - `.venv` kuruldu, `requirements.txt` içindeki 8 paket yüklendi.
 - Yerel git başlatıldı, `.gitignore` ve `pytest.ini` ORTAK.md'deki gibi yazıldı.
@@ -60,3 +87,18 @@
   - Servis `cikar_llm.cikar` kullanıyor; model tanımlı olmadığı için her talepte "Dil modeli tanımlı değil; kurallı yöntem kullanıldı." uyarısı çıkıyor. Web'de gürültü yaparsa kaldırılabilir.
   - Ürün eşleşmezse `eksik_alanlar` içine `urun` eklenmiyor (bu alan cümlede yazmayanı gösterir); web `eslesme.durum`a bakmalı.
   - Eşleştirici katalog değişmedikçe bir kez kuruluyor (bellekte tutuluyor).
+
+## Aşama 5: Ölçüm — PROGRAM HAZIR, ÖLÇÜM YAPILAMADI
+- Dosya: `tedariq/dil/olc.py`. Komut: `python -m tedariq.dil.olc` (istenirse başka bir dosya yolu verilebilir).
+- `testler/dil/talepler_ekip.csv` yok → program "test talebi yok" diyor. **Claude bu dosyaya talep yazmadı.** Yalnızca başlık satırı olan bir şablon bırakıldı: `testler/dil/talepler_ekip_SABLON.csv` (adını `talepler_ekip.csv` yapıp doldurabilirsin).
+- Programın kendisi, testin kendi geçici dosyasındaki 4 cümleyle sınandı (biri bilerek yanlış cevaplı). Sayaçlar elle hesaplananla aynı. Bu bir başarı ölçümü değildir.
+- Hatalı satırlar (miktar sayı değil, geçersiz tarih, listede olmayan birim/durum) ölçüme katılmıyor, uyarıyla bildiriliyor.
+- `servis.py` içindeki eşleşme kuralı `eslesmeyi_bul` olarak ayrıldı; ölçüm ve servis aynı kuralı kullanıyor.
+- Test: `pytest` → 131 geçti, 0 başarısız.
+- Yorum: `docs/anlatim/dil_05_olcum.md` (sonuç bölümü talepler yazılınca doldurulacak).
+
+## Açık kalanlar ve fikirler (uygulanmadı)
+- Doz yazılmayınca ve 3'ten fazla seçenek varsa (ör. etambutolün 5 kaydı) katalog sırasındaki ilk 3 gösteriliyor. Sipariş sayısına göre sıralamak daha yararlı olurdu, ama `Urun` modelinde sipariş sayısı yok; ORTAK.md değişikliği gerektirir (iki kişinin anlaşması gerekir).
+- "<ay> sonuna kadar" (ör. "ocak sonuna kadar") tanınmıyor; ürün metnine karışıyor.
+- Çok dilli hazır model (görevde "sonraki adım") denenmedi.
+- Hasta kitleri (TB Kit, TB India) ayrıştırılmıyor; bu ürünlerde eşleşme zayıf kalabilir.
