@@ -1,0 +1,11 @@
+﻿id,metin,urun_kodu,miktar,birim,son_tarih,beklenen_durum,not
+1,"Pirazinamid 400 mg tabletten 1.200 kutu sipariş vermemiz gerekiyor, en geç 15 Ocak'a kadar elimizde olsun.",b5a51854c9,1200,kutu,2027-01-15,bulundu,açık | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+2,"Efavirenz 600mg için 3 bin tablet lazım, 2 hafta içinde gelmeli.",6cd02a733c,3000,tablet,2026-12-27,bulundu,açık | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+3,Linezolid 600 mg'dan 250 kutu istiyoruz. Teslim tarihi 20.02.2027.,a86a1ba779,250,kutu,2027-02-20,bulundu,açık | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+4,"Sülfadoksin-pirimetamin 500/25 mg, 800 paket, ay sonuna kadar.",8d18fc4822,800,paket,2026-12-31,bulundu,açık | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+5,"Lamivudin 150 mg tablet lazım, 10 Mart 2027'ye kadar.",03451dbdae,,,2027-03-10,bulundu,eksik: miktar yok | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+6,"Primakin 15 mg'dan 600 kutu alınması gerekiyor, depoda 40 kutu kaldı.",4c170591ce,600,kutu,,bulundu,eksik: tarih yok; stok tuzağı | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+7,"Acilen levofloksasin lazım, 400 kutu, cuma gününe kadar.",1b860387a4;c9cb7efaae;ea30a7207f,400,kutu,2026-12-18,emin_degil,dozsuz | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+8,"Sikloserinden yüz elli kutu gerekiyor, haftaya cuma teslim.",f3e7e8f403;ad6122b44d;66e9300ea3,150,kutu,2026-12-18,emin_degil,dozsuz; haftaya cuma GEÇİCİ KARAR'a göre | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+9,"200 adet infüzyon seti lazım, 5 Ocak 2027'ye kadar.",,200,adet,2027-01-05,bulunamadi,listede yok | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
+10,"Meflakin 250 mg'dan 90 kutu sipariş edelim, 1 Şubat 2027'ye kadar.",172f5a70f1,90,kutu,2027-02-01,bulundu,yazım hatalı | Claude yazdı (Ravza'nın isteğiyle); başarı ölçümü değildir
