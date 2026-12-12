@@ -25,3 +25,13 @@
 - Test: toplam 90 geçti.
 - **KARAR GEREKİYOR:** Teslim tarihi boş bırakılabiliyor. Boşsa yalnızca "yetişmeyebilir" kontrolü yapılmıyor. Zorunlu olsun mu?
 - **KARAR GEREKİYOR:** Tek firmada "öneriyoruz" denmiyor, yalnızca kayıtları gösteriliyor.
+
+## Aşama 4: Ekranlar – bitti
+- Stok ve Yeni talep ekranları Chrome'da baştan sona denendi: 1440 ve 390 px, görüntüler `docs/ekran/` içinde. Sayfa yana kaymıyor.
+- `baslat.bat` çalıştırıldı, site 8000 kapısından açıldı.
+- Denemeler geçici stok dosyasıyla yapıldı; gerçek stok listesi boş başlıyor.
+- Cümle kutusu hazır, dil parçası gelene kadar gizli. Sahte cevaplarla denendi; bu gerçek bir başarı ölçümü değildir.
+- IBM Plex Sans bilgisayarda kurulu değilse Segoe UI görünür; yazı tipi internetten yüklenmiyor.
+- Tasarımdaki `Güncel fiyat gir` bu gecenin görev listesinde olmadığı için yapılmadı.
+- **KARAR GEREKİYOR:** Ortanca fiyat eski fiyatlardan etkileniyor. Dörtlü verem ilacında Macleods ortanca 45,90 $ ile birinci öneriliyor, ama son fiyatı 66,04 $ ve dört firma içinde en pahalısı. Ekranda uyarı var. Son fiyat ya da yalnızca son 2–3 yılın ortancası düşünülebilir.
+- **KARAR GEREKİYOR:** `Sandoz Pty Ltd` ve `Sandoz Pvt Ltd` gibi benzer adlar ayrı firma sayılıyor. Aynı firma oldukları doğrulanmadan birleştirilmedi.

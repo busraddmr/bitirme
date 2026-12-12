@@ -3,6 +3,7 @@
 Çalıştırma: python -m tedariq.web.sunucu  (yalnızca bu bilgisayardan açılır)
 Sipariş oluşturan veya gönderen adres bilerek yoktur; kararı insan verir.
 """
+import mimetypes
 from datetime import date
 from importlib import import_module
 from pathlib import Path
@@ -21,6 +22,8 @@ from tedariq.web.istekler import CumleIstegi, IstekHatasi, OneriIstegi, StokIste
 from tedariq.web.oneri import oneri_hazirla, siparis_satiri
 
 ARAYUZ = Path(__file__).parent / "arayuz"
+# Bazı Windows bilgisayarlarda .js türü yanlış kayıtlıdır; tarayıcı o zaman dosyayı çalıştırmaz.
+mimetypes.add_type("text/javascript", ".js")
 ADRES, KAPI = "127.0.0.1", 8000
 ALAN_ADLARI = {"miktar": "Miktar", "en_az": "En az miktar", "stok": "Stok", "kutu_adedi": "Kutudaki adet",
                "son_tarih": "Tarih", "birim": "Birim", "urun_kod": "Ürün", "metin": "Talep"}
