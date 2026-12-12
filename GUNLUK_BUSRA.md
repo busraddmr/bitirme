@@ -19,3 +19,9 @@
 - Dörtlü verem ilacının iki kontrol sonucu (40/30/30 ve 70/10/20) tuttu.
 - Test: toplam 56 geçti.
 - **KARAR GEREKİYOR:** "Puanlar birbirine yakın" uyarısı ilk iki firma arasında 5 puandan az fark varken çıkıyor. Tasarımda sınır yazmıyordu, 5 geçicidir.
+
+## Aşama 3: Web sunucusu – bitti
+- Görevdeki dört adres çalışıyor. "Tümünü göster" bağlantısı için salt okunur `GET /api/siparisler` eklendi.
+- Test: toplam 90 geçti.
+- **KARAR GEREKİYOR:** Teslim tarihi boş bırakılabiliyor. Boşsa yalnızca "yetişmeyebilir" kontrolü yapılmıyor. Zorunlu olsun mu?
+- **KARAR GEREKİYOR:** Tek firmada "öneriyoruz" denmiyor, yalnızca kayıtları gösteriliyor.
