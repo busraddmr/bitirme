@@ -57,9 +57,10 @@ def test_bozuk_satir_atlanir_ve_bildirilir(tmp_path):
         ["1", "x", "", "bin", "", "", "bulunamadi", ""],
         ["2", "x", "", "", "", "2027-02-31", "bulunamadi", ""],
         ["3", "x", "", "", "", "", "belki", ""],
+        ["4", "", "abc", "", "", "", "bulundu", "cümle henüz yazılmadı"],
     ])
     talepler, sorunlar = olc.talepleri_oku(yol)
-    assert talepler == [] and len(sorunlar) == 3
+    assert talepler == [] and len(sorunlar) == 4
 
 
 def test_cikarim_sayaclari(ornek_csv):

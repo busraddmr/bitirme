@@ -85,6 +85,8 @@ def _satiri_coz(satir: dict) -> EkipTalebi:
     birim = satir["birim"].strip().lower() or None
     tarih = satir["son_tarih"].strip()
     durum = satir["beklenen_durum"].strip()
+    if not satir["metin"].strip():
+        raise ValueError("metin boş (cümle henüz yazılmamış)")
     if miktar and (not miktar.isdigit() or int(miktar) <= 0):
         raise ValueError(f"miktar pozitif tam sayı değil: '{miktar}'")
     if birim and birim not in BIRIMLER:

@@ -102,3 +102,8 @@
 - "<ay> sonuna kadar" (ör. "ocak sonuna kadar") tanınmıyor; ürün metnine karışıyor.
 - Çok dilli hazır model (görevde "sonraki adım") denenmedi.
 - Hasta kitleri (TB Kit, TB India) ayrıştırılmıyor; bu ürünlerde eşleşme zayıf kalabilir.
+
+## Test talepleri dosyası (Ravza ile birlikte)
+- Ravza'nın isteğiyle `testler/dil/talepler_ekip.csv` doldurulmak üzere oluşturuldu. **Cümleleri, miktarı, birimi ve tarihi Claude yazmadı**; o sütunlar boş, Ravza dolduracak.
+- Claude yaptı: 10 satırın türü (4 açık, 2 eksik, 2 dozsuz, 1 listede yok, 1 yazım hatalı), hangi ilaç, katalogdan `urun_kodu`, `beklenen_durum`, `not` sütununda yönerge. Geliştirmede çok kullanılan ilaçlar (izoniazid, etambutol) ve geliştirmede denenen ilgisiz kelimeler (parasetamol, eldiven, maske, şırınga) bilerek seçilmedi. Raporda bunu belirt: "ürün seçimi ve kodlar Claude ile hazırlandı, cümleler ekip tarafından yazıldı".
+- `olc.py`: cümlesi boş satır artık ölçüme katılmıyor, uyarı veriliyor. Test: 131 geçti.
