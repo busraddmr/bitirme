@@ -50,3 +50,13 @@
 - Kural sürümünde iki yardımcı ortak kullanım için herkese açık yapıldı: `cikar_kural.eksik_alanlari`, `tarih.gecmis_tarih_uyarisi` (davranış değişmedi).
 - Basit seçim: model cevabındaki fazladan alanlar yok sayılıyor; eksik alanlar ve geçmiş tarih uyarısı modelden alınmıyor, kodla hesaplanıyor.
 - **KARAR GEREKİYOR:** Hangi dil modeli (API mi yerel mi)? `varsayilan_istemci()` şimdilik `None` döndürüyor; bu yüzden servis şu an hep kural sürümünü kullanır ve "Dil modeli tanımlı değil" uyarısını ekler.
+
+## Aşama 4: Servis — BİTTİ
+- Dosya: `tedariq/dil/servis.py` → `talebi_yorumla(metin, urunler, bugun) -> TalepYorumu` (ORTAK.md 3. bölümdeki imza).
+- Testler: açık, eksik, belirsiz, listede olmayan, boş/anlamsız, birden fazla ürün, stok, kutu içi adet, deneme komutu.
+- Test: `pytest` → 123 geçti, 0 başarısız.
+- Deneme komutu çalışıyor: `python -m tedariq.dil.servis "1.000 kutu izoniazid 300 mg lazım" --bugun 2026-12-13` (`--bugun` verilmezse bugünün tarihi).
+- Basit ve geri alınabilir seçimler:
+  - Servis `cikar_llm.cikar` kullanıyor; model tanımlı olmadığı için her talepte "Dil modeli tanımlı değil; kurallı yöntem kullanıldı." uyarısı çıkıyor. Web'de gürültü yaparsa kaldırılabilir.
+  - Ürün eşleşmezse `eksik_alanlar` içine `urun` eklenmiyor (bu alan cümlede yazmayanı gösterir); web `eslesme.durum`a bakmalı.
+  - Eşleştirici katalog değişmedikçe bir kez kuruluyor (bellekte tutuluyor).
