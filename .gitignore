@@ -1,0 +1,5 @@
+.venv/
+/veri/
+*.zip
+.env
+__pycache__/

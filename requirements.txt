@@ -1,0 +1,8 @@
+pydantic
+fastapi
+uvicorn
+httpx
+pytest
+scikit-learn
+pandas
+rapidfuzz
