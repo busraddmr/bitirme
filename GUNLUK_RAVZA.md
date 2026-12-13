@@ -125,3 +125,9 @@
 - Test: `pytest` → 138 geçti, 0 başarısız (5 yeni test önce başarısız oldu, sonra geçti).
 - Aynı 10 Claude talebiyle kontrol (ÖLÇÜM DEĞİL): sözlük doğru ürün 6/9, ilk 3 adayda 9/9, yanlış "bulundu" 0; bilgi çıkarma 27/27.
 - **Sırada:** ekip 10 YENİ talep yazar (`testler/dil/talepler_ekip.csv`), ölçüm onlarla yapılır. Sonra dosyalar Büşra'ya verilir; GitHub'a gönderimi ekip onayıyla Büşra yapar.
+
+## 14.12.2026: ikinci deneme (Claude'un yazdığı yeni 10 talep)
+- Ravza'nın isteğiyle Claude yazdı: `testler/dil/talepler_claude_2.csv` (ölçümden önce kaydedildi). **Başarı ölçümü değildir**; Claude sistemin hatalarını biliyordu.
+- Sözlük: doğru ürün 6/9 (en çok 7/9 mümkün), ilk 3 adayda 9/9, bulunamadi 1/1, yanlış "bulundu" 0. Bilgi çıkarma 26/27.
+- Kalan hatalar (düzeltilmedi, fikir): "miligramlık" doz birimi tanınmıyor; "ocağın 20'sine kadar" tarih kalıbı tanınmıyor.
+- `talepler_ekip.csv` hâlâ boş: raporda kullanılabilecek tek geçerli ölçüm ekibin yazacağı taleplerle olur.

@@ -59,3 +59,19 @@ Bunlar kurallardaki genel eksikliklerdir; eşik ayarıyla ilgili değildir. Düz
 Üç hata düzeltildi: kesme işaretli ek atılıyor; virgül artık ürün ayırıcı değil; katalogdaki hiçbir ada benzemeyen kelime ürün adı sayılmıyor (gerekçede gösteriliyor). Ayrıca miktara bağlı olmayan "tablet/kapsül" kelimesi artık biçim bilgisi olarak ürün metninde kalıyor.
 
 Aynı 10 talep yalnızca hataların giderildiğini görmek için yeniden çalıştırıldı (sözlük: doğru ürün 6/9, ilk 3 adayda 9/9, yanlış "bulundu" 0). **Bu sayılar ölçüm değildir:** düzeltmeler bu taleplere bakılarak yapıldı. Geçerli ölçüm, ekibin yazacağı yeni taleplerle (`talepler_ekip.csv`) yapılacaktır.
+
+### İkinci deneme: Claude'un yazdığı yeni 10 talep (14.12.2026, düzeltmeden sonra)
+
+**Bu da başarı ölçümü değildir:** talepleri sistemi yazan ve hatalarını bilen Claude yazdı (`testler/dil/talepler_claude_2.csv`; ölçümden önce kaydedildi, değiştirilmedi). Raporda "ekip hazırladı" denemez.
+
+| (sözlük yöntemi) | Sonuç |
+|---|---|
+| Doğru ürün (bulundu + doğru kod) | 6/9 (dozsuz 2 talepte "bulundu" beklenmediği için en çok 7/9 olabilir) |
+| Doğru ürün ilk 3 adayda | 9/9 |
+| "bulunamadi" başarısı | 1/1 |
+| Yanlış ürüne "bulundu" | 0 |
+| Bilgi çıkarma (miktar, birim, tarih) | 26/27; precision %100 |
+
+Kalan iki hata (düzeltilmedi; bu taleplere bakılarak düzeltilirse aynı taleplerle ölçüm geçersiz olur):
+1. "400 **miligramlık**": ekli "miligram" doz birimi sayılmıyor; doz bilinmediği için 100 mg ve 400 mg aday kalıyor (emin_degil).
+2. "**ocağın 20'sine** kadar" tarih kalıbı tanınmıyor; son tarih boş kalıyor.
