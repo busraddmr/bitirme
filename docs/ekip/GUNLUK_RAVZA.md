@@ -156,3 +156,9 @@
     - Boş cümle → 422.
   - Sunucunun döndürdüğü alan adları (`miktar`, `birim`, `kutu_ici_adet`, `son_tarih`, `uyarilar`, `durum`, `secilen`, `adaylar`), `cumle.js` ve `talep.js`'in okuduklarıyla aynı.
 - Denenmeyen: Tarayıcıda tıklayarak deneme yapılmadı. Öneri ekranı sipariş verisi gerektirdiği için Büşra'nın bilgisayarında, gerçek veriyle denenmeli.
+
+## 13.12.2026: Bitirme I final raporu taslağı
+- Ravza'nın isteğiyle bütün rapor taslağı tek seferde yazıldı: `rapor/main.tex`, `referanslar.bib`, `kaynaklar.csv`, `NOTLAR.md`.
+- 25 akademik kaynak var: ara rapordan 7, yeni 18. Künyeler Crossref ve DataCite'tan doğrulandı. 7 kaynağın yalnızca künyesi okunabildi; bunlar `kaynaklar.csv`'de işaretli.
+- Bu bilgisayarda LaTeX kurulu olmadığı için taslak derlenmedi. Şablon `.tex` dosyaları ekipten bekleniyor.
+- Ekibin karar vermesi gerekenler `rapor/NOTLAR.md` içinde.

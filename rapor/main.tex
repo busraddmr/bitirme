@@ -1,0 +1,908 @@
+% TedarIQ - Bitirme Çalışması I Final Raporu (TASLAK)
+% Okulun şablon .tex dosyaları gelince içerik oraya taşınacaktır; bu dosya görünümü
+% "Güz_Dönemi_Final_Raporu.pdf" şablonuna bakılarak kurulmuştur.
+% Derleme: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+% "% EKİP:" ile başlayan yorumlar ekibin karar vermesi gereken yerlerdir.
+
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[turkish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=3cm,right=2.5cm,top=3cm,bottom=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,multirow,array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,babel}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\AtBeginDocument{\shorthandoff{=}}
+\onehalfspacing
+\setlength{\parskip}{6pt}
+\captionsetup{font=small,labelsep=period}
+\renewcommand{\figurename}{Şekil}
+\renewcommand{\tablename}{Tablo}
+\renewcommand{\thetable}{\thesection.\arabic{table}}
+\renewcommand{\thefigure}{\thesection.\arabic{figure}}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\renewcommand{\refname}{KAYNAKLAR}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\definecolor{gantt}{HTML}{4F81BD}
+
+\begin{document}
+
+% ======================================================================
+% KAPAK
+% ======================================================================
+\begin{titlepage}
+\centering
+{\large\bfseries T.C.\\ İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ\\ MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ\par}
+\vspace{0.6cm}
+% EKİP: Logo dosyası şablonla birlikte gelince eklenecek: \includegraphics[width=3cm]{logo}
+\rule{0pt}{2.8cm}\par
+\vspace{0.6cm}
+{\large\bfseries YAPAY ZEKÂ DESTEKLİ AÇIKLANABİLİR SATIN ALMA KARAR DESTEK SİSTEMİ\par}
+\vspace{1.2cm}
+{\large\bfseries Proje Takımı İsmi:\\ TedarIQ\par}
+\vspace{0.6cm}
+{\large\bfseries Proje Ekibi:\par}
+\vspace{0.2cm}
+{\bfseries Ravza ÇALIŞKAN\\ 030123028\\ Büşra DEMİR\\ 030123075\par}
+\vspace{1cm}
+{\large\bfseries Proje Danışmanı:\\ Dr.\ Öğr.\ Üyesi Sahra TİLKİ\par}
+{\large\bfseries Eş Danışman: --\par}
+\vfill
+{\large\bfseries Lisans, Bilgisayar Mühendisliği\par}
+\vspace{1.5cm}
+{\large\bfseries Bitirme Çalışması I Final Raporu, 2026\\ İSTANBUL\par}
+\end{titlepage}
+
+% ======================================================================
+% ÖN SAYFALAR
+% ======================================================================
+\pagenumbering{roman}
+\begin{center}{\large\bfseries YAPAY ZEKÂ DESTEKLİ AÇIKLANABİLİR SATIN ALMA KARAR DESTEK SİSTEMİ}\end{center}
+\renewcommand{\contentsname}{İÇİNDEKİLER}
+\tableofcontents
+\clearpage
+\renewcommand{\listtablename}{TABLOLAR LİSTESİ}
+\listoftables
+\clearpage
+\renewcommand{\listfigurename}{ŞEKİLLER LİSTESİ}
+\listoffigures
+\clearpage
+
+\section*{SEMBOLLER LİSTESİ}
+\addcontentsline{toc}{section}{SEMBOLLER LİSTESİ}
+\begin{tabular}{@{}ll@{}}
+$N$ & Net satın alma ihtiyacı \\
+$T$ & Talep edilen miktar (ya da alım listesinde hedef stok) \\
+$S$ & Kullanılabilir stok \\
+$a$ & Kutudaki tablet ya da kapsül adedi \\
+$p_i$ & $i$. firmanın dönemdeki ortanca birim fiyatı \\
+$g_i$ & $i$. firmanın ortanca teslim süresi (gün) \\
+$o_i$ & $i$. firmanın zamanında teslim oranı \\
+$w_f, w_s, w_z$ & Fiyat, teslim süresi ve zamanında teslim ağırlıkları \\
+$P_i$ & $i$. firmanın puanı \\
+$k_K, k_S$ & Eşleştirmede katalog ve sorgu kapsamı \\
+\end{tabular}
+\clearpage
+
+\section*{KISALTMALAR}
+\addcontentsline{toc}{section}{KISALTMALAR}
+\begin{tabular}{@{}ll@{}}
+AHP & Analitik Hiyerarşi Süreci \\
+API & Uygulama Programlama Arayüzü \\
+AUC & ROC Eğrisi Altındaki Alan \\
+CSV & Virgülle Ayrılmış Değerler \\
+ERP & Kurumsal Kaynak Planlaması \\
+FG / FOG & Fonksiyonel / Fonksiyonel Olmayan Gereksinim \\
+KOBİ & Küçük ve Orta Büyüklükteki İşletme \\
+LLM & Büyük Dil Modeli \\
+MCDM & Çok Ölçütlü Karar Verme \\
+ML & Makine Öğrenmesi \\
+OCR & Optik Karakter Tanıma \\
+PQR & Price \& Quality Reporting (Global Fund) \\
+SQL & Yapılandırılmış Sorgu Dili \\
+TF-IDF & Terim Sıklığı -- Ters Belge Sıklığı \\
+XAI & Açıklanabilir Yapay Zekâ \\
+\end{tabular}
+\clearpage
+
+\pagenumbering{arabic}
+
+% ======================================================================
+% ÖZET
+% ======================================================================
+\section*{ÖZET}
+\addcontentsline{toc}{section}{ÖZET}
+
+Satın alma kararı için gereken bilgiler; serbest metinle yazılan talepler, stok listeleri ve geçmiş sipariş kayıtları arasında dağınık hâldedir. Ticari yapay zekâ çözümlerinin bir tedarikçiyi hangi kayıtlara dayanarak önerdiği ise çoğu zaman görülememektedir. Bu çalışmada, satın alma sorumlusunun yazdığı talep cümlesini anlayan, ürünü katalogla eşleştiren, net ihtiyacı hesaplayan, tedarikçileri geçmiş siparişlerine göre sıralayan ve önerinin dayandığı kayıtları gösteren bir karar destek sistemi geliştirilmiştir. Sistem sipariş oluşturmamakta, son kararı kullanıcıya bırakmaktadır.
+
+Uygulama alanı olarak sağlık ürünleri satın alması seçilmiş, Global Fund'ın herkese açık sipariş kayıtları kullanılmıştır. Temizleme sonrasında HIV, verem ve sıtma ilaçlarına ait 41.688 sipariş ve 310 ürün elde edilmiş; 104 ürün birden fazla üreticiyle karşılaştırılabilir bulunmuştur. Talep cümlesinden bilgi çıkarma kurallarla yapılmış, dil modeli için denetimli bir bağlantı arayüzü hazırlanmıştır. Ürün eşleştirmede üç metin benzerliği yöntemi aynı karar kurallarıyla uygulanmıştır. İhtiyaç hesabı ve tedarikçi puanlaması sabit kurallarla yapılmakta, ağırlıkları kullanıcı belirlemektedir. Planlanan tarihten geç teslim riskini tahmin etmek için lojistik regresyon modeli eğitilmiştir.
+
+Sistemde 296 otomatik test başarıyla çalışmıştır. Gecikme modeli zamana göre ayrılmış üç sınama döneminde 0,615--0,670 AUC değerine ulaşmış, firmanın geçmiş gecikme oranına dayanan taban yöntem 0,50--0,52'de kalmıştır; sonuç orta düzeydedir. Bilgi çıkarma ve ürün eşleştirmenin başarısı, ekip tarafından hazırlanacak etiketli test setiyle Bitirme Çalışması II'de ölçülecektir. Geliştirme denemelerinde sistem hiçbir talepte yanlış ürüne ``bulundu'' dememiştir. Çalışmanın katkısı; talebin anlaşılmasından gerekçeli öneriye kadar uzanan sürecin, emin olunmadığında ``bulamadım'' diyebilen ve her öneriyi kayıtlara dayandıran bir akış olarak ele alınmasıdır.
+
+\noindent\textbf{Anahtar Kelimeler:} Karar destek sistemi, açıklanabilir yapay zekâ, satın alma, tedarikçi seçimi, ürün eşleştirme, bilgi çıkarma
+
+\clearpage
+
+% ======================================================================
+% 1. GİRİŞ
+% ======================================================================
+\section{GİRİŞ}
+
+\subsection{Problem Tanımı}
+
+Bir kurumda malzemenin ihtiyaç duyulduğu anda bulunması satın alma sürecine bağlıdır. Süreç genellikle hangi malzemenin azaldığının fark edilmesiyle başlar; ne kadar alınacağı belirlenir, tedarikçiler karşılaştırılır ve siparişin zamanında gelip gelmediği izlenir. Bu karar için gereken bilgiler ise tek bir yerde bulunmaz: talepler e-postayla ya da kısa notlarla gelir, stok listeleri ve geçmiş siparişler ayrı dosyalarda tutulur. Serbest metinle yazılmış bir talepteki ürünün katalogda hangi kayda karşılık geldiğine çoğu zaman çalışanın kendi yorumuyla karar verilir.
+
+Tedarikçi seçerken yalnızca en düşük fiyata bakmak da her zaman doğru sonucu vermez. Ucuz firma geçmişte teslim tarihlerine sık sık uymamışsa fiyattan sağlanan kazanç gecikmeyle kaybolabilir. Sağlık ürünlerinde bu durum daha da önemlidir; gelişmekte olan ülkelerde sağlık ürünü tedarik zincirlerinin yetersiz işlemesi tedavi programlarını riske atmaktadır \cite{yadav2015}.
+
+Satın alma için yapay zekâ kullanan ticari çözümler bulunmaktadır; ancak bu sistemlerin belirli bir tedarikçiyi neden önerdiği kamuya açık tanıtımlarından çoğu zaman anlaşılamamaktadır. Satın alma kararı sonucunda para harcanır ve sorumluluk bir çalışana aittir. Bu nedenle sistemin önerisini hangi kayıtlara dayandırdığını göstermesi, emin olmadığında bunu belirtmesi ve son kararı kullanıcıya bırakması gerekir.
+
+\subsection{Amaç ve Hedefler}
+
+Çalışmanın amacı, satın alma sorumlusunun yazdığı bir talep cümlesinden başlayarak alınması gereken miktarı hesaplayan, tedarikçileri fiyat, teslim süresi ve zamanında teslim geçmişine göre karşılaştıran ve önerisinin dayandığı kayıtları gösteren bir karar destek sistemi geliştirmektir. Ara raporda tanımlanan yedi hedef korunmuş, örnekler Global Fund verisine göre güncellenmiştir:
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{H1 -- Bilgi çıkarma:} ``1.000 kutu izoniazid 300 mg lazım, 1 Haziran 2027'ye kadar'' gibi bir talepten ürün, miktar, birim ve son tarih ayrı ayrı çıkarılır.
+\item \textbf{H2 -- Eksik alan tespiti:} Talepte yazmayan bilgi tahminle doldurulmaz; eksik alan ve geçmiş tarih kullanıcıya bildirilir.
+\item \textbf{H3 -- Ürün eşleştirme:} Türkçe yazılan ürün İngilizce katalogdaki kayıtla eşleştirilir; güvenilir eşleşme yoksa sistem ``bulamadım'' der.
+\item \textbf{H4 -- İhtiyaç hesabı:} Net ihtiyaç sabit kuralla hesaplanır; aynı girdi her zaman aynı sonucu verir.
+\item \textbf{H5 -- Tedarikçi karşılaştırma:} Firmalar fiyat, teslim süresi ve zamanında teslim oranına göre sıralanır; ölçütlerin önemini kullanıcı belirler.
+\item \textbf{H6 -- Açıklanabilirlik:} Önerinin nedeni ve dayandığı siparişler gösterilir.
+\item \textbf{H7 -- İnsan onaylı karar:} Sistem sipariş oluşturmaz ve göndermez; kullanıcının kararı yalnızca kaydedilir.
+\end{itemize}
+
+\subsection{Projenin Kapsamı}
+
+Ara rapordan sonra kapsamda aşağıdaki değişiklikler yapılmıştır.
+% EKİP: PROJE.md bölüm 8'deki maddelerin bir kısmı "Danışmana sorulacak" durumundadır.
+% Danışman onayı gelmeden teslim edilirse bu paragraf onaya göre yeniden yazılmalıdır.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Veri ve uygulama alanı:} Ara raporda incelenen veri setleri farklı kurumlara aittir ve tek bir şirketin verisi gibi birleştirilememektedir. Ürün, üretici, miktar, fiyat, sipariş tarihi ile planlanan ve gerçekleşen teslim tarihini aynı dosyada sunan Global Fund sipariş kayıtları \cite{globalfund} ana veri olarak kullanılmıştır. Bu nedenle sistem sağlık ürünleri satın alması üzerinde sınanmaktadır. USAID ve Baton Rouge veri setleri \cite{usaid,batonrouge} incelenmiş, kullanılmamıştır.
+\item \textbf{Stok:} Sentetik stok üretilmemiştir. Stok, kullanıcı tarafından listeye bir kez girilmekte ya da Excel dosyasından yüklenmekte, değiştikçe güncellenmektedir.
+\item \textbf{Girdi:} Talep sitede tek bir cümle olarak yazılmaktadır. Metin tabanlı PDF ve Excel taleplerinin okunması bu dönemde yapılmamıştır.
+\item \textbf{Ürün tanımı:} Tablet ve kapsülde aynı ilaç ve aynı doz tek ürün sayılmış, farklı kutular tablet başına fiyatla karşılaştırılmıştır.
+\item \textbf{Eklenenler:} Düşük stok uyarısı, hazır alım listesi, Excel'den stok yükleme, geçmiş alım analizi ve gecikme riski modeli eklenmiştir. Gecikme riski tedarikçi sıralamasını değiştirmemektedir.
+\item \textbf{Kapsam dışı:} ERP bağlantısı, taranmış belge okuma (OCR), sipariş oluşturma ve gönderme. Karbon etkisi hesaplanamamıştır; veride çıkış ülkesi, ağırlık ve taşıma türü bulunmamaktadır.
+\end{itemize}
+
+\subsection{Çalışmanın Önemi ve Katkısı}
+
+Satın alma kararlarındaki hata doğrudan maliyete dönüşür: zamanında fark edilmeyen ihtiyaç hizmetin aksamasına, fazla alım ise paranın gereksiz ürüne bağlanmasına yol açar. Alanın sektördeki karşılığı da güçlüdür; satın almayı yapay zekâyla destekleyen Lio ve Didero gibi girişimler 2026 yılında her biri 30 milyon dolarlık yatırım almıştır \cite{davis2026lio,riley2026didero}.
+
+Çalışmanın katkısı, talebin anlaşılmasından gerekçeli öneriye kadar olan sürecin tek bir akışta ve denetlenebilir biçimde ele alınmasıdır. Sistem; emin olmadığında tahmin yürütmemekte, her öneriyi veritabanındaki kayıtlara dayandırmakta ve son kararı kullanıcıya bırakmaktadır. Düzenli olarak aynı firmadan alım yapan bir kurum için de geçmiş kayıtlar, başka firmaların aynı dönemde daha uygun fiyat ya da süre sunup sunmadığını göstermektedir.
+
+Geliştirmede dikkate alınan konular 4. bölümde ayrıntılı olarak ele alınmıştır: tarih biçiminde ISO 8601 standardı; ücretli hizmete bağımlı olmama ve verinin lisans durumu gibi gerçekçi kısıtlar; sistemin sipariş göndermemesi ve kişisel veri saklamaması gibi etik ve veri gizliliği kararları.
+
+\subsection{Raporun Organizasyonu}
+
+2. bölümde ilgili akademik çalışmalar, ticari sistemler ve incelenen veri setleri karşılaştırılmaktadır. 3. bölümde kullanılan teknolojiler, veri, formüller ve yöntemler ile bunların güvenilirlik açısından değerlendirmesi verilmektedir. 4. bölümde gereksinimler, mimari, geliştirilen modüller, test sonuçları ve karşılaşılan sorunlar anlatılmaktadır. 5. bölümde Bitirme Çalışması II için planlanan işler ve zaman planı yer almaktadır.
+
+\clearpage
+
+% ======================================================================
+% 2. LİTERATÜR VE SAHA ARAŞTIRMASI
+% ======================================================================
+\section{LİTERATÜR VE SAHA ARAŞTIRMASI}
+
+Bu bölümde projenin her adımıyla ilişkili akademik çalışmalar konu başlıklarına göre incelenmiş, ardından ticari sistemler ve açık veri setleri ele alınmıştır. Bölümün sonunda çalışmalar ortak ölçütlerle karşılaştırılmış ve projenin farkı açıklanmıştır.
+% EKİP: Bazı kaynakların yalnızca özeti, bazılarının yalnızca künyesi okunabildi (kaynaklar.csv).
+% Künyesi okunanlar metinde yalnızca konu düzeyinde anılmıştır; mümkünse tam metinden kontrol edilmeli.
+
+\subsection{Talep Metninden Bilgi Çıkarma}
+
+Lampert, Dale ve Paris \cite{lampert2010}, e-postalarda eylem talebi içeren mesajları belirlemeye yönelik bir sınıflandırma yaklaşımı geliştirmiştir. Çalışma talepten ürün, miktar ve tarih çıkarmayı doğrudan çözmemekle birlikte serbest metinle gelen taleplerin otomatik işlenmesi için bir başlangıç noktasıdır.
+
+Xu ve diğerleri \cite{xu2024}, büyük dil modelleriyle üretici yaklaşımla yapılan bilgi çıkarma çalışmalarını alt görevlere ve tekniklere göre sınıflandırmış, en gelişmiş yöntemleri deneysel olarak incelemiştir. Bu derleme, dil modellerinin metinden yapılandırılmış bilgi çıkarmada güçlü bir seçenek olduğunu göstermekle birlikte modelin çıktısının bir şemaya göre denetlenmesi gereğini ortadan kaldırmamaktadır. Projede dil modeli bu nedenle yalnızca bir şemaya uyan çıktı üretebilecek biçimde bağlanmış, çıktı Pydantic ile denetlenmiştir.
+
+Talepteki ``haftaya cuma'', ``ocağın 20'si'' gibi ifadelerin gerçek bir tarihe çevrilmesi zaman ifadesi etiketleme problemidir. Strötgen ve Gertz \cite{strotgen2013}, bu problemi çok dilli ve farklı alanlara uygulanabilir biçimde ele almıştır. Projede tarih ifadeleri kurallarla bulunmakta ve ISO 8601 biçiminde bir tarihe çevrilmektedir.
+
+Türkçenin eklemeli yapısı, kelime düzeyinde çalışan yöntemleri zorlaştırır. Oflazer \cite{oflazer1995}, Türkçe biçimbilimini iki düzeyli bir modelle tanımlamış ve yaklaşık 23.000 köklük bir sözlük üzerinde uygulamıştır. Projede tam bir biçimbilimsel çözümleyici kullanılmamış, ``mg'dan'', ``miligramlık'' gibi ilaç talebinde sık geçen ekler için kurallar yazılmıştır; bu, 4. bölümde anlatılan hataların kaynağı olmuştur.
+
+Lima ve diğerleri \cite{lima2025}, Brezilya'daki kamu ihale ilanlarından derlenen 421.113 belgelik BidCorpus veri setini oluşturmuş ve BERT tabanlı modellerle sınıflandırma ve bilgi çıkarma deneyleri yapmıştır. Benzerlik tespitinde metnin tamamı yerine çıkarılan anahtar ifadelerin kullanılmasıyla doğruluk \%58,2'den \%96,4'e çıkmıştır. Bu sonuç, metnin önce temel bilgilerine indirgenmesinin sonraki adımları kolaylaştırabileceğini göstermektedir. Projede de eşleştirme tüm cümleyle değil, cümleden çıkarılan ürün metniyle yapılmaktadır.
+
+\subsection{Ürün Eşleştirme}
+
+Salton ve Buckley \cite{salton1988}, metin erişiminde terim ağırlıklandırma yaklaşımlarını incelemiştir; bu çalışma TF-IDF ağırlıklandırmasının temel kaynaklarındandır. Projede karşılaştırılan yöntemlerden biri harf parçalarıyla kurulan TF-IDF benzerliğidir.
+
+Peeters, Der ve Bizer \cite{peeters2024}, farklı çevrimiçi mağazalardan toplanmış 11.715 ürün teklifinden oluşan WDC Products veri setini geliştirmiş; kelime ve benzerlik ölçütlerine dayalı basit yöntemleri derin öğrenme tabanlı yöntemlerle karşılaştırmıştır. Derin öğrenme yöntemleri genel olarak daha başarılı bulunmuş, eğitimde görülmeyen ürünlerde de temel yöntemleri geçmiştir. Li ve diğerleri \cite{li2020}, önceden eğitilmiş dil modellerini ürün eşleştirmeye uygulayan Ditto sistemini önermiş ve kıyas veri setlerinde F1 ölçütünde \%29'a varan iyileşme bildirmiştir. Peeters, Steiner ve Bizer \cite{peeters2025} ise büyük dil modellerini sıfır ve az örnekli eşleştirmede değerlendirmiş, tek bir istemin her model ve veri setinde en iyi sonucu vermediğini göstermiştir.
+
+Bu çalışmaların ortak sınırı, eğitim için etiketli eşleşme çiftlerine ya da İngilizce ürün başlıklarına dayanmalarıdır. Projede ise talep Türkçe, katalog İngilizcedir ve eğitim için etiketli çift bulunmamaktadır. Bu nedenle önce basit yöntemlerle bir taban oluşturulmuş, gelişmiş yöntemlerin denenmesi sonraki döneme bırakılmıştır.
+
+İlaç adlarının benzerliği sağlıkta ayrıca bir güvenlik konusudur. Tseng ve diğerleri \cite{tseng2018}, bir hastanedeki dağıtım hatalarını benzer ilaç ticari adlarıyla ilişkilendirmiş, harf üçlüleri ve normalleştirilmiş düzenleme uzaklığıyla ad benzerliğini ölçmüştür. Bu çalışma, yazımı birbirine yakın iki ilacı karıştırmanın gerçek bir risk olduğunu göstermektedir; projede yanlış ürüne ``bulundu'' demek bu yüzden en zararlı hata olarak ayrıca sayılmaktadır.
+
+\subsection{Tedarikçi Seçimi ve Çok Ölçütlü Karar}
+
+Tedarikçi seçiminin birden fazla ölçüte dayandığı uzun süredir bilinmektedir. Dickson \cite{dickson1966} satıcı seçim sistemlerini ve kararlarını incelemiş; Weber, Current ve Benton \cite{weber1991} tedarikçi seçim ölçütlerini ve yöntemlerini ele almıştır. Ho, Xu ve Dey \cite{ho2010}, tedarikçi değerlendirmede kullanılan çok ölçütlü karar yöntemlerini derlemiş ve tedarikçilerin yalnızca maliyete göre değil birden fazla ölçüte göre değerlendirilmesini incelemiştir. Chai, Liu ve Ngai \cite{chai2013} de karar verme tekniklerinin tedarikçi seçimindeki uygulamalarını sistematik bir literatür taramasıyla incelemiştir.
+
+Ulusal bir çalışma olarak Kahraman, Cebeci ve Ulukan \cite{kahraman2003}, Türkiye'de kurulu bir beyaz eşya üreticisinin satın alma yöneticileriyle görüşmüş, önemli ölçütleri anketle belirlemiş ve tedarikçileri bulanık AHP ile karşılaştırmıştır. Bu yaklaşımda ölçüt ağırlıkları uzman görüşünden gelmektedir. Projede ise ağırlıklar kullanıcı tarafından ekranda değiştirilmekte ve sıralamanın bu değişime nasıl tepki verdiği anında görülmektedir.
+
+Abdulla ve Baryannis \cite{abdulla2024}, yorumlanabilir veri odaklı yöntemlerle çok ölçütlü karar yöntemlerini birleştiren bir tedarikçi seçim çerçevesi önermiş, petrol, gaz ve havacılık alanlarındaki iki gerçek vakada yalnızca makine öğrenmesine dayanan yaklaşımlarla karşılaştırılabilir sonuç elde etmiştir. Projede bu çalışmadan farklı olarak sıralamada makine öğrenmesi kullanılmamış, puan formülü kullanıcının elle kontrol edebileceği biçimde sabit tutulmuştur.
+
+\subsection{Teslim Gecikmesi Tahmini}
+
+Ni, Xiao ve Lim \cite{ni2020}, makine öğrenmesinin tedarik zinciri yönetimindeki kullanımına ilişkin araştırma eğilimlerini sistematik olarak taramıştır. Brintrup ve diğerleri \cite{brintrup2020}, bir üreticinin geçmiş verilerini kullanarak birinci kademe tedarikçilerdeki aksamaları tahmin etmiş; türetilen özelliklerin eklenmesiyle geç siparişleri \%80 doğrulukla tahmin eden bir model elde etmiştir. Baryannis, Dani ve Antoniou \cite{baryannis2019} ise tedarik riski tahmininde başarım ile yorumlanabilirlik arasındaki dengeyi incelemiş, sonuçların uygulayıcılar tarafından anlaşılabilmesinin önemine dikkat çekmiştir.
+
+Bu çalışmalar tek bir üreticinin kapalı verisine dayanmaktadır. Projede herkese açık Global Fund kayıtları kullanılmış, model zamana göre ayrılmış dönemlerde sınanmış ve taban yöntemlerle karşılaştırılmıştır. Brintrup ve diğerlerinin bildirdiği doğruluk farklı bir veri ve sınıf dağılımına aittir; proje sonuçlarıyla doğrudan karşılaştırılamaz.
+
+\subsection{Açıklanabilirlik ve İnsan Onaylı Karar}
+
+Barredo Arrieta ve diğerleri \cite{arrieta2020}, açıklanabilir yapay zekâ alanındaki kavramları sınıflandırmış ve açıklanabilirliğin hedef kitleye göre tanımlanması gerektiğini vurgulamıştır. Ribeiro, Singh ve Guestrin \cite{ribeiro2016}, herhangi bir sınıflandırıcının tahminini yerel olarak açıklayan LIME yöntemini önermiştir. Rudin \cite{rudin2019} ise yüksek riskli kararlarda kara kutu modelleri sonradan açıklamaya çalışmak yerine baştan yorumlanabilir modellerin kullanılmasını savunmuştur. Projede tedarikçi sıralamasının sabit kurallarla yapılması ve gecikme riskinde lojistik regresyonun tercih edilmesi bu görüşle uyumludur: riskin nedeni, modelin kendi katsayılarından doğrudan gösterilebilmektedir.
+
+Parasuraman ve Riley \cite{parasuraman1997}, insanların otomasyonu kullanma, yanlış kullanma ve kullanmama biçimlerini incelemiş; otomasyona aşırı güvenin izleme hatalarına ve karar yanlılıklarına, sık yanlış alarmın ise otomasyonun terk edilmesine yol açabildiğini göstermiştir. Projede sistemin ``düşük risk'' dediği siparişlerin de gecikebileceği ekranda açıkça yazılmakta ve uyarılar yalnızca anlamlı durumlarda gösterilmektedir.
+
+\subsection{Sağlık Ürünleri Tedariki}
+
+Yadav \cite{yadav2015}, gelişmekte olan ülkelerdeki sağlık ürünü tedarik zincirlerinin yapısını ve yetersiz işlemesinin kök nedenlerini incelemiş, reform alanları önermiştir. Privett ve Gonsalvez \cite{privett2014} de küresel sağlık tedarik zincirindeki başlıca sorunları saha bakışıyla ele almıştır. Bu çalışmalar, projede kullanılan HIV, verem ve sıtma ilaçlarının satın alınmasında teslim süresinin ve tedarikçi güvenilirliğinin fiyat kadar önemli olduğunu desteklemektedir.
+
+\subsection{Ticari Sistemler}
+
+\textbf{Procure AI} \cite{procureai,procureaianalytics}, satın alma verilerinin birleştirilmesi, harcama analizi ve tedarikçi değerlendirmesi gibi alanlarda yapay zekâ ajanları kullanmaktadır. Kamuya açık bilgilere göre platformdan tam yararlanmak için kurumun ERP ve satın alma sistemleriyle entegrasyon gerekmektedir; değerlendirmelerin hangi kayıtlara dayandığının nasıl gösterildiği anlaşılamamaktadır.
+
+\textbf{Didero} \cite{didero}, üretici ve dağıtıcıların satın alma süreçlerini yapay zekâ ajanlarıyla yürütmeye odaklanmaktadır. Tedarikçi iletişimi, sipariş ve teslimat takibi kapsadığı işler arasındadır. Ağırlık, işlemlerin ajanlar tarafından otomatik yürütülmesindedir; sistemin emin olmadığı durumlarda nasıl davrandığı kamuya açık bilgilerden anlaşılamamaktadır.
+
+\textbf{Coupa} \cite{coupa}, satın alma, kaynak bulma, harcama analizi ve tedarikçi yönetimini bir arada sunan kurumsal bir platformdur. Buradaki karşılaştırma, Coupa'da söz konusu işlevlerin bulunmadığı iddiasına değil, TedarIQ prototipinin hedeflenen kapsamına dayanmaktadır.
+
+\subsection{Saha Araştırması: Açık Veri Setlerinin İncelenmesi}
+
+Bu dönemde kullanıcı görüşmesi veya anket yapılmamıştır. Saha araştırması, mevcut sistemlerin kamuya açık tanıtımlarının ve açık veri setlerinin incelenmesiyle sınırlıdır. İncelenen veri setleri Tablo~\ref{tab:veri} içinde karşılaştırılmıştır.
+
+\begin{table}[h]
+\centering
+\caption{İncelenen veri setleri}
+\label{tab:veri}
+\small
+\begin{tabularx}{\textwidth}{@{}lYYl@{}}
+\toprule
+Veri seti & İçerik & Sınır & Durum \\
+\midrule
+Global Fund PQR \cite{globalfund} & Ürün, doz, kutu, üretici, ülke, miktar, fiyat, sipariş ile planlanan ve gerçekleşen teslim tarihi & Lisans durumu netleşmedi; yalnızca sağlık ürünleri & Kullanıldı \\
+USAID sevkiyat \cite{usaid} & Planlanan ve gerçekleşen teslim tarihleri & Diğer verilerle aynı kuruma ait değil & İncelendi \\
+Baton Rouge \cite{batonrouge} & Ürün açıklaması, miktar, birim fiyat, tedarikçi & Teslim tarihi bilgisi yok & İncelendi \\
+WDC Products \cite{peeters2024} & Etiketli ürün eşleşme çiftleri (İngilizce) & Türkçe talep yok & İncelendi \\
+BidCorpus \cite{lima2025} & Etiketli ihale metinleri (Portekizce) & Satın alma talebi değil & İncelendi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+% EKİP: Baton Rouge "teslim tarihi yok" bilgisi ara rapordaki risk tablosuna dayanır; ekip doğrulamalı.
+
+\subsection{Karşılaştırma ve Projenin Farkı}
+
+Tablo~\ref{tab:karsilastirma}, incelenen çalışmaları projenin adımlarına göre karşılaştırmaktadır. Akademik çalışmalar bilgi çıkarma, eşleştirme, tedarikçi seçimi ya da gecikme tahmini gibi problemlere ayrı ayrı odaklanmaktadır. Ticari sistemler sürecin geniş bir bölümünü kapsamakla birlikte önerilerin dayandığı kayıtları ve belirsizlik durumundaki davranışlarını kamuya açık biçimde göstermemektedir.
+
+\begin{table}[h]
+\centering
+\caption{İncelenen çalışmaların proje adımlarına göre karşılaştırılması (\checkmark: ele alınmış, --: ele alınmamış, ?: kamuya açık bilgiden anlaşılamıyor)}
+\label{tab:karsilastirma}
+\small
+\begin{tabularx}{\textwidth}{@{}Ycccccc@{}}
+\toprule
+Çalışma & Bilgi çıkarma & Eşleştirme & Tedarikçi sıralama & Gecikme & Kayıt gösterme & ``Bulamadım'' \\
+\midrule
+\cite{lampert2010,xu2024,lima2025} & \checkmark & -- & -- & -- & -- & -- \\
+\cite{peeters2024,li2020,peeters2025} & -- & \checkmark & -- & -- & -- & -- \\
+\cite{ho2010,kahraman2003} & -- & -- & \checkmark & -- & -- & -- \\
+\cite{abdulla2024} & -- & -- & \checkmark & -- & \checkmark & -- \\
+\cite{brintrup2020,baryannis2019} & -- & -- & -- & \checkmark & -- & -- \\
+Procure AI, Didero, Coupa & ? & ? & \checkmark & ? & ? & ? \\
+\textbf{TedarIQ} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Projenin farkı dört noktada toplanmaktadır: (i) talepten öneriye kadar olan süreç tek bir akışta ele alınmaktadır; (ii) her öneri veritabanındaki kayıt numaralarıyla gösterilmektedir; (iii) ürün, miktar veya karşılaştırma için yeterli kayıt yoksa sistem tahmin yürütmeden bunu bildirmektedir; (iv) karar her durumda kullanıcıya aittir. Tablodaki işaretler projenin hedeflediği işlevleri gösterir; bilgi çıkarma ve eşleştirmenin başarısı henüz ölçülmemiştir.
+
+\clearpage
+
+% ======================================================================
+% 3. MATERYAL VE YÖNTEM
+% ======================================================================
+\section{MATERYAL VE YÖNTEM}
+
+\subsection{Kullanılan Teknolojiler ve Metotlar}
+
+\subsubsection{Yazılım araçları}
+
+Tablo~\ref{tab:araclar}, kullanılan araçları ve seçilme nedenlerini göstermektedir. Ücretli bir hizmet kullanılmamıştır.
+
+\begin{table}[h]
+\centering
+\caption{Kullanılan araçlar}
+\label{tab:araclar}
+\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Araç & Kullanım amacı ve seçilme nedeni \\
+\midrule
+Python 3.12--3.13 & Veri işleme, dil işleme ve makine öğrenmesi kütüphanelerinin hazır bulunması \\
+pandas & Global Fund dosyasının okunması ve temizlenmesi \\
+SQLite & Ayrı sunucu gerektirmeyen ilişkisel veritabanı; sipariş ve kullanıcı verisi ayrı dosyalarda \\
+Pydantic & Modüller arasındaki verinin ve dil modeli çıktısının şemaya göre denetlenmesi \\
+FastAPI, Uvicorn & Yalnızca yerel bilgisayardan erişilen web sunucusu \\
+HTML, CSS, JavaScript & Ek çerçeve kullanılmadan yazılmış arayüz \\
+scikit-learn & TF-IDF benzerliği, gecikme riski modelleri ve ölçütler \\
+RapidFuzz & Harf düzeyinde düzenleme benzerliği \\
+openpyxl & Excel'den stok yükleme ve şablon üretme \\
+pytest & Birim ve sunucu testleri \\
+Git, GitHub & Sürüm takibi; iki üyenin çalışmasının ayrı dallarda birleştirilmesi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Veri ve temizleme}
+
+Global Fund Price \& Quality Reporting dosyası 12.12.2026 tarihinde indirilmiş ve SHA-256 özetiyle kaydedilmiştir; asıl dosya değiştirilmemektedir. Kurallar sırayla uygulanmış, bir kayıt yalnızca takıldığı ilk kuralda sayılmıştır (Tablo~\ref{tab:temizleme}). Sıfır kayıt çıkaran kurallar, dosyanın yeni sürümünde hatalı kayıt gelmesi ihtimaline karşı korunmuştur.
+
+\begin{table}[h]
+\centering
+\caption{Temizleme kuralları ve çıkarılan sipariş sayıları}
+\label{tab:temizleme}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Kural & Sipariş \\
+\midrule
+Dosyadaki sipariş & 99.346 \\
+Kapsam dışı ürün grubu (tanı kiti, cibinlik, prezervatif vb.) & $-$24.260 \\
+2015 öncesi sipariş & $-$32.466 \\
+Plandan 365 günden fazla sapma & $-$166 \\
+Tekrar eden kayıt & $-$766 \\
+Eksik tarih, ters tarih, eksik miktar/fiyat/adet, belirsiz üretici & 0 \\
+\midrule
+\textbf{Kalan} & \textbf{41.688} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Ürün tanımı}
+
+Aynı ilaç farklı kutularda satılabilmektedir; 60 tabletlik kutunun 30 tabletlik kutudan pahalı olması tablet fiyatının yüksek olduğunu göstermez. Bu nedenle tablet ve kapsülde aynı ilaç ve aynı doz tek ürün sayılmış, firmalar tablet başına fiyatla karşılaştırılmıştır. Şurup, iğne ve setlerde kutu da aynı olmalıdır. Tablet fiyatı, ürünün en çok alınan kutusundan 3 kattan fazla farklı olan kutular birleştirilmemiştir (38 kutu, 439 sipariş). Bazı kayıtlarda kutu adedi ``24'lük'' yazarken fiyatın 30 adet 24'lük koliye ait olduğu görülmüştür; 3 kat sınırı geçicidir. Kutu yazısından çıkarılan adet, dosyadaki adet sütunuyla 36.281 siparişin tamamında aynı çıkmıştır.
+
+Bir ürünün \emph{karşılaştırılabilir} sayılması için en az iki üreticinin her birinin en az beş siparişi bulunmalıdır. Elde edilen ürün sayıları Tablo~\ref{tab:urunler}'de verilmiştir. 175 ürünün tek üreticisi vardır; bu ürünlerde sistem ``karşılaştıracak başka firma yok'' demektedir. Karşılaştırılabilir ürünler siparişlerin \%88'ini kapsamaktadır.
+
+\begin{table}[h]
+\centering
+\caption{Ürün gruplarına göre sipariş ve ürün sayıları}
+\label{tab:urunler}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Grup & Sipariş & Ürün & Karşılaştırılabilir ürün \\
+\midrule
+HIV (kategoride COVID-19 ilaçları da var) & 20.496 & 105 & 43 \\
+Verem & 14.987 & 130 & 39 \\
+Sıtma & 6.205 & 75 & 22 \\
+\midrule
+\textbf{Toplam} & \textbf{41.688} & \textbf{310} & \textbf{104} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{İhtiyaç hesabı}
+
+Net ihtiyaç, talep edilen miktardan kullanılabilir stok çıkarılarak bulunur:
+\begin{equation}
+N = \max(0,\; T - S)
+\end{equation}
+Formülde emniyet stoğu yoktur. Kullanıcının her ürün için belirlediği en az stok miktarı yalnızca uyarı üretir, hesaba girmez. Talep kutu, ürün tablet olarak karşılaştırılıyorsa miktar $T \cdot a$ ile tablete çevrilir; kutudaki adet $a$ bilinmiyorsa tahmin edilmez, kullanıcıya sorulur. Alınacak kutu sayısı yarım kutu alınamayacağı için yukarı yuvarlanır. Alım listesinde $T$ yerine kullanıcının yazdığı hedef stok kullanılır; hedef yazılmamışsa miktar önerilmez.
+
+\subsubsection{Tedarikçi puanı}
+
+Karşılaştırmada son üç yılın siparişleri kullanılır. Bu dönemde en az iki firmanın yeterli siparişi yoksa bütün kayıtlar kullanılır ve kullanıcı uyarılır. Beşten az siparişi olan firma sıralanmaz, ayrıca gösterilir. Her firma için dönemdeki ortanca birim fiyat $p_i$, ortanca teslim süresi $g_i$ (gün) ve zamanında teslim oranı $o_i$ hesaplanır. Gerçekleşen teslim tarihi planlanan tarihten sonra olan sipariş geç sayılır. Ağırlıklar toplamı bire bölünerek normalleştirilir ve puan şöyle hesaplanır:
+\begin{equation}
+P_i = 100\left( w_f \frac{\min_j p_j}{p_i} + w_s \frac{\max(1,\min_j g_j)}{\max(1,g_i)} + w_z \frac{o_i}{\max_j o_j} \right), \qquad w_f + w_s + w_z = 1
+\end{equation}
+Başlangıç ağırlıkları fiyat \%40, teslim süresi \%30 ve zamanında teslim \%30'dur; kullanıcı ekrandaki kaydırıcılarla değiştirir. Ortanca, tek bir aşırı pahalı ya da geç siparişin sonucu bozmaması için seçilmiştir. Puan formülü geçicidir ve danışmanla netleştirilecektir.
+
+\subsubsection{Bilgi çıkarma}
+
+Bilgi çıkarma kurallarla yapılmaktadır. Kural sürümü hem dil modeli çalışmadığında yedek olarak hem de dil modeliyle karşılaştırılacak taban yöntem olarak kullanılır. Önce tarih ifadesi bulunur ve metinden silinir; böylece ``2 hafta içinde'' ifadesindeki 2 miktar sanılmaz. ``Bugün'' dışarıdan verilir; aynı cümle her gün aynı sonucu verir. Bir sayının ne olduğuna yanındaki kelimelere bakılarak karar verilir:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item arkasında \texttt{mg}, \texttt{ml}, \texttt{+} varsa doz (ürün metninde kalır),
+\item arkasında ``tabletlik'' varsa ya da önünde ``kutuda'' yazıyorsa kutudaki adet,
+\item önünde ``elimizde'', ``stokta'' ya da arkasında ``var'' yazıyorsa stok (kullanılmaz, uyarı verilir),
+\item arkasında kutu, tablet, adet gibi bir birim varsa talep miktarı.
+\end{itemize}
+Cümlede birden fazla ürün varsa biri seçilmez, kullanıcıdan her ürün için ayrı talep girmesi istenir. Geçmiş tarih düzeltilmez, uyarı verilir.
+
+Dil modeli bağlantısı aynı arayüzle hazırlanmıştır. Modele yalnızca cümle ve bugünün tarihi gönderilir; stok, fiyat ve katalog verilmez. Talimatta ``yazmayan bilgiyi boş bırak, tahmin etme'' kuralı yer alır. Dönen cevap Pydantic ile denetlenir: miktar pozitif tam sayı, birim izinli listeden, tarih geçerli bir tarih olmalıdır. Bağlantı hatasında ya da bozuk cevapta kural sürümü kullanılır ve kullanıcıya uyarı yazılır. Hangi modelin, API üzerinden mi yerel olarak mı kullanılacağı henüz belirlenmemiştir; bu dönemde gerçek bir model bağlanmamıştır.
+
+\subsubsection{Ürün eşleştirme}
+
+Talep metni ve katalog önce normalleştirilir: küçük harfe çevrilir, Türkçe harfler ASCII karşılıklarına katlanır, ``300mg'' ile ``300 mg'' aynı yazıma getirilir. Ürün etken madde, doz, biçim ve kutu bilgisine ayrılır. Kelime benzerliği için üç yöntem karşılaştırılmaktadır: (a) harf düzeyinde düzenleme benzerliği, (b) 2--4 harflik parçalarla TF-IDF \cite{salton1988}, (c) Türkçe--İngilizce ilaç adı sözlüğü ile (b). Sözlükte 52 satır bulunmaktadır.
+
+Eşleşme puanı, katalog kapsamı $k_K$ (katalogdaki her etken madde sorguda var mı) ile sorgu kapsamı $k_S$ (sorgudaki her kelime üründe var mı) değerlerinin küçüğüdür: $\min(k_K, k_S)$. Böylece ``izoniazid'' yazan kullanıcıya izoniazid ve rifampisin içeren kombine ürün tam puanla verilmez. Yöntemler yalnızca kelime benzerliğini değiştirir; karar kuralları aynıdır:
+\begin{enumerate}[leftmargin=*,itemsep=0pt]
+\item Etken madde benzerliği kabul eşiğinin altındaysa sonuç \emph{bulunamadı}dır.
+\item Doz ya da (şurup, iğne gibi ürünlerde) kutu yazılmamışsa ve birden çok seçenek varsa sonuç \emph{emin değil}dir; en çok üç aday gösterilir.
+\item Yazılan doz katalogda yoksa en yakını seçilmez; mevcut dozlar gerekçede yazılır.
+\item Katalogdaki hiçbir ada benzemeyen kelimeler (fiiller gibi) ürün adı sayılmaz ve gerekçede gösterilir.
+\end{enumerate}
+Eşikler test talepleri kullanılmadan belirlenmiştir: 47 sözlük çifti, katalogda bulunmayan 22 kelime ve 8 yazım hatası üzerinde ölçüm yapılmış, kabul eşiği ilgisiz kelimelerin aldığı en yüksek puanın üstüne konmuştur (Tablo~\ref{tab:esik}).
+
+\begin{table}[h]
+\centering
+\caption{Eşleştirme yöntemlerinin eşikleri}
+\label{tab:esik}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Yöntem & Kabul eşiği & ``Bulundu'' için güçlü eşik \\
+\midrule
+(a) Düzenleme benzerliği & 0,70 & 0,80 \\
+(b) TF-IDF & 0,45 & 0,60 \\
+(c) Sözlük + TF-IDF & 0,55 & 0,70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Gecikme riski modeli}
+
+Modelin sorusu ``bu sipariş planlanan tarihten geç gelir mi?'' sorusudur. Girdiler ürün, firma, ülke, aracı kurum, miktar, tutar, sipariş ayı, planlanan süre ve navlun bilgisidir. Gerçekleşen teslim tarihi girdilerde yoktur. Model eski siparişlerle eğitilip sonraki siparişlerle sınanmış, üç dönem kullanılmıştır. Sızıntıya karşı şu önlemler alınmıştır: kesim tarihinde henüz yolda olan sipariş eğitime alınmamış, aynı sipariş numarası hem eğitimde hem sınamada bulundurulmamış, model ayarları yalnızca eğitim bölümünün son yılında seçilmiştir.
+
+Lojistik regresyon, gradyan artırma ve iki taban yöntem (her siparişe ``gecikir'' demek, firmanın geçmiş gecikme oranı) karşılaştırılmıştır. Risk düzeyleri (düşük, orta, yüksek), eğitimdeki tahminlerin üçte birlik dilimlerine göre belirlenmektedir. Sitede yeni bir talepte aracı kurum ve navlun bilinmediği için bu iki bilgi modelden çıkarılmış, teslim ülkesi kullanıcıya bir kez sorulmaktadır. Model tedarikçi sıralamasını değiştirmemektedir.
+
+\subsubsection{Değerlendirme ölçütleri}
+
+Bilgi çıkarmada her alan için kesinlik (precision), duyarlılık (recall) ve F1 hesaplanmaktadır. Yanlış değer hem fazla hem eksik sayılmakta, boş bırakılan alan yalnızca eksik sayılmaktadır. Eşleştirmede doğru ürün oranı, doğru ürünün ilk üç adayda bulunma oranı, katalogda olmayan üründe ``bulunamadı'' başarısı ve yanlış ürüne ``bulundu'' deme sayısı ayrı ayrı ölçülmektedir. Gecikme modelinde siparişlerin çoğu zaten geciktiği için F1 yanıltıcıdır: her siparişe ``gecikir'' demek bile 0,73--0,75 F1 vermektedir. Bu nedenle ana ölçüt AUC'dir.
+
+\subsection{Kullanılan Teknolojilerin Güvenilirlik, Kararlılık, Hata Toleransı ve Veri Bütünlüğü Açısından Değerlendirilmesi}
+
+\textbf{Tekrarlanabilirlik.} İhtiyaç hesabı ve tedarikçi puanı sabit kurallarla yapılmaktadır; aynı girdi her zaman aynı sonucu verir. Bilgi çıkarmada ``bugün'' dışarıdan verildiği için aynı cümle her gün aynı sonucu üretir. Gecikme deneyi iki kez çalıştırılmış, sonuç dosyası birebir aynı çıkmıştır; scikit-learn sürümü değişirse küçük farklar oluşabilir.
+
+\textbf{Veri doğrulama.} Modüller arasında gidip gelen ürün, talep ve eşleşme bilgileri ortak bir Pydantic şemasıyla tanımlanmıştır. Şemaya uymayan bilgi hesaba girmeden reddedilir; örneğin negatif miktar ya da gerçek olmayan bir tarih kabul edilmez. Tarayıcıdan gelen istekler de aynı biçimde denetlenir ve kullanıcıya hangi alanın uygun olmadığı söylenir.
+
+\textbf{Hata toleransı.} Dil modeli tanımlı değilse, bağlantı kurulamazsa ya da cevap şemaya uymazsa sistem durmaz; kural sürümü kullanılır ve bu durum kullanıcıya yazılır. Dil parçası hiç yüklenmemişse site çalışmaya devam eder, kullanıcı bilgileri formdan girer. Kutudaki adet, miktar veya ürün belirsizse sistem tahmin yerine soru sorar.
+
+\textbf{Veri bütünlüğü.} Ham veri dosyası SHA-256 özetiyle kaydedilmiş ve değiştirilmemektedir. Kutu yazısından çıkarılan adet, adet sütunuyla bütün tablet ve kapsül siparişlerinde karşılaştırılmıştır. Sipariş verisi ile kullanıcı verisi (stok, kararlar) ayrı veritabanı dosyalarında tutulur; sipariş verisi yeniden hazırlandığında kullanıcının stoğu silinmez. Karar kaydedilirken öneri tarayıcıdan alınmaz, sunucuda yeniden hesaplanır ve o günkü karşılaştırma kararla birlikte saklanır.
+
+\textbf{Testler.} 296 otomatik test bulunmaktadır. Sipariş gönderen bir sunucu adresinin bulunmadığı ve öneride gösterilen her kayıt numarasının veritabanında bulunduğu testlerle denetlenmektedir. Testler gerçek dosyalara dokunmaz; geçici veritabanlarıyla çalışır.
+
+\clearpage
+
+% ======================================================================
+% 4. GERÇEKLEŞTİRİLEN ÇALIŞMALAR
+% ======================================================================
+\section{GERÇEKLEŞTİRİLEN ÇALIŞMALAR VE ANA TASARIM DENEYİMİ}
+
+Ara raporda kodlamanın Bitirme Çalışması II döneminde (Ocak--Şubat 2027) yapılması planlanmıştı. Veri hazırlığının erken tamamlanması üzerine temel sistemin ilk sürümü Aralık 2026'da geliştirilmiş, iki üyenin çalışması birleştirilmiştir. Bu bölüm yapılan işleri gerçekleştiği sırayla anlatmaktadır.
+% EKİP: Okulun yapay zekâ aracı kullanım kuralı danışmandan öğrenilip aşağıdaki cümle ona göre düzenlenmeli.
+Yazılım geliştirme ve belgelendirme sürecinde yapay zekâ destekli bir kodlama aracından yararlanılmış; tasarım kararları ekip tarafından verilmiş, üretilen kod testlerle denetlenmiştir.
+
+\subsection{Gereksinimler}
+
+Ara raporda tanımlanan gereksinimlerin bu dönem sonundaki durumu Tablo~\ref{tab:gereksinim}'de verilmiştir.
+
+\begin{table}[h]
+\centering
+\caption{Gereksinimlerin durumu}
+\label{tab:gereksinim}
+\small
+\begin{tabularx}{\textwidth}{@{}lYY@{}}
+\toprule
+Kod & Gereksinim & Durum \\
+\midrule
+FG1 & Talepten ürün, miktar, birim, tarih çıkarma & Kurallı sürüm geliştirildi; dil modeli bağlantısı hazır, model bağlanmadı; ölçüm yapılmadı \\
+FG2 & Eksik alanları bildirme & Geliştirildi; testlerle denetlendi \\
+FG3 & Katalogla eşleştirme, güvenilir değilse bildirme & Üç yöntem geliştirildi; ölçüm yapılmadı \\
+FG4 & Stoka göre ihtiyaç hesabı & Geliştirildi; elle hesaplanmış örneklerle denetlendi \\
+FG5 & Ağırlıklı tedarikçi sıralaması & Geliştirildi; elle hesaplanmış örnekle denetlendi \\
+FG6 & Sipariş oluşturmama & Sağlandı; testle denetlendi \\
+FOG1 & Açıklanabilirlik & Her öneride dayanak siparişler kayıt numarasıyla gösteriliyor \\
+FOG2 & Tekrarlanabilirlik & Sağlandı \\
+FOG3 & Modülerlik & Dil, karar, veri, web ve ML ayrı paketler; her biri kendi testleriyle \\
+FOG4 & Veri güvenliği & Gerçek şirket verisi kullanılmadı; kişisel veri saklanmıyor \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Sistem Mimarisi}
+
+Sistem beş paketten oluşmaktadır: \texttt{dil} (talebi anlama ve ürün eşleştirme), \texttt{karar} (ihtiyaç, karşılaştırma, açıklama, uyarılar), \texttt{veri} (temizleme ve veritabanı), \texttt{ml} (gecikme riski) ve \texttt{web} (sunucu ve ekranlar). Bağımlılık yönü tek yönlüdür: \texttt{web} diğer paketleri çağırır, \texttt{dil} ile \texttt{karar} birbirini çağırmaz. \texttt{karar} paketinde dosya, veritabanı veya internet işlemi yoktur; yalnızca hesap vardır. Paketler arasındaki bilgi ortak bir şema dosyasıyla tanımlanmıştır. Bu yapı sayesinde iki üye ayrı bilgisayarlarda çalışabilmiş, parçalar daha sonra birleştirilmiştir. Akış Şekil~\ref{fig:akis}'te gösterilmektedir.
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[
+  node distance=0.55cm and 0.8cm,
+  kutu/.style={rectangle, draw, fill=gray!8, text width=5.6cm, align=center, minimum height=0.9cm, font=\small},
+  karar/.style={diamond, draw, fill=yellow!15, aspect=2.4, text width=2.6cm, align=center, font=\small, inner sep=1pt},
+  cikti/.style={rectangle, rounded corners, draw, fill=red!8, text width=3.6cm, align=center, font=\small},
+  veri/.style={cylinder, shape border rotate=90, aspect=0.2, draw, fill=violet!10, text width=1.9cm, align=center, font=\small},
+  ok/.style={-{Stealth}, thick}]
+\node[rectangle, rounded corners, draw, fill=blue!8, text width=5.6cm, align=center, font=\small] (girdi) {\textbf{GİRDİ}\\ Talep cümlesi ya da alım listesindeki azalan ürün};
+\node[kutu, below=of girdi] (cikar) {\textbf{1. Bilgi çıkarma}\\ kurallar / dil modeli + Pydantic};
+\node[karar, below=of cikar] (k1) {Doğru anladım mı?};
+\node[cikti, right=of k1] (c1) {Kullanıcı düzeltir; eksik alan sorulur};
+\node[kutu, below=of k1] (esles) {\textbf{2. Ürün eşleştirme}\\ adaylar + benzerlik + gerekçe};
+\node[veri, left=of esles] (katalog) {Ürün kataloğu};
+\node[karar, below=of esles] (k2) {Güvenilir eşleşme?};
+\node[cikti, right=of k2] (c2) {``Bulamadım'' ya da en çok 3 aday};
+\node[kutu, below=of k2] (ihtiyac) {\textbf{3. İhtiyaç hesabı}\\ $N=\max(0,T-S)$};
+\node[veri, left=of ihtiyac] (stok) {Stok listesi};
+\node[karar, below=of ihtiyac] (k3) {Alım gerekli mi?};
+\node[cikti, right=of k3] (c3) {Stok yeterli, alım önerilmez};
+\node[kutu, below=of k3] (karsi) {\textbf{4. Tedarikçi karşılaştırma}\\ puan + gecikme riski (sırayı değiştirmez)};
+\node[veri, left=of karsi] (siparis) {Geçmiş siparişler};
+\node[kutu, below=of karsi] (acik) {\textbf{5. Açıklama}\\ gerekçe, uyarılar, dayanak kayıtlar};
+\node[rectangle, rounded corners, draw, fill=green!10, text width=5.6cm, align=center, font=\small, below=of acik] (karark) {\textbf{İnsan kararı}\\ onayla / başka firma / reddet $\rightarrow$ yalnızca kaydedilir};
+\draw[ok] (girdi) -- (cikar);
+\draw[ok] (cikar) -- (k1);
+\draw[ok] (k1) -- node[above,font=\scriptsize]{Hayır} (c1);
+\draw[ok] (k1) -- node[right,font=\scriptsize]{Evet} (esles);
+\draw[ok] (esles) -- (k2);
+\draw[ok] (k2) -- node[above,font=\scriptsize]{Hayır} (c2);
+\draw[ok] (k2) -- node[right,font=\scriptsize]{Evet} (ihtiyac);
+\draw[ok] (ihtiyac) -- (k3);
+\draw[ok] (k3) -- node[above,font=\scriptsize]{Hayır} (c3);
+\draw[ok] (k3) -- node[right,font=\scriptsize]{Evet} (karsi);
+\draw[ok] (karsi) -- (acik);
+\draw[ok] (acik) -- (karark);
+\draw[-{Stealth}, dashed, violet] (katalog) -- (esles);
+\draw[-{Stealth}, dashed, violet] (stok) -- (ihtiyac);
+\draw[-{Stealth}, dashed, violet] (siparis) -- (karsi);
+\draw[-{Stealth}, dashed, violet] (siparis.south) |- (acik.west);
+\end{tikzpicture}
+\caption{Geliştirilen sistemin akışı (silindirler veri kaynaklarıdır)}
+\label{fig:akis}
+\end{figure}
+
+\subsection{Veritabanı Tasarımı}
+
+Sipariş verisi ve kullanıcı verisi iki ayrı SQLite dosyasında tutulmaktadır (Tablo~\ref{tab:vt}). Sipariş veritabanı Global Fund dosyasından tek komutla yeniden üretilebilir. Sipariş tablosunda miktar ve fiyat ürünün birimine (tablet, kapsül ya da kutu) çevrilmiş olarak, dosyadaki asıl kutu miktarı ve kutu fiyatı ise ayrı sütunlarda saklanmaktadır. Projedeki bütün SQL sorguları tek bir dosyada bulunmaktadır.
+
+\begin{table}[h]
+\centering
+\caption{Veritabanı tabloları}
+\label{tab:vt}
+\small
+\begin{tabularx}{\textwidth}{@{}llY@{}}
+\toprule
+Dosya & Tablo & Başlıca alanlar \\
+\midrule
+Sipariş veritabanı & urun & kod, grup, ad, doz, birim, kutu, kutu adetleri \\
+ & siparis & kayıt no, sipariş no, ürün kodu, firma, aracı, ülke, navlun, miktar, fiyat, kutu, adet, sipariş / planlanan / gerçekleşen tarih \\
+Kullanıcı veritabanı & stok & ürün kodu, miktar, en az miktar, birim, kutu adedi, hedef stok \\
+ & karar & tarih, ürün kodu, durum, önerilen ve seçilen firma, neden, o günkü karşılaştırma \\
+ & ayar & teslim ülkesi gibi kullanıcı ayarları \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Geliştirilen Modüller}
+
+\textbf{Dil modülü.} Talep cümlesinden bilgi çıkaran kural sürümü; sayı, tarih ve Türkçe normalleştirme yardımcıları; dil modeli bağlantı arayüzü ve talimat dosyası; üç eşleştirme yöntemi ve karar kuralları; web'e açılan tek bir servis fonksiyonu ve ölçüm programı geliştirilmiştir. Servis, talep ve eşleşme bilgisini tek bir yapı olarak döndürmektedir. Örneğin ``1.000 kutu dörtlü verem ilacı lazım, stokta 200 kutu var'' cümlesinde miktar 1.000 kutu bulunmuş, cümledeki stok bilgisi talep sayılmamış ve kullanıcıya stokun listeden alınacağı yazılmış, ürün sözlük yöntemiyle dörtlü verem ilacının katalogdaki kaydıyla eşleşmiştir.
+
+\textbf{Karar modülü.} Net ihtiyaç, birim çevirme, dönem seçimi, firma özetleri, puan, öneri cümleleri ve uyarılar (düşük stok, tek firma, eski sipariş, artan fiyat, yakın puan, teslim tarihine yetişmeme) geliştirilmiştir. Dörtlü verem ilacı için 2019 sonrası siparişlerle elle yapılan kontrolde 40/30/30 ağırlıklarıyla Svizera 91,7, Micro Labs 90,4, Macleods 89,9 ve Lupin 89,3 puan almış; 70/10/20 ağırlıklarıyla Macleods 96,0 puanla birinci olmuştur. Ağırlık değişince sıranın değiştiği böylece doğrulanmıştır. Bütün yıllar kullanıldığında Macleods eski ucuz fiyatlarıyla öne çıkarken son fiyatı dört firma içinde en yüksekti; bu nedenle karşılaştırma son üç yılla sınırlandırılmıştır. Sitede son üç yılla sıralama Svizera 100,0, Micro Labs 91,3, Lupin 84,1 ve Macleods 75,5'tir.
+
+\textbf{Web modülü.} Yalnızca yerel bilgisayardan erişilen bir sunucu ve beş ekran geliştirilmiştir: alım listesi, yeni talep, stok, geçmiş alımlar ve kararlar. Sunucu hesap yapmaz, ilgili modülü çağırır. Hesap ekranda tekrarlanmaz; aynı sayının iki yerde farklı çıkması önlenmiştir. Form değiştiğinde eski sonuç kapanır.
+
+\textbf{Gecikme riski modülü.} Deney ve sitede kullanılan model ayrı tutulmuştur. Deney dört yöntemi üç dönemde karşılaştırmakta; sitedeki model ise yeni talepte bilinen bilgilerle eğitilmektedir.
+
+\textbf{Geçmiş alım analizi.} Son üç yılın her siparişi için önceki 180 gün içinde aynı ürünün başka bir firmadan daha düşük fiyata alınıp alınmadığı aranmaktadır. Haksız kıyası önlemek için diğer firmanın en az iki siparişi bulunması, navlun bilgisinin aynı olması, diğer siparişin en çok üç kat büyük olması ve farkın \%10'dan büyük olması koşulları aranmaktadır; bu sınırlar geçicidir.
+
+\subsection{Ekranlar}
+
+Şekil~\ref{fig:talep} yeni talep ekranını, Şekil~\ref{fig:liste} alım listesini göstermektedir. Ekranlar 1440 piksel genişlikte, geçici bir stok dosyasıyla denenmiştir.
+
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.86\textheight,keepaspectratio]{sekiller/talep_oneri_1440.png}
+\caption{Yeni talep ekranı: ihtiyaç hesabı, önerilen firma, karşılaştırma tablosu, ağırlık kaydırıcıları ve dayanak siparişler}
+\label{fig:talep}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[height=0.86\textheight,keepaspectratio]{sekiller/liste_1440.png}
+\caption{Alım listesi: stoğu en az miktara inen ürünler hazır öneriyle listelenir; onay yalnızca kaydedilir}
+\label{fig:liste}
+\end{figure}
+
+\subsection{Modüllerin Birleştirilmesi}
+
+İki üye kendi bilgisayarında ayrı çalışmış, ortak şema dosyası iki tarafta birebir aynı tutulmuştur. Birleştirmede şema dosyalarının aynı olduğu doğrulanmış, dil modülü GitHub deposunda ayrı bir dalda veri, karar ve web modülleriyle birleştirilmiştir. Çakışma yalnızca proje belgeleri ve paket listesinde çıkmıştır. Birleştirmeden sonra bütün testler çalıştırılmıştır. Sitenin cümle kutusu, katalogdaki 310 üründen kurulan geçici bir veritabanıyla gerçek sunucu üzerinden denenmiş; Tablo~\ref{tab:web} sonuçları göstermektedir. Sunucunun döndürdüğü alan adlarının arayüzün okuduğu alanlarla aynı olduğu kontrol edilmiştir. Tarayıcıda uçtan uca deneme ve gerçek sipariş verisiyle öneri ekranına geçiş Bitirme Çalışması II'de yapılacaktır.
+
+\begin{table}[h]
+\centering
+\caption{Cümle kutusunun sunucu üzerinden denenmesi (başarı ölçümü değildir)}
+\label{tab:web}
+\small
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+Cümle & Sistemin cevabı \\
+\midrule
+1.000 kutu dörtlü verem ilacı lazım, stokta 200 kutu var & Bulundu; 1.000 kutu; stok bilgisinin kullanılmadığı uyarısı \\
+500 kutu izoniazid 300 mg 15 Ocak 2027'ye kadar & Bulundu; son tarih 15.01.2027 \\
+efavirenz lazım & Emin değil; üç aday; miktar eksik \\
+haftaya cumaya 300 kutu artemether lumefantrine & Tarih 18.12.2026; doz yazılmadığı için üç aday \\
+200 kutu nitril eldiven lazım & Bulunamadı \\
+(boş cümle) & Reddedildi, kullanıcıya bildirildi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Test Sonuçları}
+
+\subsubsection{Otomatik testler}
+
+Birleştirilmiş sistemde 296 test başarıyla çalışmış, başarısız test olmamıştır (Tablo~\ref{tab:testler}). Yedi test, ham sipariş verisinin bulunduğu bilgisayarda çalışacak biçimde yazılmıştır ve verinin bulunmadığı bilgisayarda atlanmıştır.
+% EKİP: Atlanan 7 test ve gecikme deneyi Büşra'nın bilgisayarında ham veriyle yeniden çalıştırılmalı.
+
+\begin{table}[h]
+\centering
+\caption{Modüllere göre otomatik testler}
+\label{tab:testler}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Modül & Geçen & Atlanan (ham veri gerekir) \\
+\midrule
+Dil & 146 & 0 \\
+Karar & 42 & 3 \\
+Veri & 44 & 4 \\
+Web & 56 & 0 \\
+Gecikme riski & 6 & 0 \\
+Kurulum & 2 & 0 \\
+\midrule
+\textbf{Toplam} & \textbf{296} & \textbf{7} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Hedeflere göre durum}
+
+\begin{table}[h]
+\centering
+\caption{Hedeflerin doğrulanma durumu}
+\label{tab:hedef}
+\small
+\begin{tabularx}{\textwidth}{@{}lY@{}}
+\toprule
+Hedef & Bu dönem sonundaki durum \\
+\midrule
+H1 & Etiketli ekip test seti henüz hazırlanmadığı için precision, recall ve F1 ölçülmedi. Geliştirme denemeleri aşağıda verilmiştir. \\
+H2 & Eksik alan, geçmiş tarih, birden fazla ürün ve cümledeki stok bilgisi durumları testlerle denetlendi. Bilerek eksik bırakılmış taleplerle ölçüm ekip test setiyle yapılacak. \\
+H3 & Doğru eşleşme oranı ölçülmedi. Geliştirme denemelerinde yanlış ürüne ``bulundu'' denmedi; katalogda olmayan ürünlerde ``bulunamadı'' sonucu verildi. \\
+H4 & Elle hesaplanmış senaryolarla yazılan birim testlerinin tamamı geçti. \\
+H5 & Ağırlıkla sıralamanın değiştiği elle doğrulandı. ``Yalnızca en ucuz'' yöntemiyle kıyas için ön analiz yapıldı; yeni ürün tanımıyla yeniden yapılacak. \\
+H6 & Gösterilen her kayıt numarasının veritabanında bulunduğu testle denetlendi. \\
+H7 & Sipariş gönderen bir adresin bulunmadığı testle denetlendi; onay yalnızca kaydediliyor. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Bilgi çıkarma ve eşleştirme denemeleri}
+
+Etiketli test seti hazırlanmadan önce sistemin gerçek cümlelerde nerede hata yaptığını görmek için iki küçük deneme yapılmıştır. Her denemede on talep, yapay zekâ aracı yardımıyla hazırlanmış ve sistem çalıştırılmadan önce kaydedilmiştir. Talepleri hazırlayan araç sistemin kurallarını bildiği için bu sonuçlar \textbf{başarı ölçümü değildir}; yalnızca hata türlerini göstermektedir. Birinci denemenin sonuçları Tablo~\ref{tab:deneme1}'de verilmiştir.
+
+\begin{table}[h]
+\centering
+\caption{Birinci deneme (düzeltmeden önce; 9 katalog ürünü ve 1 katalog dışı ürün)}
+\label{tab:deneme1}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Düzenleme & TF-IDF & Sözlük \\
+\midrule
+Doğru ürün (``bulundu'' ve doğru kod) & 2/9 & 2/9 & 2/9 \\
+Doğru ürün ilk 3 adayda & 3/9 & 5/9 & 4/9 \\
+``Bulunamadı'' başarısı & 1/1 & 1/1 & 1/1 \\
+Yanlış ürüne ``bulundu'' & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bilgi çıkarmada miktar ve birim için precision \%100, recall \%78 bulunmuş, son tarih dokuz talebin dokuzunda doğru çıkarılmıştır. Doğru ürün oranının düşük olmasının üç nedeni belirlenmiştir: ``600 mg'dan'' yazımında Türkçe ekin ürün adına karışması, sözlükte bulunmayan fiillerin (``edelim'', ``gelmeli'') ürün adına girip puanı düşürmesi ve virgülden sonra fiil kalınca talebin yanlışlıkla ``birden fazla ürün'' sayılması. Bu hatalar düzeltildikten sonra yeni on talepten oluşan ikinci deneme yapılmıştır (Tablo~\ref{tab:deneme2}).
+
+\begin{table}[h]
+\centering
+\caption{İkinci deneme (birinci düzeltmeden sonra, yeni 10 talep; sözlük yöntemi)}
+\label{tab:deneme2}
+\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Ölçüt & Sonuç \\
+\midrule
+Doğru ürün (``bulundu'' ve doğru kod) & 6/9 (dozsuz iki talep nedeniyle en çok 7/9) \\
+Doğru ürün ilk 3 adayda & 9/9 \\
+``Bulunamadı'' başarısı & 1/1 \\
+Yanlış ürüne ``bulundu'' & 0 \\
+Bilgi çıkarma (miktar, birim, tarih) & 26/27; precision \%100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+İkinci denemede iki hata kalmıştır: ``400 miligramlık'' yazımında ekli doz biriminin tanınmaması ve ``ocağın 20'sine kadar'' tarih kalıbının tanınmaması. İki hata da düzeltilmiştir. Düzeltmeler bu taleplere bakılarak yapıldığı için aynı taleplerle yeniden çalıştırmanın sonucu ölçüm olarak kullanılmamaktadır. Geçerli ölçüm, ekip tarafından yazılacak ve kurallar görülmeden hazırlanacak 30--50 talepten oluşan etiketli test setiyle yapılacaktır.
+
+\subsubsection{Tedarikçi karşılaştırması için ön analiz}
+
+``Geçmişte iyi olan firma sonraki siparişlerde de iyi çıkıyor mu?'' sorusu, ürünler kutu bazında tanımlıyken üç dönemde incelenmiştir. Geçmişte iyi olan firmanın sonraki siparişlerde de iyi çıkma oranı fiyatta \%59--72, teslim süresinde \%49--63, zamanında teslimde \%44--61 bulunmuştur; \%50 rastgele seçime karşılık gelmektedir. Geçmiş geleceği garanti etmemektedir; bu durum ekranda da belirtilmektedir. Analiz, tablet başına fiyatla tanımlanan yeni ürünlerle ve ``yalnızca en ucuz'' yöntemiyle kıyaslanarak yeniden yapılacaktır.
+
+\subsubsection{Gecikme riski deneyi}
+
+Tablo~\ref{tab:ml} üç sınama dönemindeki sonuçları göstermektedir. Sınama siparişlerinin \%57--60'ı gecikmiştir.
+
+\begin{table}[h]
+\centering
+\caption{Gecikme riski deneyi: sınama dönemlerinde AUC ve doğruluk}
+\label{tab:ml}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{2021--2022} & \multicolumn{2}{c}{2022--2023} & \multicolumn{2}{c}{2023--2024} \\
+Yöntem & Doğruluk & AUC & Doğruluk & AUC & Doğruluk & AUC \\
+\midrule
+Her siparişe ``gecikir'' & 0,582 & 0,500 & 0,572 & 0,500 & 0,604 & 0,500 \\
+Firmanın geçmiş oranı & 0,574 & 0,496 & 0,570 & 0,503 & 0,597 & 0,517 \\
+Lojistik regresyon & 0,611 & 0,615 & 0,608 & 0,658 & 0,637 & 0,670 \\
+Gradyan artırma & 0,610 & 0,617 & 0,648 & 0,697 & 0,657 & 0,693 \\
+\midrule
+Eğitim / sınama siparişi & \multicolumn{2}{c}{24.202 / 6.612} & \multicolumn{2}{c}{28.081 / 6.114} & \multicolumn{2}{c}{31.147 / 6.289} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Modeller taban yöntemleri geçmekte, ancak tek bir siparişin geç gelip gelmeyeceğini güvenle söyleyememektedir; sonuç orta düzeydedir. Gradyan artırma AUC'de 0,002--0,039 daha yüksektir; lojistik regresyon, riskin nedeni katsayılardan doğrudan gösterilebildiği için tercih edilmiştir \cite{rudin2019}. Risk düzeyleri ayrım yapmaktadır: son dönemde ``düşük'' denen siparişlerin \%37,7'si, ``yüksek'' denenlerin \%72,9'u gerçekten gecikmiştir. Düşük risk ``gecikmez'' anlamına gelmemektedir.
+
+Sitedeki modelde aracı kurum ve navlun çıkarıldığında AUC üç dönemde 0,590, 0,639 ve 0,658 olmuştur. Teslim ülkesi de çıkarıldığında AUC 0,58--0,59'a düştüğü için ülke kullanıcıya sorulmaktadır. Eğitimdeki sipariş sayısının etkisi 30'ar denemeyle incelenmiştir (Tablo~\ref{tab:yeter}). 1.000 sipariş, 30 denemenin hiçbirinde AUC'nin 0,50'nin altına düşmediği en küçük sayı olduğu için bundan az siparişi olan veride risk gösterilmemektedir; 20'den az siparişi olan firmada da risk yazılmamaktadır.
+
+\begin{table}[h]
+\centering
+\caption{Eğitimdeki sipariş sayısına göre AUC (30 deneme)}
+\label{tab:yeter}
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Eğitimdeki sipariş & Ortalama AUC & En düşük AUC & 0,50 ve altı \\
+\midrule
+100 & 0,537 & 0,422 & 7/30 \\
+250 & 0,541 & 0,486 & 4/30 \\
+500 & 0,564 & 0,497 & 1/30 \\
+1.000 & 0,571 & 0,517 & 0/30 \\
+2.000 & 0,580 & 0,538 & 0/30 \\
+4.000 & 0,590 & 0,542 & 0/30 \\
+8.000 & 0,605 & 0,568 & 0/30 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Deneyin sınırları şunlardır: planlanan teslim tarihinin sonradan değiştirilip değiştirilmediği dosyadan anlaşılamamaktadır; dönemler birbiriyle çakıştığı için üç bağımsız sınama sayılmamaktadır; katkılar modelin hesabını açıklar, gecikmenin gerçek nedenini kanıtlamaz.
+
+\subsubsection{Geçmiş alım analizi}
+
+Son üç yılın 6.057 siparişinden 3.202'si kıyaslanabilmiştir. Bunların 815'inde aynı dönemde daha düşük fiyatla kayıtlı bir firma bulunmuş, fark toplam 54,2 milyon dolar hesaplanmıştır; birim yazım hatası şüphesi taşıyan 21 sipariş toplama katılmamıştır. Bu fark tasarruf ya da zarar olarak yorumlanmamalıdır: aciliyet, ruhsat, firmanın o günkü stoğu ve kutu boyu kayıtlarda yer almamaktadır.
+
+\subsection{Değerlendirilen Alternatifler}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Tedarikçi sıralamasında makine öğrenmesi:} Değerlendirilmiş, kullanılmamıştır. Sıralamanın sabit bir formülle yapılması kullanıcının her puanı elle denetleyebilmesini sağlamaktadır. Makine öğrenmesi yalnızca gecikme riskinde, sıralamayı değiştirmeden kullanılmıştır.
+\item \textbf{Ölçüt ağırlıklarının sistem tarafından belirlenmesi:} Kullanılmamıştır. Hangi ölçütün daha önemli olduğu kuruma ve aciliyete göre değiştiği için ağırlıkları kullanıcı belirlemektedir.
+\item \textbf{Kutu bazlı ürün tanımı:} İlk sürümde kullanılmış, sonra bırakılmıştır. Kutu ayrı sayıldığında tek üreticili ürün sayısı 342 iken tablet başına fiyatla 175'e inmiş, karşılaştırılabilir ürünlerin kapsadığı sipariş oranı \%76'dan \%88'e çıkmıştır.
+\item \textbf{Sentetik stok:} Ara raporda planlanmış, kullanılmamıştır. Gerçek sipariş kayıtlarının yanında üretilmiş stok kaydı sonuçları gerçekmiş gibi gösterebilirdi; stoku kullanıcının girmesi daha dürüst bir sınama sağlamaktadır.
+\item \textbf{Ortanca ve son fiyat:} Ortanca fiyat tek aşırı değerden etkilenmemekte, ancak eski fiyatları da içermektedir. Bu nedenle karşılaştırma son üç yılla sınırlanmış, son fiyatın ortancadan \%10'dan fazla yüksek olduğu durumda uyarı eklenmiştir.
+\item \textbf{Eşleştirmede gelişmiş modeller:} Ditto \cite{li2020} ve dil modeli tabanlı eşleştirme \cite{peeters2025} etiketli eşleşme çifti ya da ücretli/güçlü model gerektirdiği için bu dönemde denenmemiş, önce basit yöntemlerin taban sonucu oluşturulmuştur.
+\item \textbf{Gecikme modelinde gradyan artırma:} AUC'si biraz daha yüksek olmasına karşın nedenini göstermek için ek yöntem gerektirdiğinden sitede lojistik regresyon kullanılmıştır.
+\end{itemize}
+
+\subsection{Karşılaşılan Problemler ve Çözümleri}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Türkçe küçük harf:} ``Isoniazid'' kelimesi Türkçe kuralla küçültülünce ``ısoniazid'' oluyor ve eşleşmiyordu. Türkçe harfler eşleştirmeden önce ASCII karşılıklarına katlanmıştır.
+\item \textbf{Yazım hataları:} ``izoniasit'' gibi yazımlar İngilizce adla yeterince benzeşmiyordu. Sözlük yönteminde kelimeler sözlüğün Türkçe yazımlarıyla da karşılaştırılmıştır.
+\item \textbf{İlaç kısaltmaları:} ``3TC'' gibi kısaltmalar sayı ve harf olarak ikiye bölünüyordu; rakamla başlayan kısaltmalar tek kelime sayılmıştır.
+\item \textbf{Türkçe ekler ve fiiller:} Deneme talepleriyle bulunan ek, fiil, virgül, ekli doz birimi ve tarih kalıbı hataları düzeltilmiştir.
+\item \textbf{Eski fiyatların sıralamayı bozması:} Bütün yıllar kullanılınca son fiyatı en yüksek olan firma birinci çıkıyordu; karşılaştırma son üç yılla sınırlanmıştır.
+\item \textbf{Kutu adedi tutarsızlığı:} Bazı kayıtlarda fiyatın koliye ait olduğu görülmüş, tablet fiyatı çok farklı olan kutular ayrı tutulmuştur.
+\item \textbf{Sıfıra bölme:} Aynı gün teslimde süre sıfır olabildiği için puanda en az bir gün kullanılmıştır.
+\end{itemize}
+
+\subsection{Mühendislik Standartları}
+
+Tarihler veritabanında, sunucu ile arayüz arasında ve dil modeli talimatında ISO 8601 biçiminde (YYYY-AA-GG) tutulmaktadır. Bu karar, dil modelinin döndürdüğü tarihin denetlenebilmesini ve tarihlerin metin olarak doğru sıralanmasını sağlamıştır; dönem seçimi ve ``önceki 180 gün'' gibi kurallar bu sıralamaya dayanmaktadır. Yazılım kalitesi standartlarına uygunluk iddia edilmemektedir.
+
+\subsection{Gerçekçi Mühendislik Kısıtları}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Ekonomi:} Ücretli bir hizmet kullanılmamıştır. Dil modeli seçiminde fiyatlandırma ve donanım maliyeti karşılaştırılacaktır; model çalışmadığında da sistem kullanılabilir kalmaktadır.
+\item \textbf{Veri ve lisans:} Gerçek bir şirketin satın alma verisine erişilememiştir. Global Fund verisinin lisans durumu netleşmediği için veri GitHub deposuna konmamıştır.
+\item \textbf{Genellenebilirlik:} Sistem yalnızca sağlık ürünleri alımında sınanmaktadır; başka bir sektörde denendiği söylenemez. Başka bir kurumun verisinde hesap aynı kalmakta, ``aynı ürün'' tanımı kurumun verisine göre kurulmaktadır: kutudaki adet yazıyorsa adet başına fiyat, yazmıyorsa yalnızca aynı kutular karşılaştırılır. Gecikme modeli her kurum için o kurumun kendi siparişleriyle yeniden eğitilmelidir.
+\item \textbf{Etik ve güvenlik:} Sistem sipariş oluşturmamakta ve göndermemektedir. Düşük stokta kendiliğinden talep açmamaktadır. Sunucu yalnızca yerel bilgisayardan erişilebilir; başka bir web sitesinin tarayıcı üzerinden erişmesi engellenmiştir.
+\item \textbf{Veri gizliliği:} Kişisel veri saklanmamaktadır. Dil modeline yalnızca talep cümlesi gönderilecek, stok ve fiyat bilgisi verilmeyecektir. API anahtarı koddan ayrı bir ayar dosyasında tutulacak ve depoya konmayacaktır.
+\item \textbf{Çevre:} Karbon etkisinin karşılaştırmaya eklenmesi planlanmıştı; veride çıkış ülkesi, ağırlık ve taşıma türü bulunmadığı için hesaplanamamıştır.
+\end{itemize}
+
+\subsection{Öğrenilen Yöntemler}
+
+Bu dönemde ekip; açık veri setlerinin kayıt düzeyinde incelenmesi ve temizleme kurallarının sayılarla belgelenmesi, Türkçe metinde kural tabanlı bilgi çıkarma, metin benzerliği yöntemleri ve eşik seçiminin test verisinden bağımsız yapılması, zamana göre ayrılmış veriyle model sınama ve sızıntı önlemleri, Pydantic ile şema denetimi, FastAPI ile web sunucusu ve iki kişinin ayrı geliştirdiği modüllerin ortak bir şema ve Git dallarıyla birleştirilmesi konularında deneyim kazanmıştır.
+
+\subsection{Görev Dağılımı}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Ravza Çalışkan:} Benzer uygulamalara yönelik literatür taraması; dil modülü (kurallı bilgi çıkarma, dil modeli bağlantı arayüzü ve çıktı denetimi, üç eşleştirme yöntemi ve eşik seçimi, servis ve ölçüm programı).
+\item \textbf{Büşra Demir:} Veri setlerine yönelik literatür taraması; verinin temizlenmesi ve veritabanı; ihtiyaç hesabı, tedarikçi karşılaştırma, açıklama ve uyarılar; web sunucusu ve ekranlar; gecikme riski deneyi ve modeli; geçmiş alım analizi.
+\item \textbf{Ortak:} Gereksinim analizi ve tasarım, ortak veri şeması, modüllerin birleştirilmesi, raporlar.
+\end{itemize}
+Ara raporda açıklama modülünün Ravza Çalışkan tarafından geliştirilmesi planlanmıştı. Açıklama cümleleri karşılaştırma sonuçlarından doğrudan üretildiği için karar modülüyle birlikte Büşra Demir tarafından geliştirilmiştir.
+% EKİP: Bu değişikliği ikiniz de onaylamalısınız.
+
+\subsection{Sonuçların Değerlendirilmesi}
+% EKİP: Şablonda ayrı bir "Sonuç" bölümü yok. Danışmana sorulmalı; cevap gelmezse bu alt başlık kalır.
+
+Bu dönemde talepten karar kaydına kadar uzanan akışın çalışan bir ilk sürümü geliştirilmiştir. Kural tabanlı kısımlar (ihtiyaç hesabı, sıralama, sipariş göndermeme, kayıtların gerçekliği) testlerle doğrulanmıştır. Gecikme modeli taban yöntemleri geçmekle birlikte orta düzeyde kalmış, bu nedenle sıralamaya katılmamış ve ekranda sınırlarıyla birlikte gösterilmiştir.
+
+En önemli eksik, bilgi çıkarma ve ürün eşleştirmenin henüz ölçülmemiş olmasıdır. Geliştirme denemeleri, sistemin yanlış ürünü seçmek yerine ``emin değilim'' demeyi tercih ettiğini ve Türkçe eklerin en sık hata kaynağı olduğunu göstermiştir; ancak bu denemeler başarı ölçümü yerine geçmemektedir.
+
+\clearpage
+
+% ======================================================================
+% 5. GELECEK ÇALIŞMALAR
+% ======================================================================
+\section{GELECEK ÇALIŞMALAR}
+
+Bitirme Çalışması II döneminde (Ocak--Nisan 2027) yapılacak işler, katkı sağladıkları hedefler ve bağımlılıklarıyla Tablo~\ref{tab:gelecek}'te verilmiştir. Zaman planı Tablo~\ref{tab:gantt}'teki Gantt şemasında gösterilmiştir.
+
+\begin{table}[h]
+\centering
+\caption{Bitirme Çalışması II iş paketleri}
+\label{tab:gelecek}
+\small
+\begin{tabularx}{\textwidth}{@{}lYlY@{}}
+\toprule
+İş paketi & Faaliyet ve çıktı & Hedef & Bağımlılık \\
+\midrule
+İP11 Etiketli test seti & Ekibin, kuralları görmeden 30--50 talep ve doğru cevaplarını yazması; eksik bilgili ve katalog dışı talepler dahil & H1--H3 & -- \\
+İP12 Karar kuralları & Puan formülü, geç sayılma sınırı ve geçici eşiklerin danışmanla netleştirilmesi & H5 & -- \\
+İP13 Dil modeli & API ve yerel modelin maliyet, gizlilik ve başarım açısından karşılaştırılıp birinin bağlanması & H1 & -- \\
+İP14 Dil işleme ölçümü & Kurallı sürüm ile dil modelinin ve üç eşleştirme yönteminin aynı test setinde ölçülmesi; hata analizi; sözlüğün güvenilir kaynaktan kontrolü & H1--H3 & İP11, İP13 \\
+İP15 Tedarikçi kıyası & Tablet başına ürünlerle ``yalnızca en ucuz'' yöntemine karşı zamanında teslim kıyası & H5 & İP12 \\
+İP16 Entegrasyon ve arayüz & Cümleden öneriye uçtan uca deneme, ekran tasarımının uygulanması, kolay ekler (tedarikçi sayfası, talep takibi, teklif isteme taslağı) & H6, H7 & İP14 \\
+İP17 Test ve değerlendirme & Uçtan uca testler, gecikme deneyinin güncel veriyle yinelenmesi, test raporu & Hepsi & İP14--İP16 \\
+İP18 Dokümantasyon & Bitirme II final raporu, kurulum ve kullanım belgesi, sunum & -- & İP17 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Etiketli test seti (İP11), bilgi çıkarma ve eşleştirme ölçümünün ön koşuludur; test seti hazırlanmadan dil modeli ile kural sürümü karşılaştırılamaz. Puan formülünün netleşmesi (İP12) tedarikçi kıyasından önce gelmelidir; aksi hâlde kıyas formül değiştikçe yinelenmek zorunda kalır. PDF ve Excel biçimindeki taleplerin okunması, danışman onayına bağlı olarak İP16 kapsamında ya da gelecek planında ele alınacaktır.
+
+\begin{table}[h]
+\centering
+\caption{Bitirme Çalışması II Gantt şeması (Ocak--Nisan 2027)}
+\label{tab:gantt}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l|cc|cc|cc|cc@{}}
+\toprule
+ & \multicolumn{2}{c|}{Ocak} & \multicolumn{2}{c|}{Şubat} & \multicolumn{2}{c|}{Mart} & \multicolumn{2}{c}{Nisan} \\
+İş paketi & 1--15 & 16--31 & 1--14 & 15--28 & 1--15 & 16--31 & 1--15 & 16--30 \\
+\midrule
+İP11 Etiketli test seti & \cellcolor{gantt} & \cellcolor{gantt} & & & & & & \\
+İP12 Karar kuralları & \cellcolor{gantt} & \cellcolor{gantt} & & & & & & \\
+İP13 Dil modeli & & \cellcolor{gantt} & \cellcolor{gantt} & & & & & \\
+İP14 Dil işleme ölçümü & & & \cellcolor{gantt} & \cellcolor{gantt} & & & & \\
+İP15 Tedarikçi kıyası & & & \cellcolor{gantt} & \cellcolor{gantt} & & & & \\
+İP16 Entegrasyon ve arayüz & & & & \cellcolor{gantt} & \cellcolor{gantt} & \cellcolor{gantt} & & \\
+İP17 Test ve değerlendirme & & & & & & \cellcolor{gantt} & \cellcolor{gantt} & \\
+İP18 Dokümantasyon & & & & & & & \cellcolor{gantt} & \cellcolor{gantt} \\
+\bottomrule
+\end{tabular}
+\end{table}
+% EKİP: Bitirme II tarihleri akademik takvime göre kesinleştirilmeli.
+
+\textbf{Proje sonrası fikirler.} Aşağıdaki işler bitirme kapsamında yapılmayacaktır: karbon etkisinin hesaplanması (uygun veri bulunursa), fatura işleme, pazarlık desteği ve insan onayıyla sipariş oluşturma.
+
+\clearpage
+\addcontentsline{toc}{section}{KAYNAKÇA}
+\bibliographystyle{ieeetr}
+\bibliography{referanslar}
+
+\end{document}
