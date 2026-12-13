@@ -131,3 +131,10 @@
 - Sözlük: doğru ürün 6/9 (en çok 7/9 mümkün), ilk 3 adayda 9/9, bulunamadi 1/1, yanlış "bulundu" 0. Bilgi çıkarma 26/27.
 - Kalan hatalar (düzeltilmedi, fikir): "miligramlık" doz birimi tanınmıyor; "ocağın 20'sine kadar" tarih kalıbı tanınmıyor.
 - `talepler_ekip.csv` hâlâ boş: raporda kullanılabilecek tek geçerli ölçüm ekibin yazacağı taleplerle olur.
+
+## 14.12.2026: ikinci deneme hataları düzeltildi
+- Ekli doz birimi ("miligramlık", "gramlık", "mililitrelik") bilgi çıkarmada doz sayılıyor; eşleştirmede "miligram" → "mg".
+- Yeni tarih kalıbı: "<ay>(ın) <gün>'(s)i..." ("ocağın 20'sine", "mart 3'üne", "aralığın 28'i"); yıl yoksa gelecekteki ilk uygun tarih.
+- Test: `pytest` → 146 geçti, 0 başarısız.
+- Kontrol (ölçüm değil): iki Claude setinde bilgi çıkarma 27/27; 2. sette sözlük doğru ürün 7/9 (en yüksek olası), yanlış "bulundu" 0.
+- Geçerli ölçüm için hâlâ ekip talepleri gerekiyor (`talepler_ekip.csv`).

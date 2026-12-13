@@ -179,3 +179,8 @@ def test_baska_ilaca_benzeyen_fazla_kelime_hala_sayilir():
     # Kural 2 korunmalı: "rifampisin" katalogda var; yalnız Isoniazid kesin verilmez.
     e = SOZLUK.eslestir("izoniazid rifampisin 300 mg")
     assert not (e.durum == "bulundu" and e.secilen.ad == "Isoniazid")
+
+
+def test_ekli_doz_birimi_eslestirmede_okunur():
+    e = SOZLUK.eslestir("levofloksasin 250 miligramlık")
+    assert e.durum == "bulundu" and e.secilen.doz == "250mg | tab"

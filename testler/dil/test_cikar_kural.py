@@ -268,3 +268,28 @@ def test_sayisiz_stok_kelimesi_urun_metnine_karismaz():
 def test_ve_ile_ayrilan_iki_urun_hala_yakalanir():
     t = cikar("klofazimin ile linezolid lazım", BUGUN)
     assert BIRDEN_FAZLA_URUN in t.uyarilar
+
+
+# --- İkinci deneme ölçümünde bulunan hatalar (14.12.2026) ----------------------
+
+@pytest.mark.parametrize("metin", [
+    "Levofloksasin 250 miligramlık tablet 30 kutu",
+    "Levofloksasin 250 mg'lık tablet 30 kutu",
+    "Levofloksasin 250 miligram tablet 30 kutu",
+])
+def test_ekli_doz_birimi_doz_sayilir(metin):
+    t = cikar(metin, BUGUN)
+    assert t.miktar == 30 and t.birim == "kutu"
+    assert "250" in t.urun_metni
+
+
+@pytest.mark.parametrize("metin, beklenen", [
+    ("30 kutu levofloksasin 250 mg, şubatın 5'ine kadar", date(2027, 2, 5)),
+    ("30 kutu levofloksasin 250 mg mart 3'üne kadar", date(2027, 3, 3)),
+    ("30 kutu levofloksasin 250 mg aralığın 28'i", date(2026, 12, 28)),
+    ("30 kutu levofloksasin 250 mg aralığın 1'ine kadar", date(2027, 12, 1)),
+])
+def test_ayin_gunu_kalibi(metin, beklenen):
+    t = cikar(metin, BUGUN)
+    assert t.son_tarih == beklenen
+    assert t.miktar == 30

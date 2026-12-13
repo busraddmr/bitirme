@@ -26,6 +26,10 @@ def normallestir(metin: str) -> str:
     """
     metin = kucuk_harf(metin).translate(TURKCE_HARFLER)
     metin = re.sub(r"([a-z])['’][a-z]+", r"\1", metin)            # "mg'dan" -> "mg": ek atılır
+    metin = re.sub(r"\bmiligram\w*", "mg", metin)                   # "400 miligramlik" -> "400 mg"
+    metin = re.sub(r"\bmikrogram\w*", "mcg", metin)
+    metin = re.sub(r"\bmililitre\w*", "ml", metin)
+    metin = re.sub(r"(\d)\s*gram\w*", r"\1 g", metin)
     metin = re.sub(r"(\d),(\d)", r"\1.\2", metin)                 # ondalık virgül -> nokta
     metin = re.sub(r"(\d)\s*(mg|mcg|ml|g)\b", r"\1 \2", metin)   # 300mg -> 300 mg
     metin = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", metin)            # yalnız sayı içindeki nokta kalır

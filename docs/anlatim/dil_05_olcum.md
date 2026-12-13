@@ -75,3 +75,7 @@ Aynı 10 talep yalnızca hataların giderildiğini görmek için yeniden çalı�
 Kalan iki hata (düzeltilmedi; bu taleplere bakılarak düzeltilirse aynı taleplerle ölçüm geçersiz olur):
 1. "400 **miligramlık**": ekli "miligram" doz birimi sayılmıyor; doz bilinmediği için 100 mg ve 400 mg aday kalıyor (emin_degil).
 2. "**ocağın 20'sine** kadar" tarih kalıbı tanınmıyor; son tarih boş kalıyor.
+
+### İkinci düzeltme (14.12.2026)
+
+İki hata düzeltildi: ekli doz birimi ("400 miligramlık") doz sayılıyor; "ocağın 20'sine", "mart 3'üne" gibi tarih kalıpları tanınıyor. İki setle yapılan kontrolde bilgi çıkarma 27/27, 2. sette sözlük yöntemiyle doğru ürün 7/9 (en yüksek olası değer). Bu sayılar da ölçüm değildir; düzeltmeler bu taleplere bakılarak yapıldı.

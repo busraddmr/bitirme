@@ -22,6 +22,8 @@ BIRIM_KOKLERI = {
     "sise": "şişe", "paket": "paket", "koli": "koli",
 }
 DOZ_BIRIMLERI = {"mg", "mcg", "µg", "g", "gr", "ml", "iu", "miligram", "gram", "mililitre", "%"}
+# Ek almış doz birimi de dozdur: "400 miligramlık", "250 gramlık", "5 mililitrelik".
+EKLI_DOZ_BIRIMI = re.compile(r"^(?:mg|mcg|gr|ml|miligram|mikrogram|gram|mililitre)\w*$")
 DOZ_BAGLACLARI = {"+", "/"}  # 75/150 mg, 300+300 mg: birleşik ilaç dozu
 # Miktara bağlı olmayan birim kelimesi: paket birimleri atılır; tablet, kapsül, flakon
 # biçim bilgisidir ("kapsülden 40 kutu"), eşleştirme için ürün metninde kalır.
@@ -128,7 +130,8 @@ def _siniflandir(kelimeler: list[str], ifade: SayiIfadesi, kullanilan: set[int])
     sonraki = kelimeler[ifade.son] if ifade.son < len(kelimeler) else ""
     onceki = kelimeler[ifade.bas - 1] if ifade.bas > 0 else ""
 
-    if sonraki in DOZ_BIRIMLERI or sonraki in DOZ_BAGLACLARI or onceki in DOZ_BAGLACLARI | {"%"}:
+    if (sonraki in DOZ_BIRIMLERI or EKLI_DOZ_BIRIMI.match(sonraki) or sonraki in DOZ_BAGLACLARI
+            or onceki in DOZ_BAGLACLARI | {"%"}):
         ifade.tur = "doz"  # doz ürün metninde kalır; eşleştirme için gereklidir
         return
 

@@ -32,6 +32,8 @@ _GELECEK_HAFTA = r"(?:haftaya|gelecek\s+hafta(?:nın|nin)?|önümüzdeki\s+hafta
 DESEN_ISO = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
 DESEN_NOKTALI = re.compile(r"\b(\d{1,2})[./](\d{1,2})[./](\d{4})\b")
 DESEN_GUN_AY = re.compile(rf"\b(\d{{1,2}})\s+({_AY}){_EK}(?:\s+(\d{{4}}){_EK})?")
+# "ocağın 20'sine", "mart 3'üne", "aralığın 28'i": ay adı, sonra iyelik ekli gün.
+DESEN_AY_GUN = re.compile(rf"\b({_AY}){_EK}\s+(\d{{1,2}})['’]?s?[ıiuü][a-zçğıöşü]*")
 DESEN_SURE = re.compile(rf"\b({_SAYI})\s+(gün|gun|hafta)\s+(?:içinde|icinde|içerisinde|zarfında)")
 DESEN_AY_SONU = re.compile(rf"\b(?:bu\s+)?ay\s+sonu{_EK}")
 DESEN_HAFTAYA_GUN = re.compile(rf"\b{_GELECEK_HAFTA}\s+({_GUN}){_EK}(?:\s+gün{_EK})?")
@@ -85,6 +87,8 @@ def _eslesmeyi_coz(tur: str, e: re.Match, bugun: date) -> tuple[date, str | None
     if tur == "gun_ay":
         ay, gun = _ay_numarasi(e[2]), int(e[1])
         return (date(int(e[3]), ay, gun) if e[3] else _yilsiz_tarih(bugun, ay, gun)), None
+    if tur == "ay_gun":
+        return _yilsiz_tarih(bugun, _ay_numarasi(e[1]), int(e[2])), None
     if tur == "sure":
         gun_sayisi = _sayi(e[1]) * (7 if e[2] == "hafta" else 1)
         return bugun + timedelta(days=gun_sayisi), None
@@ -103,7 +107,7 @@ def _eslesmeyi_coz(tur: str, e: re.Match, bugun: date) -> tuple[date, str | None
 
 # Öncelik sırası: özel desen genel desenden önce (ör. "haftaya cuma", "cuma"dan önce).
 DESENLER = [
-    ("iso", DESEN_ISO), ("noktali", DESEN_NOKTALI), ("gun_ay", DESEN_GUN_AY),
+    ("iso", DESEN_ISO), ("noktali", DESEN_NOKTALI), ("gun_ay", DESEN_GUN_AY), ("ay_gun", DESEN_AY_GUN),
     ("sure", DESEN_SURE), ("ay_sonu", DESEN_AY_SONU), ("haftaya_gun", DESEN_HAFTAYA_GUN),
     ("gun", DESEN_GUN), ("gelecek_hafta", DESEN_GELECEK_HAFTA),
 ]
