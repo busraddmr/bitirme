@@ -54,13 +54,13 @@ Bilgi çıkarma (kural): miktar ve birim precision %100, recall %78; son tarih 9
 
 Bunlar kurallardaki genel eksikliklerdir; eşik ayarıyla ilgili değildir. Düzeltmeler bu 10 talebe bakılarak yapılırsa, aynı taleplerle yeniden ölçmek geçersiz olur; düzeltmeden sonraki ölçüm ekibin yazacağı yeni taleplerle yapılmalıdır.
 
-### Düzeltme (14.12.2026)
+### Düzeltme (13.12.2026)
 
 Üç hata düzeltildi: kesme işaretli ek atılıyor; virgül artık ürün ayırıcı değil; katalogdaki hiçbir ada benzemeyen kelime ürün adı sayılmıyor (gerekçede gösteriliyor). Ayrıca miktara bağlı olmayan "tablet/kapsül" kelimesi artık biçim bilgisi olarak ürün metninde kalıyor.
 
 Aynı 10 talep yalnızca hataların giderildiğini görmek için yeniden çalıştırıldı (sözlük: doğru ürün 6/9, ilk 3 adayda 9/9, yanlış "bulundu" 0). **Bu sayılar ölçüm değildir:** düzeltmeler bu taleplere bakılarak yapıldı. Geçerli ölçüm, ekibin yazacağı yeni taleplerle (`talepler_ekip.csv`) yapılacaktır.
 
-### İkinci deneme: Claude'un yazdığı yeni 10 talep (14.12.2026, düzeltmeden sonra)
+### İkinci deneme: Claude'un yazdığı yeni 10 talep (13.12.2026, düzeltmeden sonra)
 
 **Bu da başarı ölçümü değildir:** talepleri sistemi yazan ve hatalarını bilen Claude yazdı (`testler/dil/talepler_claude_2.csv`; ölçümden önce kaydedildi, değiştirilmedi). Raporda "ekip hazırladı" denemez.
 
@@ -76,6 +76,6 @@ Kalan iki hata (düzeltilmedi; bu taleplere bakılarak düzeltilirse aynı talep
 1. "400 **miligramlık**": ekli "miligram" doz birimi sayılmıyor; doz bilinmediği için 100 mg ve 400 mg aday kalıyor (emin_degil).
 2. "**ocağın 20'sine** kadar" tarih kalıbı tanınmıyor; son tarih boş kalıyor.
 
-### İkinci düzeltme (14.12.2026)
+### İkinci düzeltme (13.12.2026)
 
 İki hata düzeltildi: ekli doz birimi ("400 miligramlık") doz sayılıyor; "ocağın 20'sine", "mart 3'üne" gibi tarih kalıpları tanınıyor. İki setle yapılan kontrolde bilgi çıkarma 27/27, 2. sette sözlük yöntemiyle doğru ürün 7/9 (en yüksek olası değer). Bu sayılar da ölçüm değildir; düzeltmeler bu taleplere bakılarak yapıldı.

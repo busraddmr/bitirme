@@ -117,7 +117,7 @@
   3. Virgülden sonra kalan fiil "ikinci ürün" sanılıyor → ürün ve miktar boşaltılıyor.
 - **KARAR GEREKİYOR:** Bu üç hata düzeltilsin mi? Önerilen yol: düzelt, sonra ekibin yazacağı YENİ taleplerle ölç (aynı 10 taleple yeniden ölçmek geçersiz olur).
 
-## 14.12.2026 sabah: üç hata düzeltildi
+## 13.12.2026 sabah: üç hata düzeltildi
 - (1) Kesme işaretli ek ("mg'dan", "3TC'den") bilgi çıkarmada ve eşleştirmede atılıyor; sayıdan sonraki ek ("672'lik") korunuyor.
 - (2) Eşleştirmede katalogdaki hiçbir ada benzemeyen kelime (benzerlik < kabul eşiği) ürün adı sayılmıyor, gerekçede listeleniyor. Başka ilaca benzeyen kelime hâlâ sayılıyor (kural 2 testi geçiyor). Yeni eşik eklenmedi; mevcut kabul eşiği kullanıldı.
 - (3) Virgül ürün ayırıcı değil (yalnızca "ve"/"ile"). Sık talep fiilleri ve sayısız stok kelimeleri ("elimizde") ürün metninden atılıyor.
@@ -126,19 +126,33 @@
 - Aynı 10 Claude talebiyle kontrol (ÖLÇÜM DEĞİL): sözlük doğru ürün 6/9, ilk 3 adayda 9/9, yanlış "bulundu" 0; bilgi çıkarma 27/27.
 - **Sırada:** ekip 10 YENİ talep yazar (`testler/dil/talepler_ekip.csv`), ölçüm onlarla yapılır. Sonra dosyalar Büşra'ya verilir; GitHub'a gönderimi ekip onayıyla Büşra yapar.
 
-## 14.12.2026: ikinci deneme (Claude'un yazdığı yeni 10 talep)
+## 13.12.2026: ikinci deneme (Claude'un yazdığı yeni 10 talep)
 - Ravza'nın isteğiyle Claude yazdı: `testler/dil/talepler_claude_2.csv` (ölçümden önce kaydedildi). **Başarı ölçümü değildir**; Claude sistemin hatalarını biliyordu.
 - Sözlük: doğru ürün 6/9 (en çok 7/9 mümkün), ilk 3 adayda 9/9, bulunamadi 1/1, yanlış "bulundu" 0. Bilgi çıkarma 26/27.
 - Kalan hatalar (düzeltilmedi, fikir): "miligramlık" doz birimi tanınmıyor; "ocağın 20'sine kadar" tarih kalıbı tanınmıyor.
 - `talepler_ekip.csv` hâlâ boş: raporda kullanılabilecek tek geçerli ölçüm ekibin yazacağı taleplerle olur.
 
-## 14.12.2026: ikinci deneme hataları düzeltildi
+## 13.12.2026: ikinci deneme hataları düzeltildi
 - Ekli doz birimi ("miligramlık", "gramlık", "mililitrelik") bilgi çıkarmada doz sayılıyor; eşleştirmede "miligram" → "mg".
 - Yeni tarih kalıbı: "<ay>(ın) <gün>'(s)i..." ("ocağın 20'sine", "mart 3'üne", "aralığın 28'i"); yıl yoksa gelecekteki ilk uygun tarih.
 - Test: `pytest` → 146 geçti, 0 başarısız.
 - Kontrol (ölçüm değil): iki Claude setinde bilgi çıkarma 27/27; 2. sette sözlük doğru ürün 7/9 (en yüksek olası), yanlış "bulundu" 0.
 - Geçerli ölçüm için hâlâ ekip talepleri gerekiyor (`talepler_ekip.csv`).
 
-## 14.12.2026: boş talep dosyaları silindi
+## 13.12.2026: boş talep dosyaları silindi
 - Ravza'nın isteğiyle silindi: `testler/dil/talepler_ekip.csv` (cümlesiz doldurma dosyası) ve `talepler_ekip_SABLON.csv` (yalnızca başlık). Git geçmişinden geri getirilebilir.
 - Ekip talepleri yazılınca dosya aynı adla (`testler/dil/talepler_ekip.csv`) oluşturulur; `python -m tedariq.dil.olc` onu okur. Sütunlar: id, metin, urun_kodu, miktar, birim, son_tarih, beklenen_durum, not.
+
+## 13.12.2026: Büşra'nın main dalıyla birleştirme ve web denemesi
+- `origin/main`, `ravza-dil` dalına birleştirildi. Çakışan `.gitignore`, `requirements.txt`, `CLAUDE.md`, `PROJE.md` dosyalarında main'deki hali alındı. Kökteki `ORTAK.md` ve `GOREV_RAVZA.md` kaldırıldı (güncelleri `docs/ekip/` içinde), bu günlük `docs/ekip/` altına taşındı.
+- Test: `pytest` → 296 geçti, 7 atlandı (ham sipariş verisi bu bilgisayarda yok), 0 başarısız.
+- Web denemesi: Bu bilgisayarda `veri/tedariq.db` yok. Bu yüzden `veri/katalog.csv`'deki 310 üründen, siparişi olmayan geçici bir veritabanı kuruldu (proje klasörü dışında). Gerçek sunucu (`uygulama_kur`) bununla çalıştırıldı.
+  - `/api/urunler`: 310 ürün, `dil_hazir: true`; ana sayfa ve `cumle.js` açılıyor.
+  - `/api/yorumla`:
+    - "1.000 kutu dörtlü verem ilacı lazım, stokta 200 kutu var" → bulundu (RHZE), 1000 kutu, stok uyarısı.
+    - "500 kutu izoniazid 300 mg 15 Ocak 2027'ye kadar" → bulundu, tarih 2027-01-15.
+    - "efavirenz lazım" → emin_degil, 3 aday, miktar eksik.
+    - "200 kutu nitril eldiven lazım" → bulunamadi.
+    - Boş cümle → 422.
+  - Sunucunun döndürdüğü alan adları (`miktar`, `birim`, `kutu_ici_adet`, `son_tarih`, `uyarilar`, `durum`, `secilen`, `adaylar`), `cumle.js` ve `talep.js`'in okuduklarıyla aynı.
+- Denenmeyen: Tarayıcıda tıklayarak deneme yapılmadı. Öneri ekranı sipariş verisi gerektirdiği için Büşra'nın bilgisayarında, gerçek veriyle denenmeli.
