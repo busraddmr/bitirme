@@ -17,8 +17,8 @@
 ## 2. Biçim ve temel
 
 - **Şablon:** Okulun "Güz Dönemi Final Raporu" şablonu (`Güz_Dönemi_Final_Raporu.pdf`). Kapakta "Bitirme Çalışması I Final Raporu, 2026" yazar.
-- **Biçim:** LaTeX. Kaynaklar `referanslar.bib` dosyasında tutulur, metinde `[1]` biçiminde gösterilir. Şablonun `.tex` dosyaları ekipten alınır; gelmezse görünüm PDF'e bakılarak kurulur ve bu ekibe söylenir.
-- **Çıktı:** `rapor/` klasörü (`.tex`, `referanslar.bib`, şekiller, PDF).
+- **Biçim:** Word (14.12.2026'da LaTeX'ten geçildi). Kaynaklar metinde `[1]` biçiminde gösterilir, künyeleri `rapor/kaynaklar.csv` içindedir.
+- **Çıktı:** `rapor/TedarIQ_Rapor.docx` ve aynı metnin PDF'i.
 - **İçerik temeli:** `Desktop\Demir_Çalışkan (2).pdf` (ara rapor). Geçerli metinler yeni bölümlere taşınır; asıl dosya değiştirilmez.
 - Yapılmış işler geçmiş zamanla ("geliştirilmiştir"), yapılmamış işler gelecek zamanla yazılır. Yapılmamış iş yapılmış gibi yazılmaz.
 - `bitirme-raporu-satin-alma` yeteneğinin yazım kuralları kullanılır. Çelişki olursa `PROJE.md` geçerlidir: emniyet stoğu formülde yoktur, veri Global Fund'dır, stok kullanıcıdan gelir.
@@ -36,7 +36,7 @@ Kapak, içindekiler, tablolar listesi, şekiller listesi, semboller listesi, kı
 | **3.2 Güvenilirlik, Kararlılık, Hata Toleransı ve Veri Bütünlüğü** | Aynı girdide aynı sonuç, Pydantic kontrolü, dil modeli çalışmazsa kurallı yedek, SHA-256, adet sütunu kontrolü, testler |
 | **4. GERÇEKLEŞTİRİLEN ÇALIŞMALAR VE ANA TASARIM DENEYİMİ** | Gereksinimler (FG, FOG), mimari ve akış şeması, veritabanı, modüller, ekran görüntüleri, birleştirme, test sonuçları (H1–H7, basit yöntemlerle kıyas, hata örnekleri), gecikme deneyi, değerlendirilen alternatifler, karşılaşılan sorunlar, standartlar, gerçekçi kısıtlar, öğrenilenler, görev dağılımı |
 | **5. GELECEK ÇALIŞMALAR** | Kalan işler, hangi hedefe katkı verdiği, sırası ve bağımlılığı, Ocak–Nisan 2027 **Gantt şeması**. Proje sonrası fikirler (karbon, fatura, pazarlık) ayrı tutulur. |
-| **KAYNAKÇA** | `referanslar.bib` |
+| **KAYNAKÇA** | `rapor/kaynaklar.csv` içindeki kaynaklar |
 
 **Şablonla ilgili notlar**
 - Şablonda ayrı "Sonuç" bölümü yok, ama 4. bölüm yorumların "sonraki bölümde" olacağını söylüyor. Danışmana sorulur; cevap gelmezse yorum 4. bölümün sonunda alt başlık olur.

@@ -8,9 +8,17 @@
 | `GET, PUT, DELETE /api/stok` | Stok listesi |
 | `POST /api/oneri` | İhtiyaç, sıralama, gerekçe, uyarılar, dayanak siparişler |
 | `GET /api/siparisler` | Bir firmanın bütün siparişleri |
-| `POST /api/yorumla` | Cümleyi yorumlar (Ravza'nın parçası eklenince) |
+| `POST /api/yorumla` | Cümleyi yorumlar (`tedariq/dil`) |
+| `GET /api/stok/sablon` | Boş Excel şablonu |
+| `POST /api/stok/dosya` | Yüklenen dosyayı okur, kaydetmeden gösterir |
+| `PUT /api/stok/toplu` | Onaylanan satırları kaydeder |
+| `GET /api/alim-listesi` | Stoğu azalan ürünler ve hazır öneriler |
+| `POST /api/karar` | Onay, başka firma ya da ret kaydı |
+| `GET /api/kararlar`, `/api/kararlar/{no}` | Verilen kararlar ve o günkü karşılaştırma |
+| `GET /api/gecmis-analizi` | Daha ucuz firma kayıtlıyken verilen siparişler |
+| `GET, PUT /api/ayar` | Teslim ülkesi |
 
-**Dosyalar:** `sunucu.py` adresler, `istekler.py` gelen bilginin tanımı, `oneri.py` öneri cevabının hazırlanması.
+**Dosyalar:** `sunucu.py` adresler, `istekler.py` gelen bilginin tanımı, `oneri.py` öneri cevabının hazırlanması, `stok.py` stok ve Excel, `alim.py` alım listesi, kararlar ve geçmiş analizi, `risk.py` gecikme riski.
 
 **Küçük örnek:** Miktar yazılmadan öneri istenirse cevap `Ne kadar gerekiyor?` olur ve hiçbir firma önerilmez. Kutudaki adet bilinmiyorsa `Kutuda kaç tablet var?` diye sorulur.
 

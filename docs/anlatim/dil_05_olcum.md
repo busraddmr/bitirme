@@ -9,7 +9,7 @@ python -m tedariq.dil.olc
 ```
 
 Ölçülenler:
-- **Bilgi çıkarma** (ürün metni hariç): miktar, birim, son tarih için precision, recall, F1. Yanlış bir değer hem "fazla" (FP) hem "eksik" (FN) sayılır: yanlış bir şey söylenmiş, doğrusu söylenmemiştir. Boş bırakılan alan yalnızca "eksik" sayılır. Dil modeli tanımlı olmadığı için şimdilik yalnızca kural sürümü ölçülür.
+- **Bilgi çıkarma** (ürün metni hariç): miktar, birim, son tarih için precision, recall, F1. Yanlış bir değer hem "fazla" (FP) hem "eksik" (FN) sayılır: yanlış bir şey söylenmiş, doğrusu söylenmemiştir. Boş bırakılan alan yalnızca "eksik" sayılır. Kural sürümü her zaman ölçülür. `.env` ile dil modeli açıksa o da ayrı tabloda ölçülür ve modelin cevaplayamayıp kurala düşen talep sayısı yazılır. Gerçek modelle henüz ölçüm yapılmadı.
 - **Eşleştirme**, üç yöntem aynı tabloda:
   - Doğru ürün oranı: "bulundu" denmiş ve kod doğru.
   - Doğru ürün ilk 3 adayda: kullanıcı listeden seçebilir mi?

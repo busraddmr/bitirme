@@ -1,6 +1,6 @@
 # TedarIQ: Proje Rehberi
 
-> Güncelleme: 13.12.2026. Yeni sohbetler buradan başlar.
+> Güncelleme: 14.12.2026. Yeni sohbetler buradan başlar.
 > Esas belge Kasım 2026 tarihli ara rapordur: `Desktop\Demir_Çalışkan (2).pdf`. Rapordan farklı kararlar bölüm 8'dedir. Orada yazmayan bir çelişki çıkarsa rapor geçerlidir ve ekibe sorulur.
 
 ## 1. Proje nedir?
@@ -54,6 +54,8 @@ Ekip onayladı (13.12.2026); danışmana ayrıca sorulmayacak. Temel site bittik
 - **Projede** Global Fund verisiyle eğitilir ve sınanır. Eski siparişlerle eğitilir, sonraki siparişlerle sınanır.
 
 **İlk deneme (13.12.2026, 3 dönem):** Her siparişe "gecikir" demek %57–61, model %59–67 doğru. AUC 0,58–0,68; yalnızca firmanın geçmiş gecikme oranıyla 0,50–0,52. Orta düzeyde bir sonuçtur.
+
+**Son deney (13.12.2026):** Lojistik regresyon AUC 0,62–0,67, sitede kullanılan sade hali 0,59–0,66. Ayrıntı: `docs/anlatim/05_ml.md`, `06_risk_sonuc.md`.
 
 ## 3. Hangi veriler kullanılacak?
 
@@ -182,7 +184,7 @@ Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 
 ## 9. Şu anki adım
 
-**Sırada:** İki kişi kendi bilgisayarında ayrı çalışır. Görevler: `GOREV_BUSRA.md`, `GOREV_RAVZA.md`. Ortak kurallar ve birleştirme: `ORTAK.md`.
+**Durum (14.12.2026):** İki parça Büşra'nın bilgisayarında birleşti, 316 testin hepsi geçti. Birleşmiş hali henüz GitHub'daki `main` dalına gönderilmedi. Sırada ekranların görünümü var. Görevler: `GOREV_BUSRA.md`, `GOREV_RAVZA.md`. Ortak kurallar ve birleştirme: `ORTAK.md`.
 
 Büşra'nın tarafında iki ekranlı ilk sürüm:
 
@@ -191,9 +193,9 @@ Büşra'nın tarafında iki ekranlı ilk sürüm:
 
 Sonradan eklenenler (13.12.2026): hazır alım listesi (ilk açılan ekran), Excel'den stok yükleme, geçmiş alım analizi, gecikme riski ve karar kaydı. Anlatım: `docs/anlatim/06_yeni_ekranlar.md`.
 
-Cümleyle talep yazma Ravza'nın parçasıdır, birleştirince eklenir. **Durum:** Büşra'nın Aşama 0–5'i bitti (ayrıntı ve bekleyen kararlar: `GUNLUK_BUSRA.md`). Sırada Ravza'nın parçasıyla birleştirme var (`ORTAK.md` bölüm 7). Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
+Cümleyle talep yazma (Ravza'nın parçası) siteye eklendi. Varsayılan olarak kurallı yöntemle çalışır; `.env` ile Groq veya Ollama açılabilir (`docs/anlatim/dil_03_dil_modeli.md`). Gerçek modelle başarı henüz ölçülmedi. Bekleyen kararlar: `GUNLUK_BUSRA.md`, `GUNLUK_RAVZA.md`. Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
 
-Kodlar birleşip testler geçince rapor `GOREV_RAPOR.md` dosyasına göre hazırlanır.
+Rapor Word olarak `rapor/` klasöründedir (`GOREV_RAPOR.md`). Açık işler: `rapor/NOTLAR.md`.
 
 - **Büşra:** Global Fund değişikliğini danışmana sorar, teslim gününü teyit eder.
 - **Ravza:** İlk 10 test talebini doğru cevaplarıyla yazar.

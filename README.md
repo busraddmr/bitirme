@@ -24,7 +24,7 @@ Testler: `.venv\Scripts\python -m pytest` (veri yoksa gerçek veriyle yapılan t
 ## Ekranlar
 
 - **Alım listesi:** stoğu azalan ürünler için hazır öneri; onay ya da ret kaydedilir.
-- **Yeni talep:** ihtiyaç hesabı, firma karşılaştırması, gecikme riski ve dayandığı siparişler.
+- **Yeni talep:** cümleyle ya da formla talep, ihtiyaç hesabı, firma karşılaştırması, gecikme riski ve dayandığı siparişler.
 - **Stok:** Excel ya da CSV'den toplu yükleme, tek ürün ekleme.
 - **Geçmiş alımlar:** daha ucuz bir firma kayıtlıyken verilen siparişler.
 - **Kararlar:** verilen kararlar ve o günkü karşılaştırma.
@@ -35,10 +35,13 @@ Testler: `.venv\Scripts\python -m pytest` (veri yoksa gerçek veriyle yapılan t
 |---|---|
 | `tedariq/veri` | Veri temizleme ve veritabanı |
 | `tedariq/karar` | İhtiyaç hesabı, karşılaştırma, açıklama, uyarılar |
+| `tedariq/dil` | Talep cümlesini anlama ve ürünü bulma |
 | `tedariq/web` | Sunucu ve ekranlar |
 | `tedariq/ml` | Gecikme riski modeli ve deneyleri |
 | `testler` | Testler |
 | `docs/anlatim` | Her bölümün sade anlatımı |
 | `docs/ekip` | Görevler, ortak kurallar ve günlük |
+| `docs/ekran` | Ekran görüntüleri |
+| `rapor` | Bitirme raporu ve kaynak tablosu |
 
-Cümleyle talep girme henüz eklenmemiştir. Proje ayrıntıları: [PROJE.md](PROJE.md)
+Cümleyle talep varsayılan olarak kurallı yöntemle çalışır. İstenirse `.env` dosyasıyla Groq ya da Ollama açılır: [dil modeli](docs/anlatim/dil_03_dil_modeli.md). Proje ayrıntıları: [PROJE.md](PROJE.md)

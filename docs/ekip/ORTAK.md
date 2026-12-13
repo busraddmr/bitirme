@@ -22,7 +22,7 @@ veri/                    veri dosyaları (kod değil)
 
 Herkes yalnızca kendi klasörüne yazar. Karşı tarafın klasöründe hata görülürse düzeltilmez, günlüğe yazılır.
 
-**Bağımlılık yönü:** `web → karar, dil, veri → ortak`. `dil` ile `karar` birbirini çağırmaz. `karar` içinde dosya, veritabanı veya internet işlemi yoktur; yalnızca hesap vardır.
+**Bağımlılık yönü:** `web → karar, dil, veri, ml → ortak`. `dil` ile `karar` birbirini çağırmaz. `karar` içinde dosya, veritabanı veya internet işlemi yoktur; yalnızca hesap vardır.
 
 ## 2. Ortak kod: `tedariq/ortak/modeller.py`
 
@@ -109,7 +109,7 @@ def talebi_yorumla(metin: str, urunler: list[Urun], bugun: date) -> TalepYorumu:
 - Sabit sayılar (eşik, ağırlık) dosyanın başında adıyla ve nedeniyle durur; kod içine gömülmez.
 - Yorum satırı "ne"yi değil "neden"i anlatır. Gereksiz soyutlama ve kullanılmayan seçenek eklenmez.
 - Geçici kararların yanına `GEÇİCİ KARAR` yazılır.
-- `requirements.txt` bu şekildedir: `pydantic`, `fastapi`, `uvicorn`, `httpx`, `pytest`, `scikit-learn`, `pandas`, `rapidfuzz`. Başka paket gerekiyorsa nedeni günlüğe yazılır.
+- `requirements.txt` bu şekildedir: `pydantic`, `fastapi`, `uvicorn`, `httpx`, `pytest`, `scikit-learn`, `pandas`, `rapidfuzz`, `openpyxl` (Excel'den stok). Başka paket gerekiyorsa nedeni günlüğe yazılır.
 - `pytest.ini` iki tarafta aynıdır: `[pytest]`, `pythonpath = .`, `testpaths = testler`, `addopts = --import-mode=importlib`. Böylece iki tarafta aynı adlı test dosyaları çakışmaz.
 
 ## 5. Her aşamada izlenecek sıra
