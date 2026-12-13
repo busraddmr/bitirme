@@ -146,4 +146,4 @@ Dosyada yazmayan bir karar gerekirse en basit ve geri alınabilir seçenek uygul
 2. Büşra bunları kendi projesinde aynı yere koyar. `tedariq/ortak/modeller.py` iki tarafta aynı mı, karşılaştırılır.
 3. Tüm testler yeniden çalıştırılır.
 4. Web'de cümleyle talep denenir.
-5. Testler geçince ve ekip onaylayınca `busraddmr/bitirme` deposuna gönderilir. Eski dosyalar aynı anda kaldırılır, yerine yeni proje gelir. Depo herkese açıktır: veri, yedek, anahtar gönderilmez. Bunu gece çalışması yapmaz. Eski deponun yedeği: `arsiv/github_bitirme_2026-12-13.bundle`.
+5. Testler geçince ve ekip onaylayınca `busraddmr/bitirme` deposuna gönderilir. Eski dosyalar aynı anda kaldırılır, yerine yeni proje gelir. Depo herkese açıktır: veri, yedek, anahtar gönderilmez. Bunu gece çalışması yapmaz. Eski deponun yedeği: Büşra'nın bilgisayarında `Desktop\tedariq-arsiv`.

@@ -191,7 +191,7 @@ Büşra'nın tarafında iki ekranlı ilk sürüm:
 
 Sonradan eklenenler (13.12.2026): hazır alım listesi (ilk açılan ekran), Excel'den stok yükleme, geçmiş alım analizi, gecikme riski ve karar kaydı. Anlatım: `docs/anlatim/06_yeni_ekranlar.md`.
 
-Cümleyle talep yazma Ravza'nın parçasıdır, birleştirince eklenir. **Durum:** Büşra'nın Aşama 0–5'i bitti (ayrıntı ve bekleyen kararlar: `GUNLUK_BUSRA.md`). Sırada Ravza'nın parçasıyla birleştirme var (`ORTAK.md` bölüm 7). Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `arsiv/kutu_bazli/` içindedir.
+Cümleyle talep yazma Ravza'nın parçasıdır, birleştirince eklenir. **Durum:** Büşra'nın Aşama 0–5'i bitti (ayrıntı ve bekleyen kararlar: `GUNLUK_BUSRA.md`). Sırada Ravza'nın parçasıyla birleştirme var (`ORTAK.md` bölüm 7). Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
 
 Kodlar birleşip testler geçince rapor `GOREV_RAPOR.md` dosyasına göre hazırlanır.
 

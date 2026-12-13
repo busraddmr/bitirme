@@ -70,3 +70,6 @@
 - **KARAR GEREKİYOR (danışmana bilgi):** Geçmiş alım analizi ve Excel'den stok yükleme raporda yok.
 - **KARAR GEREKİYOR:** Geçmiş alım kuralları (180 gün, %10, 3 kat) ve risk için 1.000 sipariş sınırı geçicidir.
 - Ekranda gerçek firma adları görünüyor. Açılış sayfasındaki "Firma adları değiştirildi" cümlesi için ya adlar gizlenmeli ya cümle değişmeli.
+- GitHub'a gönderildi (`busraddmr/bitirme`, Büşra'nın isteğiyle). Eski projenin geçmişi korundu. `arsiv/` proje klasöründen `Desktop\tedariq-arsiv` içine taşındı.
+- Tasarım yalnızca bilgisayar ekranı için yapılacak; telefon görünümü istenmiyor (Büşra).
+- Ravza siteyi çalıştırmak için `veri/ham/` dosyasını Büşra'dan almalı; veri GitHub'da yoktur.
