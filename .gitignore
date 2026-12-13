@@ -5,5 +5,9 @@
 *.zip
 *.xlsx
 .env
+.env.*
+!.env.ornek
 __pycache__/
+.vscode/
+~$*
 .pytest_cache/

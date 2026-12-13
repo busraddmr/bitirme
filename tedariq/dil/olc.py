@@ -219,11 +219,22 @@ def rapor(talepler: list[EkipTalebi], sorunlar: list[str], urunler: list[Urun]) 
     kural_sayac, kural_hata = cikarimi_olc(talepler, KURAL_CIKARIM)
     satirlar += _cikarim_tablosu("kural sürümü", kural_sayac)
     model_hata = []
-    if cikar_llm.varsayilan_istemci() is None:
+    istemci = cikar_llm.varsayilan_istemci(azami_bekleme=90)  # kota dolarsa bekler
+    if istemci is None:
         satirlar.append("\nBilgi çıkarma: dil modeli tanımlı değil, ölçülmedi.")
     else:
-        model_sayac, model_hata = cikarimi_olc(talepler, cikar_llm.cikar)
-        satirlar += _cikarim_tablosu("dil modeli (bağlantı hatasında kurala düşer)", model_sayac)
+        kurala_dusen = 0
+
+        def model_cikarim(metin: str, bugun: date) -> Talep:
+            nonlocal kurala_dusen
+            talep = cikar_llm.cikar(metin, bugun, istemci)
+            kurala_dusen += bool({cikar_llm.BAGLANTI_YOK, cikar_llm.BOZUK_CEVAP} & set(talep.uyarilar))
+            return talep
+
+        model_sayac, model_hata = cikarimi_olc(talepler, model_cikarim)
+        satirlar += _cikarim_tablosu(f"dil modeli ({istemci.model})", model_sayac)
+        satirlar.append(f"\nModelin cevaplayamadığı, kuralla doldurulan talep: {kurala_dusen}/{len(talepler)}."
+                        + (" Bu tablo yalnızca modelin başarısı sayılmaz." if kurala_dusen else ""))
 
     sonuclar = {y: eslestirmeyi_olc(talepler, KURAL_CIKARIM, urunler, y) for y in YONTEMLER}
     satirlar += _eslestirme_tablosu(sonuclar)

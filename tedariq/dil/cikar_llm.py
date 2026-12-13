@@ -2,9 +2,10 @@
 
 Modele yalnızca cümle ve bugünün tarihi gider; stok, fiyat, katalog gitmez.
 Cevap Pydantic ile denetlenir. Bağlantı yoksa veya cevap bozuksa kural sürümüne geçilir.
-Hangi modelin kullanılacağı açık karardır; bu dosyada gerçek bağlantı yoktur.
+Bağlantının kendisi baglanti.py'dedir; .env ile açılır, varsayılan olarak kapalıdır.
 """
 import json
+import logging
 import re
 from datetime import date
 from pathlib import Path
@@ -12,10 +13,12 @@ from typing import Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from tedariq.dil import cikar_kural
+from tedariq.dil import baglanti, cikar_kural
 from tedariq.dil.cikar_kural import BIRDEN_FAZLA_URUN, eksik_alanlari
 from tedariq.dil.tarih import gecmis_tarih_uyarisi
 from tedariq.ortak.modeller import Talep
+
+kayit = logging.getLogger(__name__)
 
 TALIMAT_YOLU = Path(__file__).with_name("talimat.txt")
 
@@ -30,12 +33,9 @@ class ModelIstemcisi(Protocol):
     def tamamla(self, talimat: str, mesaj: str) -> str: ...
 
 
-def varsayilan_istemci() -> ModelIstemcisi | None:
-    """KARAR GEREKİYOR: API mi yerel model mi? Karar verilene kadar istemci yok.
-
-    API anahtarı gerekirse kodda değil, ayrı ayar dosyasında (.env) durur.
-    """
-    return None
+def varsayilan_istemci(azami_bekleme: float = 0) -> ModelIstemcisi | None:
+    """.env dosyasında seçilen model; seçim yoksa None."""
+    return baglanti.istemci_kur(azami_bekleme)
 
 
 class ModelCevabi(BaseModel):
@@ -101,7 +101,8 @@ def cikar(metin: str, bugun: date, istemci: ModelIstemcisi | None = None) -> Tal
         return _kurala_gec(metin, bugun, MODEL_TANIMLI_DEGIL)
     try:
         ham = istemci.tamamla(talimati_oku(), mesaji_kur(metin, bugun))
-    except Exception:  # ağ, zaman aşımı, kimlik hatası: hepsinde kullanıcı formla devam eder
+    except Exception as hata:  # ağ, zaman aşımı, kimlik, kota: hepsinde kurallı yöntem sürer
+        kayit.warning("Dil modeline bağlanılamadı: %s: %s", type(hata).__name__, hata)
         return _kurala_gec(metin, bugun, BAGLANTI_YOK)
     try:
         return _talebe_cevir(metin, bugun, cevabi_coz(ham))

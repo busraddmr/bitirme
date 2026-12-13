@@ -105,3 +105,16 @@ def test_dosya_yoksa_test_talebi_yok(tmp_path, capsys):
 def test_yalniz_baslik_varsa_test_talebi_yok(tmp_path, capsys):
     assert olc.main([str(csv_yaz(tmp_path / "bos.csv", []))]) == 0
     assert "test talebi yok" in capsys.readouterr().out
+
+
+def test_model_tablosu_kurala_dusenleri_sayar(monkeypatch):
+    class Istemci:
+        model = "sahte-model"
+
+        def tamamla(self, talimat, mesaj):
+            raise ConnectionError("ağ yok")
+
+    monkeypatch.setattr(olc.cikar_llm, "varsayilan_istemci", lambda azami_bekleme=0: Istemci())
+    talep = olc.EkipTalebi("1", "5 kutu izoniazid", frozenset(), 5, "kutu", None, "emin_degil")
+    sayaclar = olc.rapor([talep], [], katalogu_oku())
+    assert "sahte-model" in sayaclar and "kuralla doldurulan talep: 1/1" in sayaclar
