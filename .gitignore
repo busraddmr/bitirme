@@ -1,5 +1,9 @@
 .venv/
 /veri/
+/arsiv/
+*.db
 *.zip
+*.xlsx
 .env
 __pycache__/
+.pytest_cache/

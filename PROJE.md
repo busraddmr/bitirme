@@ -149,7 +149,9 @@ Başarı eşiği önceden uydurulmaz; ilk ölçümlerden sonra danışmanla beli
 
 Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 
-- `SITE_TASARIM.md`: sitenin ekranları, yazıları ve renkleri
+- `SITE_TASARIM.md`: açılış sayfası, demo girişi, ekranlar, yazılar ve araca verilecek istemler
+- `docs/ekip/`: `ORTAK.md`, `GOREV_*.md` ve `GUNLUK_*.md` dosyaları
+- `GOREV_RAPOR.md`: kod bitince yazılacak rapor; en az 20 akademik kaynak
 - `veri/ham/`: indirilen asıl veri, değiştirilmez
 - `Desktop\tedariq`: eski proje; gerektiğinde yalnızca bakılır
 
@@ -174,6 +176,8 @@ Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 | Girdinin sitede tek cümle olarak yazılması; PDF/Excel talep okumanın şimdilik yapılmaması | Danışmana sorulacak |
 | Ürünün ilaç + doz sayılması, tablet başına fiyatla karşılaştırma | Ekip onayladı, danışmana bilgi verilecek |
 | Gecikme riski modelinin (ML) eklenmesi; riskin nedeni de gösterilir | Ekip onayladı, metin yazılacak |
+| Şirketlere tanıtım yapan açılış sayfası ve demo girişi | Büşra istedi; Ravza onaylayacak, danışmana bilgi verilecek |
+| Excel'den stok yükleme, hazır alım listesi, geçmiş alım analizi | Büşra istedi; Ravza onaylayacak, danışmana bilgi verilecek |
 | Dört kolay ek ve gelecek planı | Ekip onayladı, metin yazılacak |
 
 ## 9. Şu anki adım
@@ -185,12 +189,25 @@ Büşra'nın tarafında iki ekranlı ilk sürüm:
 1. **Stok listesi:** ürün, stok ve en az miktar girilir; azalınca uyarı çıkar.
 2. **Yeni talep:** ilaç listeden seçilir, miktar yazılır; ihtiyaç hesaplanır, firmalar sıralanır, nedeni gösterilir.
 
-Cümleyle talep yazma Ravza'nın parçasıdır, birleştirince eklenir. Karar kaydetme sonraki sürümdedir. Veri temizleme ve hesap dosyalarının taslağı yazıldı (`veri_hazirla.py`, `hesap.py`); yeni ürün kuralıyla çalıştırıldı. Eski, kutu bazlı halleri `arsiv/kutu_bazli/` içindedir.
+Sonradan eklenenler (13.12.2026): hazır alım listesi (ilk açılan ekran), Excel'den stok yükleme, geçmiş alım analizi, gecikme riski ve karar kaydı. Anlatım: `docs/anlatim/06_yeni_ekranlar.md`.
+
+Cümleyle talep yazma Ravza'nın parçasıdır, birleştirince eklenir. **Durum:** Büşra'nın Aşama 0–5'i bitti (ayrıntı ve bekleyen kararlar: `GUNLUK_BUSRA.md`). Sırada Ravza'nın parçasıyla birleştirme var (`ORTAK.md` bölüm 7). Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
+
+Kodlar birleşip testler geçince rapor `GOREV_RAPOR.md` dosyasına göre hazırlanır.
 
 - **Büşra:** Global Fund değişikliğini danışmana sorar, teslim gününü teyit eder.
 - **Ravza:** İlk 10 test talebini doğru cevaplarıyla yazar.
 
+**Sıradaki iş (yeni sohbet):** Ekranların görünümü. Esas dosya `SITE_TASARIM.md`, görüntüler `docs/ekran/`, kod `tedariq/web/arayuz/`. Hesaplar ve sunucu adresleri değişmez.
+
+**Tasarım:** Görünüm ayrı bir araçta yaptırılacak (`SITE_TASARIM.md`), sonra çalışan siteye bağlanacak.
+
+**Verilen kararlar (Büşra, 13.12.2026)**
+- Karşılaştırmada son 3 yılın siparişleri ve bu dönemin ortanca fiyatı kullanılır. Yeterli sipariş yoksa bütün kayıtlar uyarıyla kullanılır. 3 yılla 57, 2 yılla 43 ürün karşılaştırılabiliyor; bütün kayıtlarla 104.
+- En geç teslim tarihi isteğe bağlıdır.
+- Benzer firma adları birleştirilmez.
+- Gecikme riski için lojistik regresyon kullanılır.
+
 **Karar bekleyenler**
-- Sıralamada ortanca fiyat mı, son fiyat mı kullanılacak?
 - Puan formülü ne olacak? Tasarım dosyasındaki formül geçicidir.
 - Planlanan tarihten kaç gün sonrası "geç" sayılacak?
