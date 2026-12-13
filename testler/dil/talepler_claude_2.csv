@@ -1,0 +1,11 @@
+﻿id,metin,urun_kodu,miktar,birim,son_tarih,beklenen_durum,not
+1,"Moksifloksasin 400 miligramlık tabletten 75 kutu temin edilmesini rica ediyoruz, son teslim 10 Ocak 2027.",5dc24e39eb,75,kutu,2027-01-10,bulundu,"açık | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+2,Dolutegravir 50 mg'lık tabletlerden 12.000 tablet alalım; ocağın 20'sine kadar teslim olsun.,981cc9b8f9,12000,tablet,2027-01-20,bulundu,"açık | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+3,"Rifampisin 300 mg kapsül, 2.500 kutu, 28.02.2027'ye kadar.",9bc97a5221,2500,kutu,2027-02-28,bulundu,"açık | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+4,"Darunavir 600 mg için 40 koli sipariş geçilecek, 3 hafta içinde.",cc0cae84df,40,koli,2027-01-03,bulundu,"açık | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+5,"Abakavir 300 mg tablet stoğumuz bitmek üzere, 15 Şubat'a kadar sipariş verilmeli.",f033a96103,,,2027-02-15,bulundu,"eksik: miktar yok | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+6,"Zidovudin 300 mg'dan 180 kutu istiyoruz, elimizde sadece 12 kutu var.",1318156925,180,kutu,,bulundu,"eksik: tarih yok; stok tuzağı | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+7,"Etionamid lazım, 60 kutu, ay sonuna kadar.",2d2fc5030e;55e9062526;2d1142fa73,60,kutu,2026-12-31,emin_degil,"dozsuz | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+8,"Klofazimin için 300 kutu gerekiyor, gelecek hafta cuma teslim alınmalı.",5a93eff259;ad2566afd5;a91916cf40;9497e0665e,300,kutu,2026-12-18,emin_degil,"dozsuz; GEÇİCİ KARAR'a göre tarih | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+9,"Oksijen konsantratörü için 5 adet talep ediyoruz, 31 Ocak 2027'ye kadar.",,5,adet,2027-01-31,bulunamadi,"listede yok | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
+10,"Lopinavr/ritonavir 200/50 mg tablet 600 kutu, 1 Mart 2027.",76450ca80c,600,kutu,2027-03-01,bulundu,"yazım hatalı | Claude yazdı (Ravza'nın isteğiyle, 2. set); başarı ölçümü değildir"
