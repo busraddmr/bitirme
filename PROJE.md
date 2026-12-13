@@ -150,6 +150,7 @@ Başarı eşiği önceden uydurulmaz; ilk ölçümlerden sonra danışmanla beli
 Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 
 - `SITE_TASARIM.md`: açılış sayfası, demo girişi, ekranlar, yazılar ve araca verilecek istemler
+- `docs/ekip/`: `ORTAK.md`, `GOREV_*.md` ve `GUNLUK_*.md` dosyaları
 - `GOREV_RAPOR.md`: kod bitince yazılacak rapor; en az 20 akademik kaynak
 - `veri/ham/`: indirilen asıl veri, değiştirilmez
 - `Desktop\tedariq`: eski proje; gerektiğinde yalnızca bakılır

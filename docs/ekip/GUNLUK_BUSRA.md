@@ -56,6 +56,6 @@
 - Büşra'nın kararları: benzer firma adları birleştirilmeyecek, teslim tarihi isteğe bağlı kalacak, gecikme riskinde lojistik regresyon kullanılacak, karşılaştırma son 2–3 yılla yapılacak.
 - Son 3 yıl uygulandı (`tedariq/karar/donem.py`). 3 yılla 57, 2 yılla 43 ürün karşılaştırılabiliyor. Dörtlü verem ilacında artık Svizera birinci, Macleods dördüncü.
 - Son 3 yılda yeterli siparişi olmayan üründe bütün kayıtlar kullanılır ve ekranda uyarı çıkar.
-- Test: 104 geçti. Öneri ekranı Chrome'da yeniden denendi. `docs/ekran/talep_oneri_390.png` eski hesabı gösterir.
+- Test: 104 geçti. Öneri ekranı Chrome'da yeniden denendi.
 - `SITE_TASARIM.md` içine açılış sayfası ve demo girişi eklendi; örnek sayılar son 3 yıla göre yenilendi.
 - **KARAR GEREKİYOR:** Açılış sayfası ve demo girişi raporda yok. Ravza onaylamalı, danışmana bilgi verilmeli.
