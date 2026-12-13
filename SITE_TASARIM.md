@@ -1,6 +1,6 @@
 # TedarIQ: Site Tasarım Dosyası
 
-Bu dosya, sitenin ekranlarını tasarlayacak yapay zekâ aracı içindir. İstenen şey **tıklanabilir bir ekran taslağıdır**: şirketlere tanıtım yapan bir açılış sayfası, demo girişi ve uygulamanın beş ekranı. Sunucu, veritabanı, gerçek üyelik ve gerçek dosya işleme istenmiyor.
+Bu dosya, sitenin ekranlarını tasarlayacak yapay zekâ aracı içindir. İstenen şey **tıklanabilir bir ekran taslağıdır**: şirketlere tanıtım yapan bir açılış sayfası, demo girişi ve uygulamanın yedi ekranı. Sunucu, veritabanı, gerçek üyelik ve gerçek dosya işleme istenmiyor.
 
 ## 1. Ürün
 
@@ -23,7 +23,7 @@ Cevapladığı tek soru: **"Bunu kimden almalıyım, neden?"**
 - Renk, yazı ve boşluk değerlerini CSS değişkeni olarak tanımla.
 - Tüm metinler Türkçe olsun. `ı, İ, ş, ğ, ç, ö, ü` harfleri doğru görünsün.
 - Sayı biçimi `47.400,00`, tarih biçimi `23.03.2026`.
-- Önce 1440 px masaüstü için tasarla. 390 px telefonda da sayfa yana kaymadan kullanılabilsin.
+- 1440 px bilgisayar ekranı için tasarla. Telefon görünümü istenmiyor.
 - Düğmeler, ağırlık ayarı ve ekran geçişleri çalışsın. Veri sayfanın içinde sabit durabilir.
 
 ## 3. Görünüm
@@ -65,11 +65,11 @@ Cevapladığı tek soru: **"Bunu kimden almalıyım, neden?"**
 
 ## 4. Genel düzen
 
-Bu bölüm uygulama ekranları (1–5) içindir. Üstte ince bir çubuk: solda `TedarIQ` yazısı, yanında dört bağlantı: **Yeni talep**, **Stok**, **Geçmiş kararlar**, **Veriler**. Sağda yüklü veri: `Örnek veri · 41.688 sipariş`.
+Bu bölüm uygulama ekranları (1–7) içindir. Üstte ince bir çubuk: solda `TedarIQ` yazısı, yanında altı bağlantı: **Alım listesi**, **Yeni talep**, **Stok**, **Geçmiş alımlar**, **Kararlar**, **Veriler**. Sağda yüklü veri: `Örnek veri · 41.688 sipariş`.
 
 Yan menü, bildirim simgesi ve profil resmi yok.
 
-Akış: `Açılış → Demoya giriş → Yeni talep → Öneri → Geçmiş kararlar`. Demoda veri yüklüdür, uygulama **Yeni talep** ekranıyla açılır. **Veriler** ekranına üst çubuktan gidilir.
+Akış: `Açılış → Demoya giriş → Alım listesi → Öneri → Kararlar`. Demoda veri yüklüdür, uygulama **Alım listesi** ekranıyla açılır; kullanıcı bir şey yazmadan hazır önerileri görür. **Veriler** ekranına üst çubuktan gidilir.
 
 ## 5. Ekranlar
 
@@ -79,7 +79,7 @@ Akış: `Açılış → Demoya giriş → Yeni talep → Öneri → Geçmiş kar
 
 **Örnek alınan düzen:** lio.ai gibi kurumsal satın alma yazılımlarının açılış sayfası. Yalnızca bölüm düzeni örnek alınır; metin, görsel, logo ve renk kopyalanmaz.
 
-Bu sayfada 4. bölümdeki uygulama çubuğu yoktur. Kendi üst çubuğu vardır: solda `TedarIQ`, ortada `Nasıl çalışır?`, `Kimler için?`, `Sorular` (sayfa içi bağlantılar), sağda `Giriş yap` ve ana düğme `Demoyu aç`. Telefonda orta bağlantılar menüye girer, `Demoyu aç` görünür kalır.
+Bu sayfada 4. bölümdeki uygulama çubuğu yoktur. Kendi üst çubuğu vardır: solda `TedarIQ`, ortada `Nasıl çalışır?`, `Kimler için?`, `Sorular` (sayfa içi bağlantılar), sağda `Giriş yap` ve ana düğme `Demoyu aç`.
 
 Yukarıdan aşağıya bölümler:
 
@@ -120,7 +120,7 @@ Yukarıdan aşağıya bölümler:
 
 1. Başlık: `Demoya girin`. Altında: `Şirketinizin verisi yerine örnek veriyle deneyebilirsiniz.`
 2. Şirket seçimi: `Örnek sağlık kurumu`, altında `41.688 sipariş · 310 ürün · 76 tedarikçi`. Seçili gelir.
-3. Ana düğme: `Demoya gir` → Ekran 2 (Yeni talep) açılır.
+3. Ana düğme: `Demoya gir` → Ekran 6 (Alım listesi) açılır.
 4. Altta ikincil yazı: `Şirket hesabıyla giriş bu sürümde kapalı.`
 
 - E-posta, şifre ya da telefon istenmez.
@@ -240,6 +240,8 @@ Kontrol:
 
 Altında bağlantı: `18 siparişin tümünü göster`
 
+**Gecikme riski sütunu.** Tabloda Puan'dan önce durur: `Düşük`, `Orta` ya da `Yüksek`; altında küçük yazıyla `Artıran: planlanan süre, tutar` ve `Azaltan: firma`. Tablonun altında: `Risk, sıralamayı değiştirmez. 2023–2024 siparişleriyle yapılan sınamada düşük riskli denenlerin %44 kadarı, yüksek riskli denenlerin %75 kadarı gecikti.` Teslim ülkesi seçilmediyse sütun çıkmaz, `Gecikme riskini görmek için teslim ülkesini seçin.` yazar. Düzey kırmızı ya da yeşille değil yazıyla belirtilir.
+
 **f) Karar.** Ana düğme `Firma A'yı onayla`. Yanında `Başka firma seç` ve `Reddet`. Başka firma seçilir ya da öneri reddedilirse kısa bir neden istenir. Düğmelerin altında: `Onay yalnızca kararınızı kaydeder, sipariş göndermez.`
 
 Onaydan sonra: `Kararınız kaydedildi. Sipariş gönderilmedi.`
@@ -276,19 +278,76 @@ Satıra tıklanınca o günkü öneri, ağırlıklar ve dayandığı siparişler
 
 **Amaç:** Kullanıcı stoğunu tutar, azalan ürünü görür.
 
-1. Başlık: `Stok listesi`. Ana düğme: `Ürün ekle`.
+1. Başlık: `Stok listesi`. Ana düğme: `Excel'den yükle`, ikinci düğme: `Tek ürün ekle`.
 2. Tablo; stok ve en az miktar yerinde düzeltilebilir:
 
-| Ürün | Stok | En az | Durum |
-|---|---|---|---|
-| Dörtlü verem ilacı | 200 | 50 | Yeterli |
-| Artesunat 60 mg | 8 | 10 | Stok azaldı · `Talep oluştur` |
+| Ürün | Stok | En az | Hedef | Durum |
+|---|---|---|---|---|
+| Dörtlü verem ilacı | 200 | 50 | 1.000 | Yeterli |
+| Artesunat 60 mg | 8 | 10 | 100 | Stok azaldı · `Talep oluştur` |
 
 - Stok en az miktara eşitse veya altındaysa `Stok azaldı` yazar; azalan ürünler üstte durur.
 - `Talep oluştur`, Yeni talep ekranını bu ürünle açar. Kendiliğinden talep ya da sipariş oluşmaz.
 - Yeni talep ekranında stok bu listeden gelir. Ürün listede yoksa `Elinizde kaç kutu var?` diye sorulur.
 
-**Boş durum:** `Stok listeniz boş.` ve `Ürün ekle` düğmesi.
+- **Hedef:** İsteğe bağlı. Stok azalınca bu miktara tamamlanır: `hedef − stok`.
+
+**Excel'den yükleme:** Dosya seçilir, kaydetmeden önce satırlar gösterilir.
+
+1. `Boş şablonu indir` bağlantısı ve dosya alanı (`.xlsx`, `.csv`)
+2. Özet: `5 satır okundu, 4 satır hazır. 1 satır kaydedilmeyecek, nedeni yanında yazıyor.`
+3. Önizleme tablosu: `Satır`, `Ürün`, `Stok`, `En az`, `Hedef`, `Birim`, `Durum` (`Eklenecek`, `Listede var, güncellenecek` ya da hata)
+4. Bulunamayan üründe `Bu ürünü kayıtlarınızda bulamadık.` yazar ve satırın içinde ürün arama alanı açılır.
+5. Ana düğme: `4 ürünü kaydet`, yanında `Vazgeç`
+
+**Boş durum:** `Stok listeniz boş.`
+
+### Ekran 6: Alım listesi (uygulamanın ilk ekranı)
+
+**Amaç:** Kullanıcı hiçbir şey yazmadan bugün neye karar vermesi gerektiğini görür.
+
+1. Başlık: `Alım listesi`. Altında: `2 ürün için kararınız bekleniyor.`
+2. `Teslim ülkesi (gecikme riski için)` açılır listesi; bir kez seçilir.
+3. Her ürün ince çizgiyle ayrılmış bir bölümdür, kart değildir:
+
+> **Dörtlü verem ilacı**
+> Stok 200 kutu, en az miktar 250 kutu. Hedef stok 1.000 kutu.
+> 1.000 − 200 = 800 kutu satın alınmalı (537.600 tablet)
+> **Firma A'yı öneriyoruz.** Ortanca fiyatı en düşük: 672 tabletlik kutu başına 59,25 $. 18 siparişinin 9 tanesini zamanında teslim etmiş.
+> Gecikme riski: orta. Artıran: planlanan süre, tutar. Azaltan: ürün grubu, firma.
+> `Karşılaştırmayı ve dayandığı siparişleri incele`
+> `Firma A'yı onayla` · `Başka firma seç` · `Reddet`
+
+4. `Başka firma seç` ve `Reddet` satırın içinde kısa bir neden alanı açar. Altta: `Onay yalnızca kararınızı kaydeder, sipariş göndermez.`
+5. Karar verilen ürünler altta kapalı bir bölümde toplanır: `Karar verdiğiniz 1 ürün`.
+6. En altta `Geçmiş alımlarda dikkat çekenler`: ilk 3 ürün ve `Tümünü incele` bağlantısı.
+
+| Durum | Metin |
+|---|---|
+| Stok listesi boş | `Stok listeniz boş. Excel'den yükleyin, azalan ürünler burada önerisiyle çıksın.` |
+| Azalan ürün yok | `Bekleyen alım yok. 5 ürün izleniyor.` |
+| Hedef yazılmamış | `Hedef stok yazılmadığı için ne kadar alınacağını bilmiyoruz.` ve `Miktarı yaz ve karşılaştır` |
+| Tek firma | `Firma önermiyoruz.` ve `Karşılaştıracak başka firma yok.` |
+| Karardan sonra stok değişmiş | `13.12.2026 tarihli kararınız: Onaylandı (Firma A). Stok o günden sonra değişti.` |
+
+### Ekran 7: Geçmiş alımlar
+
+**Amaç:** Kullanıcı hangi alımlarda daha ucuz bir firma kayıtlı olduğunu görür ve kayda kadar inebilir.
+
+1. Başlık: `Geçmiş alımlar`. Öne çıkan cümle: `Karşılaştırılabilen 3.202 siparişin 815 tanesinde daha ucuz bir firma kayıtlıydı. Toplam fiyat farkı 54.217.930 $.`
+2. Yöntem, ikincil yazıyla: `14.12.2023 ve sonrasındaki 6.057 sipariş incelendi. Her sipariş, aynı ürünün önceki 180 gün içinde başka firmalardan alındığı fiyatla kıyaslandı.`
+3. Kaldırılmayacak uyarı: `Bu fark kesin bir kayıp değildir. Aciliyet, ruhsat, firmanın stoğu ve kutu boyu gibi nedenler kayıtlarda yazmaz.`
+4. Ürün tablosu; ilk 15 ürün, altında `45 ürünün tümünü göster`:
+
+| Ürün | Sipariş | Bu siparişlerin tutarı | Fiyat farkı |
+|---|---|---|---|
+| Dolutegravir + Lamivudin + Tenofovir, 50+300+300 mg | 281 | 256.030.269 $ | 40.394.714 $ (tutarın %16 kadarı) |
+| İzoniazid + Rifampisin, 75+150 mg | 59 | 17.255.633 $ | 3.127.262 $ (tutarın %18 kadarı) |
+| Dörtlü verem ilacı | 46 | 13.084.279 $ | 2.125.081 $ (tutarın %16 kadarı) |
+
+5. Ürüne tıklanınca alınan firma ve daha ucuz firma yan yana, teslim bilgileriyle gösterilir. Altında siparişler: kayıt no, tarih, ülke, miktar, ödenen, diğer firmanın fiyatı, fark.
+
+"Zarar", "tasarruf" ya da "kaybettiniz" denmez; bu rakam açılış sayfasına başarı gibi yazılmaz.
 
 ## 6. Örnek veri hakkında
 
@@ -296,30 +355,30 @@ Satıra tıklanınca o günkü öneri, ağırlıklar ve dayandığı siparişler
 
 ## 7. Teslim kontrolü
 
-- [ ] Açılış sayfası, demo girişi ve beş ekran arasındaki geçişler çalışıyor.
+- [ ] Açılış sayfası, demo girişi ve yedi ekran arasındaki geçişler çalışıyor.
 - [ ] Açılış sayfasında uydurma müşteri, logo, yorum ya da başarı oranı yok.
-- [ ] 2. ve 3. ekrandaki tüm özel durumlar görülebiliyor.
+- [ ] 2., 3. ve 6. ekrandaki tüm özel durumlar görülebiliyor.
 - [ ] Ağırlık ya da güncel fiyat değişince puan, sıra ve öneri metni birlikte yenileniyor.
 - [ ] Hiçbir yerde sipariş gönderen bir düğme yok.
 - [ ] Türkçe harfler, tarih ve sayı biçimleri doğru.
-- [ ] 390 px genişlikte sayfa yana kaymıyor; geniş tablolar kendi içinde kayıyor ya da satır düzenine geçiyor.
+- [ ] 1280 ve 1440 px genişlikte sayfa yana kaymıyor; geniş tablolar kendi içinde kayıyor.
 - [ ] Klavyeyle kullanılabiliyor, yazı ile zemin arasındaki fark okunmaya yetiyor.
 
 ## 8. Araca yapıştırılacak istemler
 
-Bu dosyayı ve `docs/ekran/talep_oneri_1440.png` görüntüsünü araca ekleyin, istemleri sırayla verin. Dosya eklenemiyorsa 1–4. bölümleri ve ilgili ekranın bölümünü yapıştırın.
+Bu dosyayı ve `docs/ekran/` içindeki `liste_1440.png`, `talep_oneri_1440.png`, `analiz_1440.png` görüntülerini araca ekleyin, istemleri sırayla verin. Dosya eklenemiyorsa 1–4. bölümleri ve ilgili ekranın bölümünü yapıştırın.
 
 **1. İstem**
 > Ekteki tasarım dosyasını oku. Önce yalnızca Ekran 0'ı (Açılış sayfası) 1440 px masaüstü için tasarla. Görünüm için birbirinden belirgin biçimde farklı 3 seçenek sun. Metinleri dosyadan aynen al; müşteri, logo, yorum ya da başarı oranı uydurma.
 
 **2. İstem** (beğendiğiniz seçeneği yazın)
-> … numaralı görünümle devam et. Aynı görünümle Ekran 0b'yi (Demoya giriş) ve Ekran 3'ü (Öneri) 1440 px masaüstü için tasarla. Metinleri ve örnek verileri dosyadan aynen al. Dosyada olmayan özellik ya da sayı ekleme.
+> … numaralı görünümle devam et. Aynı görünümle Ekran 0b'yi (Demoya giriş) ve Ekran 3'ü (Öneri) 1440 px masaüstü için tasarla. Ekran 6'yı (Alım listesi) da ekle. Metinleri ve örnek verileri dosyadan aynen al. Dosyada olmayan özellik ya da sayı ekleme.
 
 **3. İstem**
 > Bu ekranın görünümünü koruyarak Ekran 2'yi (Yeni talep) tasarla. Tablodaki özel durumların hepsini de göster.
 
 **4. İstem**
-> Aynı görünümle Ekran 1'i (Veriler), Ekran 4'ü (Geçmiş kararlar) ve Ekran 5'i (Stok) tasarla.
+> Aynı görünümle Ekran 1'i (Veriler), Ekran 4'ü (Geçmiş kararlar), Ekran 5'i (Stok) ve Ekran 7'yi (Geçmiş alımlar) tasarla.
 
 **5. İstem**
-> Açılış sayfasını, demo girişini ve beş ekranı birbirine bağla. Ağırlık kaydırıcılarını dosyadaki formülle çalıştır. 390 px telefon görünümünü ekle. Sonucu sade HTML, CSS ve JavaScript olarak ver, 7. bölümdeki listeyi tek tek kontrol et.
+> Açılış sayfasını, demo girişini ve yedi ekranı birbirine bağla. Ağırlık kaydırıcılarını dosyadaki formülle çalıştır. Sonucu sade HTML, CSS ve JavaScript olarak ver, 7. bölümdeki listeyi tek tek kontrol et.

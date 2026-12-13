@@ -1,25 +1,34 @@
-// Başlangıç: ürünleri alır, iki ekranı kurar, adresteki #stok ya da #talep bölümüne göre birini gösterir.
+// Başlangıç: ürünleri alır, ekranları kurar, adresteki bölüme (#stok gibi) göre birini gösterir.
+import { analizEkrani } from "./analiz.js";
+import { kararlarEkrani } from "./kararlar.js";
+import { listeEkrani } from "./liste.js";
 import { bul, iste, mesajGoster, sayi } from "./ortak.js";
 import { stokEkrani } from "./stok.js";
 import { talepEkrani } from "./talep.js";
+import { ulkeSecimiKur } from "./ulke.js";
 
 const hataYaz = (hata) => mesajGoster(bul("genel-hata"), hata.message);
 
 function kur({ urunler, siparis_sayisi, dil_hazir }) {
   bul("veri-bilgisi").textContent = `Global Fund verisi · ${sayi(siparis_sayisi)} sipariş`;
   const talep = talepEkrani(urunler, dil_hazir);
-  let acilacak = null; // stok ekranında "Talep oluştur" denen kayıt
-  const stok = stokEkrani(urunler, (kayit) => { acilacak = kayit; location.hash = "talep"; });
+  let acilacak = null; // başka ekranda "İncele" ya da "Talep oluştur" denen stok kaydı
+  const talebeGit = (kayit) => { acilacak = kayit; location.hash = "talep"; };
+  const stok = stokEkrani(urunler, talebeGit);
+  const liste = listeEkrani(talebeGit);
+  const yenileyen = { stok, liste, analiz: analizEkrani(), kararlar: kararlarEkrani() };
+  ulkeSecimiKur(() => { if (!bul("ekran-liste").hidden) liste.yenile().catch(hataYaz); }).catch(hataYaz);
 
   function ekraniGoster() {
-    const ekran = location.hash === "#stok" ? "stok" : "talep";
-    for (const ad of ["talep", "stok"]) bul(`ekran-${ad}`).hidden = ad !== ekran;
+    const adlar = [...Object.keys(yenileyen), "talep"];
+    const ekran = adlar.find((ad) => location.hash === `#${ad}`) || "liste";
+    for (const ad of adlar) bul(`ekran-${ad}`).hidden = ad !== ekran;
     document.querySelectorAll(".ust a").forEach((a) => {
       if (a.hash === `#${ekran}`) a.setAttribute("aria-current", "page");
       else a.removeAttribute("aria-current");
     });
     mesajGoster(bul("genel-hata"), "");
-    if (ekran === "stok") stok.yenile().catch(hataYaz);
+    if (yenileyen[ekran]) yenileyen[ekran].yenile().catch(hataYaz);
     else if (acilacak) { talep.urunleAc(acilacak); acilacak = null; }
     else talep.stokuYenile();
   }

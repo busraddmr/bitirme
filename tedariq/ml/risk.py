@@ -21,7 +21,7 @@ def _girdi_adi(sutun):
     return next(g for g in sorted(GIRDILER, key=len, reverse=True) if ad == g or ad.startswith(g + "_"))
 
 
-def _katkilar(model, X):
+def katkilar(model, X):
     donustur, son = model[0], model[-1]
     matris = donustur.transform(X)
     matris = matris.toarray() if hasattr(matris, "toarray") else matris
@@ -34,4 +34,4 @@ def nedenler(model, X_egitim, X):
 
     Lojistik modelde puan, katkıların toplamıdır; bu yüzden açıklama yaklaşık değil, tamdır.
     """
-    return _katkilar(model, X) - _katkilar(model, X_egitim).mean()
+    return katkilar(model, X) - katkilar(model, X_egitim).mean()

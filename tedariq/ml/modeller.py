@@ -45,10 +45,10 @@ class FirmaOrani(_Taban):
         return np.column_stack([1 - p, p])
 
 
-def lojistik(c):
+def lojistik(c, metin_girdileri=METIN_GIRDILERI):
     """c küçüldükçe model az görülen bilgilere daha temkinli yaklaşır."""
     sutunlar = make_column_transformer(
-        (OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=EN_AZ_TEKRAR), METIN_GIRDILERI),
+        (OneHotEncoder(handle_unknown="infrequent_if_exist", min_frequency=EN_AZ_TEKRAR), list(metin_girdileri)),
         (StandardScaler(), SAYI_GIRDILERI))
     return make_pipeline(sutunlar, LogisticRegression(alpha=1 / c, max_iter=3000))
 

@@ -11,14 +11,60 @@
   <header class="ust">
     <strong class="marka">TedarIQ</strong>
     <nav aria-label="Ekranlar">
+      <a href="#liste">Alım listesi</a>
       <a href="#talep">Yeni talep</a>
       <a href="#stok">Stok</a>
+      <a href="#analiz">Geçmiş alımlar</a>
+      <a href="#kararlar">Kararlar</a>
     </nav>
     <span id="veri-bilgisi" class="ikincil"></span>
   </header>
 
   <main>
     <p id="genel-hata" class="hata" role="alert" hidden></p>
+
+    <section id="ekran-liste" hidden>
+      <h1>Alım listesi</h1>
+      <p id="liste-ozeti" class="buyuk" role="status"></p>
+      <div id="liste-ulke" class="alan dar"><label for="l-ulke">Teslim ülkesi (gecikme riski için)</label><select id="l-ulke" data-ulke></select></div>
+      <div id="liste-satirlari"></div>
+      <details id="liste-kararli" hidden><summary></summary><ul></ul></details>
+      <section id="liste-analiz" hidden>
+        <h2>Geçmiş alımlarda dikkat çekenler</h2>
+        <p class="ikincil">Daha ucuz bir firma kayıtlıyken verilen siparişler. Geçmiş siparişlerinizden kendiliğinden hazırlanır.</p>
+        <div class="tablo-kabi" tabindex="0" role="region" aria-label="Dikkat çeken ürünler"><table id="liste-analiz-tablosu"></table></div>
+        <p><a href="#analiz">Tümünü incele</a></p>
+      </section>
+      <p class="ikincil son-not">TedarIQ sipariş göndermez. Kararı siz verirsiniz.</p>
+    </section>
+
+    <section id="ekran-analiz" hidden>
+      <h1>Geçmiş alımlar</h1>
+      <p id="analiz-ozeti" class="buyuk"></p>
+      <p id="analiz-yontemi" class="ikincil"></p>
+      <ul class="uyari" id="analiz-notlari">
+        <li>Bu fark kesin bir kayıp değildir. Aciliyet, ruhsat, firmanın stoğu ve kutu boyu gibi nedenler kayıtlarda yazmaz.</li>
+        <li>Ucuz firma teslimde daha yavaş olabilir. Ayrıntıda iki firmanın teslim bilgisi yan yana durur.</li>
+      </ul>
+      <div class="tablo-kabi" tabindex="0" role="region" aria-label="Ürünlere göre fiyat farkları"><table id="analiz-tablosu"></table></div>
+      <button type="button" class="baglanti" id="analiz-tumu" hidden></button>
+      <section id="analiz-ayrinti" hidden>
+        <h2 id="analiz-ayrinti-basligi" tabindex="-1"></h2>
+        <div id="analiz-bulgular"></div>
+      </section>
+    </section>
+
+    <section id="ekran-kararlar" hidden>
+      <h1>Geçmiş kararlar</h1>
+      <div class="alan dar"><label for="karar-durumu">Durum</label>
+        <select id="karar-durumu"><option value="">Tümü</option><option>Onaylandı</option><option>Başka firma seçildi</option><option>Reddedildi</option></select></div>
+      <p id="karar-bos" class="buyuk" hidden></p>
+      <div class="tablo-kabi" id="karar-kabi" tabindex="0" role="region" aria-label="Karar tablosu"><table id="karar-tablosu"></table></div>
+      <section id="karar-ayrinti" hidden>
+        <h2 id="karar-ayrinti-basligi" tabindex="-1"></h2>
+        <div id="karar-ayrinti-icerik"></div>
+      </section>
+    </section>
 
     <section id="ekran-talep" hidden>
       <h1>Neye ihtiyacınız var?</h1>
@@ -54,6 +100,10 @@
           <label for="son-tarih">En geç teslim (isteğe bağlı)</label>
           <input id="son-tarih" type="date">
         </div>
+        <div class="alan">
+          <label for="t-ulke">Teslim ülkesi (gecikme riski için)</label>
+          <select id="t-ulke" data-ulke></select>
+        </div>
         <p id="talep-hatasi" class="hata genis" role="alert" hidden></p>
         <div class="genis"><button class="ana">Tedarikçileri karşılaştır</button></div>
       </form>
@@ -72,6 +122,7 @@
             <h2>Karşılaştırma</h2>
             <p id="fiyat-notu" class="ikincil"></p>
             <div class="tablo-kabi" tabindex="0" role="region" aria-label="Firma karşılaştırma tablosu"><table id="firma-tablosu"></table></div>
+            <p id="risk-notu" class="ikincil"></p>
           </section>
 
           <section id="agirliklar">
@@ -91,7 +142,10 @@
             <div class="tablo-kabi" tabindex="0" role="region" aria-label="Dayanak siparişler"><table id="dayanak-tablosu"></table></div>
             <button type="button" class="baglanti" id="tumunu-goster"></button>
           </section>
-          <p class="ikincil son-not">TedarIQ sipariş göndermez. Kararı siz verirsiniz.</p>
+          <section>
+            <h2>Kararınız</h2>
+            <div id="karar-alani"></div>
+          </section>
         </div>
       </div>
     </section>
@@ -99,12 +153,32 @@
     <section id="ekran-stok" hidden>
       <div class="baslik-satiri">
         <h1>Stok listesi</h1>
-        <button type="button" class="ana" id="stok-ekle-ac">Ürün ekle</button>
+        <div class="dugmeler">
+          <button type="button" class="ana" id="stok-yukle-ac">Excel'den yükle</button>
+          <button type="button" class="ikinci" id="stok-ekle-ac">Tek ürün ekle</button>
+        </div>
       </div>
+      <section id="yukleme" hidden>
+        <h2>Stok dosyası yükleyin</h2>
+        <p>Dosyada <strong>Ürün kodu</strong> (ya da tam ürün adı) ve <strong>Stok</strong> sütunları olmalı. <strong>En az</strong>, <strong>Hedef</strong>, <strong>Birim</strong> ve <strong>Kutudaki adet</strong> de okunur.</p>
+        <p><a href="/api/stok/sablon" download>Boş şablonu indir</a> <span class="ikincil">Ürünler yazılıdır; yalnızca kendi ürünlerinizi doldurun.</span></p>
+        <label for="stok-dosyasi">Excel (.xlsx) ya da CSV dosyası</label>
+        <input id="stok-dosyasi" type="file" accept=".xlsx,.csv">
+        <p id="yukleme-hatasi" class="hata" role="alert" hidden></p>
+        <div id="yukleme-sonucu" hidden>
+          <p id="yukleme-ozeti" role="status"></p>
+          <div class="tablo-kabi" tabindex="0" role="region" aria-label="Dosyadan okunanlar"><table id="yukleme-tablosu"></table></div>
+        </div>
+        <div class="dugmeler">
+          <button type="button" class="ana" id="yukleme-kaydet" hidden></button>
+          <button type="button" class="ikinci" id="yukleme-vazgec">Vazgeç</button>
+        </div>
+      </section>
       <form id="stok-formu" novalidate hidden>
         <div class="alan genis" id="stok-urun"></div>
         <div class="alan"><label for="s-miktar">Stok</label><input id="s-miktar" inputmode="numeric" autocomplete="off"></div>
         <div class="alan"><label for="s-en-az">En az miktar</label><input id="s-en-az" inputmode="numeric" autocomplete="off"></div>
+        <div class="alan"><label for="s-hedef">Hedef stok (isteğe bağlı)</label><input id="s-hedef" inputmode="numeric" autocomplete="off" aria-describedby="s-hedef-not"><small id="s-hedef-not" class="ikincil">Azalınca bu miktara tamamlanır.</small></div>
         <div class="alan"><label for="s-birim">Birim</label><select id="s-birim"></select></div>
         <div class="alan" id="s-kutu-adedi-alani">
           <label for="s-kutu-adedi" id="s-kutu-adedi-etiketi">Kutuda kaç tablet var?</label>

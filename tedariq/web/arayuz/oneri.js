@@ -1,5 +1,7 @@
 // Öneri sonucunu çizer: hesap, öneri, karşılaştırma tabloları, dayanak siparişler. Hesap sunucudadır.
 import { agirlikAyari } from "./agirlik.js";
+import { kararAlani } from "./karar.js";
+import { riskHucresi } from "./risk.js";
 import { bul, dolar, iste, mesajGoster, oge, sayi, tabloyaYaz, tarih } from "./ortak.js";
 
 const GUN_MS = 86400000;
@@ -12,9 +14,12 @@ function teslimSonucu(s) {
 }
 
 export function oneriEkrani(agirlikDegisti) {
-  let cevap = null, secili = null;
+  let cevap = null, secili = null, istek = null;
   const agirlik = agirlikAyari(agirlikDegisti);
   const tumFirmalar = () => [...cevap.firmalar, ...cevap.az_kayit];
+
+  const riskVar = () => tumFirmalar().some((f) => f.risk);
+  const basliklar = () => [...FIRMA_BASLIKLARI, ...(riskVar() ? [["Gecikme riski"]] : [])];
 
   function firmaHucresi(f) {
     const tikla = () => { firmaSec(f.firma); bul("dayanak").scrollIntoView({ block: "nearest" }); };
@@ -34,6 +39,7 @@ export function oneriEkrani(agirlikDegisti) {
       hucre(dolar(f.fiyat), iyi("fiyat")), hucre(dolar(f.son_fiyat), iyi("son_fiyat"), tarih(f.son_tarih)),
       hucre(`${sayi(f.gun)} gün`, iyi("gun")),
       hucre(`%${sayi(f.oran * 100)}`, iyi("oran"), `${sayi(f.siparis_sayisi)} siparişten ${sayi(f.zamaninda)}`),
+      riskVar() ? riskHucresi(f.risk) : null,
       enIyi ? hucre(sayi(f.puan, 1), i === 0) : null);
   }
 
@@ -44,16 +50,16 @@ export function oneriEkrani(agirlikDegisti) {
     bul("karsilastirma").hidden = !firmalar.length;
     bul("agirliklar").hidden = firmalar.length < 2;
     bul("az-kayit").hidden = !az_kayit.length;
-    tabloyaYaz(bul("firma-tablosu"), [["Sıra", "sayi"], ...FIRMA_BASLIKLARI, ["Puan", "sayi"]], firmalar.map((f, i) => firmaSatiri(f, i, enIyi)));
-    tabloyaYaz(bul("az-tablosu"), FIRMA_BASLIKLARI, az_kayit.map((f, i) => firmaSatiri(f, i, null)));
+    tabloyaYaz(bul("firma-tablosu"), [["Sıra", "sayi"], ...basliklar(), ["Puan", "sayi"]], firmalar.map((f, i) => firmaSatiri(f, i, enIyi)));
+    tabloyaYaz(bul("az-tablosu"), basliklar(), az_kayit.map((f, i) => firmaSatiri(f, i, null)));
   }
 
   function dayanakCiz(baslik, siparisler) {
     const kutuUrun = cevap.urun.birim === "kutu"; // birim fiyat zaten kutu fiyatıdır, iki kez yazılmaz
-    const basliklar = [["Kayıt no"], ["Sipariş"], ["Miktar", "sayi"], ["Kutu"], ["Kutu fiyatı", "sayi"],
+    const sutunlar = [["Kayıt no"], ["Sipariş"], ["Miktar", "sayi"], ["Kutu"], ["Kutu fiyatı", "sayi"],
       ...(kutuUrun ? [] : [[`${cevap.fiyat_birimi} fiyatı`, "sayi"]]), ["Planlanan teslim"], ["Gerçekleşen teslim"], ["Sonuç"]];
     bul("dayanak-basligi").textContent = baslik;
-    tabloyaYaz(bul("dayanak-tablosu"), basliklar, siparisler.map((s) => oge("tr", {},
+    tabloyaYaz(bul("dayanak-tablosu"), sutunlar, siparisler.map((s) => oge("tr", {},
       oge("td", {}, String(s.kayit_no)), oge("td", {}, tarih(s.siparis)), oge("td", { class: "sayi" }, `${sayi(s.kutu_miktari)} kutu`),
       oge("td", {}, s.kutu), oge("td", { class: "sayi" }, dolar(s.kutu_fiyati)), kutuUrun ? null : oge("td", { class: "sayi" }, dolar(s.fiyat)),
       oge("td", {}, tarih(s.planlanan)), oge("td", {}, tarih(s.gerceklesen)), oge("td", {}, teslimSonucu(s)))));
@@ -93,14 +99,17 @@ export function oneriEkrani(agirlikDegisti) {
     bul("fiyat-notu").textContent = `Fiyatlar ${cevap.fiyat_birimi} başınadır. ${cevap.donem_baslangici ? `${tarih(cevap.donem_baslangici)} ve sonrasındaki siparişler kullanıldı.` : "Bütün kayıtlar kullanıldı."} Kalın yazılan değer, sütunun en iyisidir.`;
   }
 
-  function goster(yeni, yalnizAgirlik) {
+  function goster(yeni, yalnizAgirlik, yeniIstek) {
     cevap = yeni;
+    istek = yeniIstek;
     bul("sonuc").hidden = false;
     mesajGoster(bul("hesap-satiri"), yeni.alim_gerekli ? yeni.hesap.metin : "");
     mesajGoster(bul("stok-yeterli"), yeni.alim_gerekli ? "" : yeni.mesaj);
     bul("oneri-alani").hidden = !yeni.alim_gerekli;
     if (yeni.alim_gerekli) {
       oneriyiYaz();
+      mesajGoster(bul("risk-notu"), yeni.risk_notu);
+      kararAlani(bul("karar-alani"), istek, cevap);
       const adlar = tumFirmalar().map((f) => f.firma);
       // Ağırlık değişirken kullanıcının incelediği firma değişmesin.
       firmaSec(yalnizAgirlik && adlar.includes(secili) ? secili : adlar[0]);

@@ -21,6 +21,14 @@ Sipariş verisi depoda yoktur. [Global Fund Price & Quality Reporting](https://w
 
 Testler: `.venv\Scripts\python -m pytest` (veri yoksa gerçek veriyle yapılan testler atlanır)
 
+## Ekranlar
+
+- **Alım listesi:** stoğu azalan ürünler için hazır öneri; onay ya da ret kaydedilir.
+- **Yeni talep:** ihtiyaç hesabı, firma karşılaştırması, gecikme riski ve dayandığı siparişler.
+- **Stok:** Excel ya da CSV'den toplu yükleme, tek ürün ekleme.
+- **Geçmiş alımlar:** daha ucuz bir firma kayıtlıyken verilen siparişler.
+- **Kararlar:** verilen kararlar ve o günkü karşılaştırma.
+
 ## Klasörler
 
 | Klasör | İçindekiler |
@@ -28,7 +36,7 @@ Testler: `.venv\Scripts\python -m pytest` (veri yoksa gerçek veriyle yapılan t
 | `tedariq/veri` | Veri temizleme ve veritabanı |
 | `tedariq/karar` | İhtiyaç hesabı, karşılaştırma, açıklama, uyarılar |
 | `tedariq/web` | Sunucu ve ekranlar |
-| `tedariq/ml` | Gecikme riski deneyi (siteye henüz bağlı değil) |
+| `tedariq/ml` | Gecikme riski modeli ve deneyleri |
 | `testler` | Testler |
 | `docs/anlatim` | Her bölümün sade anlatımı |
 | `docs/ekip` | Görevler, ortak kurallar ve günlük |

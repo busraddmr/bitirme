@@ -2,6 +2,7 @@
 import { birimAlanlariniKur, bul, iste, mesajGoster, sayi, tamSayi } from "./ortak.js";
 import { cumleKutusu } from "./cumle.js";
 import { oneriEkrani } from "./oneri.js";
+import { ulkeKaydedildi } from "./ulke.js";
 import { urunSecici } from "./urun_secici.js";
 
 // Sunucunun "eksik" dediği bilgi → ekrandaki alan
@@ -71,10 +72,11 @@ export function talepEkrani(urunler, dilHazir) {
     sira += 1;
     const benim = sira;
     try {
+      await ulkeKaydedildi(); // yeni seçilen ülke kaydedilmeden risk hesaplanmasın
       const cevap = await iste("/api/oneri", "POST", istek);
       if (benim !== sira) return; // daha yeni bir istek var; geç gelen cevap onu ezmesin
       sonIstek = istek;
-      sonuc.goster(cevap, yalnizAgirlik);
+      sonuc.goster(cevap, yalnizAgirlik, istek);
     } catch (hata) {
       if (benim === sira) hataGoster(hata);
     }
@@ -102,12 +104,22 @@ export function talepEkrani(urunler, dilHazir) {
 
   return {
     // Stok ekranından gelince ürün seçili açılır; miktarı kullanıcı yazar.
-    urunleAc(kayit) {
+    // Hedef stok yazılmışsa miktar bellidir, sonuç hemen gösterilir.
+    async urunleAc(kayit) {
+      const ulke = bul("t-ulke").value;
       form.reset();
+      bul("t-ulke").value = ulke;
       hatayiTemizle();
       secici.sec(urunler.find((u) => u.kod === kayit.urun_kod));
+      bul("birim").value = kayit.birim;
       if (kayit.kutu_adedi) bul("kutu-adedi").value = kayit.kutu_adedi;
-      bul("miktar").focus();
+      if (!kayit.hedef) {
+        bul("miktar").focus();
+        return;
+      }
+      bul("miktar").value = sayi(kayit.hedef);
+      await stokuOku();
+      form.requestSubmit();
     },
     // Stok başka ekranda değişmiş olabilir; eski stokla hesaplanan sonuç gösterilmez.
     stokuYenile() { sonucuKapat(); stokuOku(); },

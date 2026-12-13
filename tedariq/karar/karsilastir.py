@@ -23,6 +23,10 @@ def teslim_gunu(siparis):
     return (date.fromisoformat(siparis["gerceklesen"]) - date.fromisoformat(siparis["siparis"])).days
 
 
+def planlanan_gun(siparis):
+    return (date.fromisoformat(siparis["planlanan"]) - date.fromisoformat(siparis["siparis"])).days
+
+
 def _firma_ozeti(firma, liste):
     son = max(liste, key=lambda s: (s["siparis"], s["kayit_no"]))
     zamaninda = sum(map(zamaninda_mi, liste))
@@ -30,6 +34,7 @@ def _firma_ozeti(firma, liste):
         "firma": firma, "siparis_sayisi": len(liste), "zamaninda": zamaninda, "oran": zamaninda / len(liste),
         # Ortanca, tek bir aşırı pahalı ya da geç siparişten etkilenmez.
         "fiyat": median(s["fiyat"] for s in liste), "gun": median(map(teslim_gunu, liste)),
+        "plan_gun": median(map(planlanan_gun, liste)),   # gecikme riski modeli kullanır, puana girmez
         "son_fiyat": son["fiyat"], "son_tarih": son["siparis"],
         "kutu_boylari": sorted({s["adet"] for s in liste}),
     }

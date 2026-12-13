@@ -35,7 +35,7 @@ def test_stok_yaz_guncelle_sil(tmp_path):
     assert depo.stok_listesi(yol) == []
     depo.stok_yaz("k1", 200, 50, "kutu", 672, yol)
     depo.stok_yaz("k1", 10, 50, "tablet", None, yol)
-    beklenen = {"urun_kod": "k1", "miktar": 10, "en_az": 50, "birim": "tablet", "kutu_adedi": None}
+    beklenen = {"urun_kod": "k1", "miktar": 10, "en_az": 50, "birim": "tablet", "kutu_adedi": None, "hedef": None}
     assert depo.stok_listesi(yol) == [beklenen]
     assert depo.stok_getir("k1", yol) == beklenen
     assert depo.stok_sil("k1", yol) is True

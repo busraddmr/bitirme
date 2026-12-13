@@ -40,6 +40,9 @@ export function tabloyaYaz(tablo, basliklar, satirlar) {
   tablo.replaceChildren(oge("thead", {}, baslik), oge("tbody", {}, ...satirlar));
 }
 
+// Tablo hücresi: sayılar sağa yaslanır, ek bilgi altında küçük yazılır.
+export const sayiHucresi = (yazi, ek) => oge("td", { class: "sayi" }, yazi, ek ? oge("small", {}, ek) : null);
+
 export function mesajGoster(kutu, yazi) {
   kutu.textContent = yazi || "";
   kutu.hidden = !yazi;

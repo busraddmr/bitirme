@@ -1,4 +1,4 @@
-"""SQLite okuma ve yazma. Projedeki bütün SQL yalnızca bu dosyadadır.
+"""Sipariş ve stok için SQLite okuma ve yazma. Karar kayıtlarının SQL'i kararlar.py dosyasındadır.
 
 Siparişler yeniden üretilebilir (tedariq.db). Kullanıcının stoğu ayrı dosyadadır (kullanici.db);
 veri yeniden hazırlanınca silinmez.
@@ -27,7 +27,8 @@ SEMA = """
 """
 STOK_SEMASI = """CREATE TABLE IF NOT EXISTS stok (urun_kod TEXT PRIMARY KEY,
     miktar INTEGER NOT NULL CHECK (miktar >= 0), en_az INTEGER NOT NULL CHECK (en_az >= 0),
-    birim TEXT NOT NULL, kutu_adedi INTEGER)"""
+    birim TEXT NOT NULL, kutu_adedi INTEGER, hedef INTEGER)"""
+STOK_ALANLARI = ("urun_kod", "miktar", "en_az", "birim", "kutu_adedi", "hedef")
 
 
 class VeriHazirDegil(Exception):
@@ -71,6 +72,10 @@ def tum_siparisler(yol=SIPARIS_DB):
         JOIN urun u ON u.kod = s.urun_kod ORDER BY s.kayit_no""")
 
 
+def ulkeler(yol=SIPARIS_DB):
+    return [s["ulke"] for s in _siparis_sorgu(yol, "SELECT DISTINCT ulke FROM siparis WHERE ulke <> '' ORDER BY ulke")]
+
+
 def siparis_sayisi(yol=SIPARIS_DB):
     return _siparis_sorgu(yol, "SELECT COUNT(*) AS n FROM siparis")[0]["n"]
 
@@ -79,6 +84,9 @@ def _stok_baglan(yol):
     bag = sqlite3.connect(yol)
     bag.row_factory = sqlite3.Row
     bag.execute(STOK_SEMASI)
+    # İlk sürümde hedef sütunu yoktu; kullanıcının eski stok listesi silinmeden tamamlanır.
+    if "hedef" not in {s["name"] for s in bag.execute("PRAGMA table_info(stok)")}:
+        bag.execute("ALTER TABLE stok ADD COLUMN hedef INTEGER")
     return bag
 
 
@@ -91,11 +99,17 @@ def stok_getir(urun_kod, yol=KULLANICI_DB):
     return next((s for s in stok_listesi(yol) if s["urun_kod"] == urun_kod), None)
 
 
-def stok_yaz(urun_kod, miktar, en_az, birim, kutu_adedi=None, yol=KULLANICI_DB):
-    """Ürün listede yoksa ekler, varsa günceller. Miktar kullanıcının yazdığı birimle saklanır."""
+def stoklari_yaz(kayitlar, yol=KULLANICI_DB):
+    """Hepsini tek işlemde yazar: biri yazılamazsa hiçbiri yazılmaz. Listede olan ürün güncellenir."""
     with closing(_stok_baglan(yol)) as bag:
-        bag.execute("INSERT OR REPLACE INTO stok VALUES (?,?,?,?,?)", (urun_kod, miktar, en_az, birim, kutu_adedi))
+        bag.executemany(f"INSERT OR REPLACE INTO stok ({', '.join(STOK_ALANLARI)}) "
+                        f"VALUES ({', '.join(':' + a for a in STOK_ALANLARI)})", kayitlar)
         bag.commit()
+
+
+def stok_yaz(urun_kod, miktar, en_az, birim, kutu_adedi=None, yol=KULLANICI_DB, hedef=None):
+    """Ürün listede yoksa ekler, varsa günceller. Miktar kullanıcının yazdığı birimle saklanır."""
+    stoklari_yaz([dict(zip(STOK_ALANLARI, (urun_kod, miktar, en_az, birim, kutu_adedi, hedef)))], yol)
 
 
 def stok_sil(urun_kod, yol=KULLANICI_DB):

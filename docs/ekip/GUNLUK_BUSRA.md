@@ -59,3 +59,14 @@
 - Test: 104 geçti. Öneri ekranı Chrome'da yeniden denendi.
 - `SITE_TASARIM.md` içine açılış sayfası ve demo girişi eklendi; örnek sayılar son 3 yıla göre yenilendi.
 - **KARAR GEREKİYOR:** Açılış sayfası ve demo girişi raporda yok. Ravza onaylamalı, danışmana bilgi verilmeli.
+
+## Proje büyütme (13.12.2026) – bitti
+- Büşra projeyi fazla basit buldu ve dört ekleme istedi: Excel'den stok yükleme, hazır alım listesi, geçmiş alım analizi, gecikme riskinin siteye bağlanması. Onay ve ret kaydı da eklendi.
+- Site artık Alım listesi ile açılıyor. Anlatım: `docs/anlatim/06_yeni_ekranlar.md`.
+- Test: 157 geçti. Bütün ekranlar Chrome'da geçici stok dosyasıyla denendi, görüntüler `docs/ekran/` içinde.
+- Yeni paket: `openpyxl`. Excel dosyası okumak ve şablon üretmek için gerekli. `ORTAK.md` listesinde yok; Ravza da kurmalı (`pip install -r requirements.txt`).
+- `web` artık `ml` parçasını da çağırıyor. `ORTAK.md` bölüm 1'deki bağımlılık yönüne eklenmeli. Ravza'nın dosyaları ve `modeller.py` değişmedi.
+- **KARAR GEREKİYOR (Ravza):** Dört ekleme ve karar ekranı.
+- **KARAR GEREKİYOR (danışmana bilgi):** Geçmiş alım analizi ve Excel'den stok yükleme raporda yok.
+- **KARAR GEREKİYOR:** Geçmiş alım kuralları (180 gün, %10, 3 kat) ve risk için 1.000 sipariş sınırı geçicidir.
+- Ekranda gerçek firma adları görünüyor. Açılış sayfasındaki "Firma adları değiştirildi" cümlesi için ya adlar gizlenmeli ya cümle değişmeli.

@@ -20,6 +20,11 @@ class StokIstegi(BaseModel):
     en_az: int = Field(ge=0, le=EN_COK)
     birim: str
     kutu_adedi: int | None = Field(default=None, gt=0, le=EN_COK)
+    hedef: int | None = Field(default=None, gt=0, le=EN_COK)   # azalınca tamamlanacak miktar; isteğe bağlı
+
+
+class TopluStokIstegi(BaseModel):
+    satirlar: list[StokIstegi] = Field(min_length=1, max_length=5000)
 
 
 class Agirlik(BaseModel):
@@ -37,6 +42,16 @@ class OneriIstegi(BaseModel):
     stok: int | None = Field(default=None, ge=0, le=EN_COK)   # talebin birimiyle; boşsa stok listesine bakılır
     son_tarih: date | None = None
     agirlik: Agirlik | None = None
+
+
+class KararIstegi(OneriIstegi):
+    """Talebin kendisi ve karar. Öneri tarayıcıdan alınmaz, sunucuda yeniden hesaplanır."""
+    secilen: str | None = None   # None: reddedildi
+    neden: str = Field(default="", max_length=300)
+
+
+class AyarIstegi(BaseModel):
+    ulke: str | None = None
 
 
 class CumleIstegi(BaseModel):
