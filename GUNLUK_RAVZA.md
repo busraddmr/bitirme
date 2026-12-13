@@ -138,3 +138,7 @@
 - Test: `pytest` → 146 geçti, 0 başarısız.
 - Kontrol (ölçüm değil): iki Claude setinde bilgi çıkarma 27/27; 2. sette sözlük doğru ürün 7/9 (en yüksek olası), yanlış "bulundu" 0.
 - Geçerli ölçüm için hâlâ ekip talepleri gerekiyor (`talepler_ekip.csv`).
+
+## 14.12.2026: boş talep dosyaları silindi
+- Ravza'nın isteğiyle silindi: `testler/dil/talepler_ekip.csv` (cümlesiz doldurma dosyası) ve `talepler_ekip_SABLON.csv` (yalnızca başlık). Git geçmişinden geri getirilebilir.
+- Ekip talepleri yazılınca dosya aynı adla (`testler/dil/talepler_ekip.csv`) oluşturulur; `python -m tedariq.dil.olc` onu okur. Sütunlar: id, metin, urun_kodu, miktar, birim, son_tarih, beklenen_durum, not.
