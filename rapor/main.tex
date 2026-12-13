@@ -5,10 +5,15 @@
 % "% EKİP:" ile başlayan yorumlar ekibin karar vermesi gereken yerlerdir.
 
 \documentclass[12pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifTUTeX
+  \usepackage{fontspec}   % XeLaTeX / LuaLaTeX: Türkçe harfler için Unicode yazı tipi
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
 \usepackage[turkish]{babel}
-\usepackage{lmodern}
 \usepackage[a4paper,left=3cm,right=2.5cm,top=3cm,bottom=2.5cm]{geometry}
 \usepackage{setspace}
 \usepackage{amsmath,amssymb}
@@ -41,6 +46,7 @@
 % ======================================================================
 % KAPAK
 % ======================================================================
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \centering
 {\large\bfseries T.C.\\ İSTANBUL SABAHATTİN ZAİM ÜNİVERSİTESİ\\ MÜHENDİSLİK VE DOĞA BİLİMLERİ FAKÜLTESİ\par}
@@ -63,6 +69,7 @@
 \vspace{1.5cm}
 {\large\bfseries Bitirme Çalışması I Final Raporu, 2026\\ İSTANBUL\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 % ======================================================================
 % ÖN SAYFALAR
@@ -284,10 +291,11 @@ Tablo~\ref{tab:karsilastirma}, incelenen çalışmaları projenin adımlarına g
 \centering
 \caption{İncelenen çalışmaların proje adımlarına göre karşılaştırılması (\checkmark: ele alınmış, --: ele alınmamış, ?: kamuya açık bilgiden anlaşılamıyor)}
 \label{tab:karsilastirma}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\textwidth}{@{}Ycccccc@{}}
 \toprule
-Çalışma & Bilgi çıkarma & Eşleştirme & Tedarikçi sıralama & Gecikme & Kayıt gösterme & ``Bulamadım'' \\
+Çalışma & \shortstack{Bilgi\\çıkarma} & \shortstack{Eşleş-\\tirme} & \shortstack{Tedarikçi\\sıralama} & Gecikme & \shortstack{Kayıt\\gösterme} & \shortstack{``Bula-\\madım''} \\
 \midrule
 \cite{lampert2010,xu2024,lima2025} & \checkmark & -- & -- & -- & -- & -- \\
 \cite{peeters2024,li2020,peeters2025} & -- & \checkmark & -- & -- & -- & -- \\
