@@ -6,7 +6,7 @@ from datetime import date
 
 import pytest
 
-from tedariq.dil.cikar_kural import cikar
+from tedariq.dil.cikar_kural import BIRDEN_FAZLA_URUN, cikar
 
 BUGUN = date(2026, 12, 13)  # pazar; görev dosyasındaki sabit "bugün"
 CARSAMBA = date(2026, 12, 16)
@@ -242,3 +242,29 @@ def test_rakamli_kisaltma_bolunmez():
     t = cikar("300 kutu lamivudin 3TC 150 mg", BUGUN)
     assert t.urun_metni == "lamivudin 3tc 150 mg"
     assert t.miktar == 300
+
+
+# --- İlk deneme ölçümünde bulunan hatalar (14.12.2026) ------------------------
+
+def test_kesme_isaretli_ek_urun_metnine_karismaz():
+    t = cikar("Rifampisin 300 mg'lık kapsülden 40 kutu", BUGUN)
+    assert t.urun_metni == "rifampisin 300 mg kapsülden"
+    assert cikar("3TC'den 50 kutu", BUGUN).urun_metni == "3tc"
+
+
+def test_virgulden_sonraki_fiil_ikinci_urun_sayilmaz():
+    t = cikar("Pirazinamid 500 mg 300 kutu, yılbaşından önce gelsin", BUGUN)
+    # "yılbaşından" listede olmayan bir kelime; ürün metninde kalır, eşleştirmede yok sayılır.
+    assert t.urun_metni.startswith("pirazinamid 500 mg")
+    assert t.miktar == 300
+    assert BIRDEN_FAZLA_URUN not in t.uyarilar
+
+
+def test_sayisiz_stok_kelimesi_urun_metnine_karismaz():
+    t = cikar("Rifabutin 150 mg 70 kutu, ay sonuna kadar elimizde olsun", BUGUN)
+    assert t.urun_metni == "rifabutin 150 mg"
+
+
+def test_ve_ile_ayrilan_iki_urun_hala_yakalanir():
+    t = cikar("klofazimin ile linezolid lazım", BUGUN)
+    assert BIRDEN_FAZLA_URUN in t.uyarilar

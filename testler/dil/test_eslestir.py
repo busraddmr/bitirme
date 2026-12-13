@@ -159,3 +159,23 @@ def test_uc_yontem_ayni_arayuz(yontem):
     assert e.eslestir("isoniazid 300 mg").secilen.kod == "140a2e170a"
     assert e.eslestir("nitril eldiven").durum == "bulunamadi"
     assert len(e.eslestir("ethambutol").adaylar) <= 3
+
+
+# --- İlk deneme ölçümünde bulunan hatalar (14.12.2026) ------------------------
+
+def test_katalogda_karsiligi_olmayan_kelime_puani_dusurmez():
+    e = SOZLUK.eslestir("klofazimin 100 mg kapsül gönderelim")
+    assert e.durum == "bulundu"
+    assert e.secilen.ad == "Clofazimine" and e.secilen.birim == "kapsül"
+    assert "gonderelim" in e.gerekce  # ürün adı sayılmayan kelime gerekçede gösterilir
+
+
+def test_kesme_isaretli_ek_eslestirmeyi_bozmaz():
+    e = SOZLUK.eslestir("bedakilin 20 mg'lık")
+    assert e.durum == "bulundu" and e.secilen.ad == "Bedaquiline"
+
+
+def test_baska_ilaca_benzeyen_fazla_kelime_hala_sayilir():
+    # Kural 2 korunmalı: "rifampisin" katalogda var; yalnız Isoniazid kesin verilmez.
+    e = SOZLUK.eslestir("izoniazid rifampisin 300 mg")
+    assert not (e.durum == "bulundu" and e.secilen.ad == "Isoniazid")

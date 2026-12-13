@@ -25,6 +25,7 @@ def normallestir(metin: str) -> str:
     '+' ve '/' korunur: birleşik ilaç dozlarını (75/150 mg) ayırırlar.
     """
     metin = kucuk_harf(metin).translate(TURKCE_HARFLER)
+    metin = re.sub(r"([a-z])['’][a-z]+", r"\1", metin)            # "mg'dan" -> "mg": ek atılır
     metin = re.sub(r"(\d),(\d)", r"\1.\2", metin)                 # ondalık virgül -> nokta
     metin = re.sub(r"(\d)\s*(mg|mcg|ml|g)\b", r"\1 \2", metin)   # 300mg -> 300 mg
     metin = re.sub(r"(?<!\d)\.|\.(?!\d)", " ", metin)            # yalnız sayı içindeki nokta kalır

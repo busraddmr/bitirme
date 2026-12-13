@@ -116,3 +116,12 @@
   2. Dolgu listesinde olmayan fiiller ("edelim", "gelmeli", "olsun") ürün adına giriyor; min-kapsam puanını yarıya indiriyor.
   3. Virgülden sonra kalan fiil "ikinci ürün" sanılıyor → ürün ve miktar boşaltılıyor.
 - **KARAR GEREKİYOR:** Bu üç hata düzeltilsin mi? Önerilen yol: düzelt, sonra ekibin yazacağı YENİ taleplerle ölç (aynı 10 taleple yeniden ölçmek geçersiz olur).
+
+## 14.12.2026 sabah: üç hata düzeltildi
+- (1) Kesme işaretli ek ("mg'dan", "3TC'den") bilgi çıkarmada ve eşleştirmede atılıyor; sayıdan sonraki ek ("672'lik") korunuyor.
+- (2) Eşleştirmede katalogdaki hiçbir ada benzemeyen kelime (benzerlik < kabul eşiği) ürün adı sayılmıyor, gerekçede listeleniyor. Başka ilaca benzeyen kelime hâlâ sayılıyor (kural 2 testi geçiyor). Yeni eşik eklenmedi; mevcut kabul eşiği kullanıldı.
+- (3) Virgül ürün ayırıcı değil (yalnızca "ve"/"ile"). Sık talep fiilleri ve sayısız stok kelimeleri ("elimizde") ürün metninden atılıyor.
+- Ek düzeltme (test sırasında çıktı): miktara bağlı olmayan "tablet/kapsül/flakon" kelimesi artık silinmiyor; biçim bilgisi olarak ürün metninde kalıyor.
+- Test: `pytest` → 138 geçti, 0 başarısız (5 yeni test önce başarısız oldu, sonra geçti).
+- Aynı 10 Claude talebiyle kontrol (ÖLÇÜM DEĞİL): sözlük doğru ürün 6/9, ilk 3 adayda 9/9, yanlış "bulundu" 0; bilgi çıkarma 27/27.
+- **Sırada:** ekip 10 YENİ talep yazar (`testler/dil/talepler_ekip.csv`), ölçüm onlarla yapılır. Sonra dosyalar Büşra'ya verilir; GitHub'a gönderimi ekip onayıyla Büşra yapar.

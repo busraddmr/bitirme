@@ -53,3 +53,9 @@ Bilgi çıkarma (kural): miktar ve birim precision %100, recall %78; son tarih 9
 3. **Yanlış "birden fazla ürün":** Virgülden sonra fiil kalınca ("…, 2 hafta içinde gelmeli") ikinci ürün sanılıyor; ürün ve miktar boşaltılıyor (1, 2. talepler).
 
 Bunlar kurallardaki genel eksikliklerdir; eşik ayarıyla ilgili değildir. Düzeltmeler bu 10 talebe bakılarak yapılırsa, aynı taleplerle yeniden ölçmek geçersiz olur; düzeltmeden sonraki ölçüm ekibin yazacağı yeni taleplerle yapılmalıdır.
+
+### Düzeltme (14.12.2026)
+
+Üç hata düzeltildi: kesme işaretli ek atılıyor; virgül artık ürün ayırıcı değil; katalogdaki hiçbir ada benzemeyen kelime ürün adı sayılmıyor (gerekçede gösteriliyor). Ayrıca miktara bağlı olmayan "tablet/kapsül" kelimesi artık biçim bilgisi olarak ürün metninde kalıyor.
+
+Aynı 10 talep yalnızca hataların giderildiğini görmek için yeniden çalıştırıldı (sözlük: doğru ürün 6/9, ilk 3 adayda 9/9, yanlış "bulundu" 0). **Bu sayılar ölçüm değildir:** düzeltmeler bu taleplere bakılarak yapıldı. Geçerli ölçüm, ekibin yazacağı yeni taleplerle (`talepler_ekip.csv`) yapılacaktır.

@@ -23,6 +23,9 @@ BIRIM_KOKLERI = {
 }
 DOZ_BIRIMLERI = {"mg", "mcg", "µg", "g", "gr", "ml", "iu", "miligram", "gram", "mililitre", "%"}
 DOZ_BAGLACLARI = {"+", "/"}  # 75/150 mg, 300+300 mg: birleşik ilaç dozu
+# Miktara bağlı olmayan birim kelimesi: paket birimleri atılır; tablet, kapsül, flakon
+# biçim bilgisidir ("kapsülden 40 kutu"), eşleştirme için ürün metninde kalır.
+PAKET_BIRIMLERI = {"kutu", "adet", "paket", "koli", "şişe"}
 LIK_EKLERI = {"lik", "lık", "luk", "lük", "li", "lı", "lu", "lü"}
 KUTU_ICI_ON_KELIMELERI = {"kutuda", "kutusunda", "kutularda", "kutusu"}
 ADET_KELIMELERI = {"tablet", "kapsül", "kapsul", "adet", "tane"}
@@ -37,7 +40,17 @@ BOLUM_SINIRLARI = {",", ";", ".", "!", "?", "ama", "fakat", "ancak"}
 
 BELIRSIZ_MIKTAR = {"birkaç", "birkac", "biraz", "birazcık", "bolca", "yeterince", "epey",
                    "epeyce", "miktar"}
-AYIRICILAR = {"ve", "ile", ","}  # iki ürünü ayıran kelimeler
+# İki ürünü ayıran kelimeler. Virgül ayırıcı DEĞİLDİR: virgülden sonra çoğu zaman tarih veya
+# fiil gelir ("..., 2 hafta içinde gelmeli"); ilk ölçümde ikinci ürün sanılıyordu.
+AYIRICILAR = {"ve", "ile"}
+# Talep cümlelerinde sık geçen fiiller; ürün adı değildir. Liste tam olamaz: listede olmayan
+# kelimeler eşleştirmede, katalogda karşılığı yoksa ayrıca yok sayılır (eslestir.py).
+TALEP_FIILLERI = {
+    "gelsin", "gelmeli", "gelmesi", "gelmesini", "olsun", "olmalı", "olması", "edelim", "edin",
+    "edilsin", "edilmeli", "verelim", "verin", "verilsin", "alalım", "alın", "alınacak",
+    "gönderin", "gönderilsin", "gönderelim", "sağlansın", "sağlayın", "ulaşsın", "ulaşmalı",
+    "bekliyoruz", "gerekmekte", "gerekecek", "istenmektedir", "lazımdı", "isteriz", "rica",
+}
 DOLGU_KELIMELERI = TALEP_KELIMELERI | {
     "gerekmektedir", "istenir", "istiyor", "rica", "ediyoruz", "ederiz", "ediyorum",
     "ihtiyaç", "ihtiyacı", "ihtiyacımız", "ihtiyacimiz", "sipariş", "siparişi", "siparis",
@@ -46,7 +59,7 @@ DOLGU_KELIMELERI = TALEP_KELIMELERI | {
     "kadar", "bize", "bizim", "toplam", "daha", "olarak", "an", "önce", "en", "geç",
     "son", "tarih", "tarihi", "teslim", "teslimat", "mı", "mi", "olsun", "lazımdır",
     "bir", "şu", "bu", "da", "de", "ki", "yok",
-} | STOK_FIILLERI | STOK_KELIMELERI | BELIRSIZ_MIKTAR
+} | STOK_FIILLERI | STOK_KELIMELERI | BELIRSIZ_MIKTAR | TALEP_FIILLERI
 
 
 @dataclass
@@ -63,6 +76,9 @@ class SayiIfadesi:
 def _kelimelere_ayir(metin: str) -> list[str]:
     # Bitişik yazılanlar ayrılır: "300mg" -> "300 mg", "672'lik" / "672lik" -> "672 lik".
     metin = re.sub(r"(\d)['’]", r"\1 ", metin)
+    # Kelimeden sonraki kesme işaretli ek atılır: "mg'dan" -> "mg", "3tc'den" -> "3tc".
+    # Sayıdan sonraki ek ("672'lik") yukarıda ayrıldı; kutu içi adeti gösterir, korunur.
+    metin = re.sub(r"([^\W\d_])['’][^\W\d_]+", r"\1", metin)
     metin = re.sub(r"(\d)(mg|mcg|ml|gr|g|iu|lik|lık|luk|lük|li|lı|lu|lü)\b", r"\1 \2", metin)
     # "3tc" gibi rakamla başlayan kısaltmalar tek kelime kalır.
     return re.findall(r"\d+[^\W\d_]+\w*|\d+(?:[.,]\d+)*|[^\W\d_]+|[^\w\s]", metin)
@@ -147,7 +163,8 @@ def _urun_parcalari(kelimeler: list[str], kullanilan: set[int]) -> list[str]:
         if kelime in AYIRICILAR:
             parcalar.append(simdiki)
             simdiki = []
-        elif kelime in DOLGU_KELIMELERI or _birim(kelime) or kelime in LIK_EKLERI:
+        elif (kelime in DOLGU_KELIMELERI or _birim(kelime) in PAKET_BIRIMLERI
+              or kelime in LIK_EKLERI or STOK_KELIMESI.match(kelime) or kelime == ","):
             continue
         elif kelime.isalnum() or kelime in DOZ_BAGLACLARI or kelime == "%" or rakam_mi(kelime):
             simdiki.append(kelime)

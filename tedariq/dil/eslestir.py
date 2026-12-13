@@ -8,7 +8,7 @@ Karar sırası (GOREV_RAVZA.md, Aşama 2):
 5. Aynı ilaç ve dozda tablet kaydı varken kutu kaydı yalnızca o kutu yazılınca aday olur.
 6. Tek ve güçlü aday varsa bulundu.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -105,11 +105,35 @@ class Eslestirici:
 
     # --- Ana karar ------------------------------------------------------------
 
+    def _ad_kelimelerini_ayir(self, sorgu: Sorgu) -> tuple[Sorgu, list[str], str]:
+        """Katalogdaki hiçbir ada benzemeyen kelime ("edelim", "gelmeli") ürün adı sayılmaz.
+
+        Neden: puan en düşük kapsama göre hesaplanır; listede olmayan tek bir fiil puanı
+        yarıya indiriyordu (ilk ölçüm, 14.12.2026). Başka bir ilaca benzeyen kelime ise
+        sayılmaya devam eder; böylece "izoniazid rifampisin" yazana yalnız Isoniazid verilmez.
+        Döndürür: (ürün kelimeleriyle sorgu, yok sayılanlar, en yakın katalog kelimesi açıklaması).
+        """
+        matris = self.yontem.benzerlik(sorgu.ad_kelimeleri)
+        en_iyiler = matris.max(axis=1)
+        sayilan = [k for k, b in zip(sorgu.ad_kelimeleri, en_iyiler) if b >= self.esik]
+        yok_sayilan = [k for k, b in zip(sorgu.ad_kelimeleri, en_iyiler) if b < self.esik]
+        en_yakin = self.kelimeler[int(matris.max(axis=0).argmax())]
+        aciklama = f"en yakın: {en_yakin}, benzerlik {_sayi(float(en_iyiler.max()))}"
+        return replace(sorgu, ad_kelimeleri=sayilan), yok_sayilan, aciklama
+
     def eslestir(self, urun_metni: str | None, kutu_ici_adet: int | None = None) -> Eslesme:
         sorgu = sorguyu_coz(self.yontem.on_isle(normallestir(urun_metni or "")))
         if not sorgu.ad_kelimeleri:
             return self._bulunamadi("Ürün adı anlaşılamadı.")
+        sorgu, yok_sayilan, en_yakin = self._ad_kelimelerini_ayir(sorgu)
+        if not sorgu.ad_kelimeleri:
+            return self._bulunamadi(f"Katalogda benzer ürün bulunamadı ({en_yakin}).")
+        eslesme = self._karar_ver(sorgu, kutu_ici_adet)
+        if yok_sayilan:
+            eslesme.gerekce += f" Ürün adı sayılmayan kelimeler: {', '.join(yok_sayilan)}."
+        return eslesme
 
+    def _karar_ver(self, sorgu: Sorgu, kutu_ici_adet: int | None) -> Eslesme:
         puanlar = self._puanla(sorgu)
         en_iyi = max(puanlar, key=lambda p: p.puan)
 

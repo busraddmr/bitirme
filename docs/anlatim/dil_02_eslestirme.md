@@ -11,6 +11,8 @@ Dosyalar: `normallestir.py` (küçük harf, Türkçe harfleri ASCII'ye katlama, 
 4. Yazılan doz yoksa en yakını seçilmez; `bulunamadi` ve mevcut dozlar gerekçede yazılır.
 5. Fiyatı şüpheli olduğu için ayrı tutulan kutu kaydı, yalnızca o kutu yazılınca aday olur.
 
+**Ürün adı sayılmayan kelimeler (14.12.2026):** Katalogdaki hiçbir ada benzemeyen kelime ("edelim", "gelmeli") ürün adı sayılmaz ve puanı düşürmez; gerekçede "Ürün adı sayılmayan kelimeler" diye gösterilir. Başka bir ilaca benzeyen kelime sayılmaya devam eder.
+
 **Üç yöntem** yalnızca kelime-kelime benzerliğini değiştirir, kararlar aynıdır: (a) harf düzeyinde düzenleme benzerliği, (b) 2–4 harflik parçalarla TF-IDF, (c) sözlük + (b). (c)'de sözlüğe tam uymayan kelime sözlüğün Türkçe yazımlarıyla da karşılaştırılır; "izoniasit" böylece "izoniazid"e yaklaşır.
 
 **Eşikler nasıl seçildi?** Ekip test talepleri kullanılmadan: 47 sözlük çifti, katalogda olmayan 22 kelime (parasetamol, eldiven...) ve 8 yazım hatası ölçüldü (`python -m tedariq.dil.esik_olc`). Kabul eşiği ilgisiz kelimelerin en yüksek puanının üstüne kondu: kelime 0,70; TF-IDF 0,45; sözlük 0,55. "Bulundu" için daha yüksek bir güçlü eşik var.
