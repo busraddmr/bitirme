@@ -1,6 +1,9 @@
 """Elle doğrulanmış gerçek örnek: dörtlü verem ilacı, yalnızca 2019 ve sonrası."""
+from datetime import date
+
 import pytest
 
+from tedariq.karar.donem import donem_sec
 from tedariq.karar.karsilastir import karsilastir
 from tedariq.veri import depo
 
@@ -19,3 +22,10 @@ def test_varsayilan_agirlik():
 
 def test_fiyat_agirlikli():
     assert sirala(70, 10, 20)[0] == ("Macleods", 96.0)
+
+
+def test_son_uc_yilla_eski_ucuz_fiyat_one_gecmez():
+    """Macleods'un eski siparişleri ucuz, son fiyatı en pahalı; bütün yıllarla birinci çıkıyordu."""
+    liste, _ = donem_sec(depo.siparisleri_getir("b29a32ee06"), date(2026, 12, 13))
+    sirali, _ = karsilastir(liste, {"fiyat": 40, "sure": 30, "teslim": 30})
+    assert [f["firma"].split()[0] for f in sirali] == ["Svizera", "Micro", "Lupin", "Macleods"]

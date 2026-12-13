@@ -106,10 +106,10 @@ def uygulama_kur(siparis_db=depo.SIPARIS_DB, kullanici_db=depo.KULLANICI_DB, bug
                                               depo.stok_getir(urun.kod, kullanici_db), bugun())}
 
     @app.get("/api/siparisler")
-    def siparisler(urun_kod: str, firma: str, carpan: int = 1):
-        """Bir firmanın bütün dayanak siparişleri."""
+    def siparisler(urun_kod: str, firma: str, carpan: int = 1, baslangic: str = ""):
+        """Bir firmanın dayanak siparişleri. baslangic: önerinin kullandığı dönemin ilk günü; boşsa hepsi."""
         return [siparis_satiri(s, carpan) for s in depo.siparisleri_getir(urun_kod, siparis_db)
-                if s["firma"] == firma]
+                if s["firma"] == firma and s["siparis"] >= baslangic]
 
     @app.post("/api/yorumla")
     def yorumla(istek: CumleIstegi):

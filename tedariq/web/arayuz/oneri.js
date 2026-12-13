@@ -72,7 +72,7 @@ export function oneriEkrani(agirlikDegisti) {
 
   async function tumunuGoster() {
     const firma = secili, kaynak = cevap;
-    const sorgu = new URLSearchParams({ urun_kod: kaynak.urun.kod, firma, carpan: kaynak.fiyat_carpani });
+    const sorgu = new URLSearchParams({ urun_kod: kaynak.urun.kod, firma, carpan: kaynak.fiyat_carpani, baslangic: kaynak.donem_baslangici ?? "" });
     try {
       const hepsi = await iste(`/api/siparisler?${sorgu}`);
       if (firma !== secili || kaynak !== cevap) return; // bu arada başka firmaya geçilmiş
@@ -90,7 +90,7 @@ export function oneriEkrani(agirlikDegisti) {
     // Önerilen firmanın kendi uyarıları tabloda gözden kaçmasın diye önerinin yanında da yazılır.
     const onerilen = cevap.oneri ? cevap.firmalar[0].uyarilar : [];
     bul("oneri-uyarilari").replaceChildren(...[...onerilen, ...cevap.uyarilar].map((u) => oge("li", {}, u)));
-    bul("fiyat-notu").textContent = `Fiyatlar ${cevap.fiyat_birimi} başınadır. Kalın yazılan değer, sütunun en iyisidir.`;
+    bul("fiyat-notu").textContent = `Fiyatlar ${cevap.fiyat_birimi} başınadır. ${cevap.donem_baslangici ? `${tarih(cevap.donem_baslangici)} ve sonrasındaki siparişler kullanıldı.` : "Bütün kayıtlar kullanıldı."} Kalın yazılan değer, sütunun en iyisidir.`;
   }
 
   function goster(yeni, yalnizAgirlik) {

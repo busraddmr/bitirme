@@ -193,3 +193,19 @@ def test_siparis_olusturan_adres_yok(web):
 
 def test_baska_site_adiyla_erisim_reddedilir(web):
     assert web.get("/api/urunler", headers={"host": "kotu.example"}).status_code == 400
+
+
+# --- dönem ---
+def test_donem_bildirilir_ve_dayanak_listesi_ayni_donemdir(yollar):
+    web = TestClient(uygulama_kur(*yollar, bugun=lambda: BUGUN))
+    c = iste(web).json()
+    assert c["donem_baslangici"] == "2023-12-14" and not any("Son 3 yılda" in u for u in c["uyarilar"])
+    sorgu = {"urun_kod": "cok", "firma": "Ucuz"}
+    assert len(web.get("/api/siparisler", params=sorgu).json()) == 7
+    assert len(web.get("/api/siparisler", params={**sorgu, "baslangic": "2026-01-05"}).json()) == 3
+
+
+def test_yeni_siparis_yetmezse_eski_kayit_uyarisi(yollar):
+    c = iste(TestClient(uygulama_kur(*yollar, bugun=lambda: date(2031, 1, 1)))).json()
+    assert c["donem_baslangici"] is None and len(c["firmalar"]) == 2
+    assert any("Son 3 yılda" in u for u in c["uyarilar"])

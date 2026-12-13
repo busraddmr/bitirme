@@ -2,6 +2,7 @@
 from datetime import date
 
 from tedariq.karar.aciklama import bicim
+from tedariq.karar.donem import DONEM_YIL
 
 ESKI_GUN = 730          # 2 yıldan eski fiyat ve süre bugünü iyi temsil etmez
 FIYAT_ARTIS_SINIRI = 0.10   # GEÇİCİ KARAR: küçük oynamalar uyarı olmasın
@@ -28,8 +29,8 @@ def firma_uyarilari(firma, bugun, son_gun=None, kutu_adedi=None):
     return uyarilar
 
 
-def genel_uyarilar(sirali, az_kayit):
-    """Sonucun bütününe ait uyarılar."""
+def genel_uyarilar(sirali, az_kayit, eski_kayitlar=False):
+    """Sonucun bütününe ait uyarılar. eski_kayitlar: son yılların siparişi yetmedi, hepsi kullanıldı."""
     if not sirali and not az_kayit:
         return ["Bu ürün için geçmiş alım yok. Tedarikçi önermiyoruz."]
     uyarilar = []
@@ -41,4 +42,7 @@ def genel_uyarilar(sirali, az_kayit):
         uyarilar.append("Yalnızca bir firmanın yeterli siparişi var. Kıyaslama yapamıyoruz.")
     elif sirali[0]["puan"] - sirali[1]["puan"] < YAKIN_PUAN:
         uyarilar.append("Puanlar birbirine yakın. Kararınızı vermeden önce güncel fiyatları sorun.")
+    if eski_kayitlar:
+        uyarilar.append(f"Son {DONEM_YIL} yılda yeterli sipariş yok. Bütün kayıtlar kullanıldı; "
+                        "fiyatlar bugünü yansıtmayabilir.")
     return uyarilar + [SABIT_NOT]

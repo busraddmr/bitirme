@@ -2,6 +2,7 @@
 from collections import defaultdict
 
 from tedariq.karar.aciklama import bicim, gerekce
+from tedariq.karar.donem import donem_sec
 from tedariq.karar.ihtiyac import BirimCevrilemez, birime_cevir, kutu_sayisi, net_ihtiyac
 from tedariq.karar.karsilastir import karsilastir, varsayilan_agirlik
 from tedariq.karar.uyarilar import firma_uyarilari, genel_uyarilar
@@ -85,6 +86,7 @@ def oneri_hazirla(istek, urun, siparisler, stok_kaydi, bugun):
                 "mesaj": f"Elinizdeki {hesap['eldeki']} bu ihtiyacı karşılıyor. Satın alma önermiyoruz."}
 
     agirlik = istek.agirlik.model_dump() if istek.agirlik else varsayilan_agirlik()
+    siparisler, donem_baslangici = donem_sec(siparisler, bugun)
     try:
         sirali, az_kayit = karsilastir(siparisler, agirlik)
     except ValueError as hata:
@@ -103,10 +105,10 @@ def oneri_hazirla(istek, urun, siparisler, stok_kaydi, bugun):
 
     return {
         "alim_gerekli": True, "hesap": hesap, "agirlik": agirlik, "fiyat_birimi": fiyat_birimi,
-        "fiyat_carpani": carpan,
+        "fiyat_carpani": carpan, "donem_baslangici": donem_baslangici,
         # Tek firma varken "öneriyoruz" demek, yapılmamış bir kıyaslamayı yapılmış gibi gösterir.
         "oneri": sirali[0]["firma"] if len(sirali) > 1 else None,
         "gerekce": gerekce(sirali, carpan, fiyat_birimi),
         "firmalar": [ekrana(f) for f in sirali], "az_kayit": [ekrana(f) for f in az_kayit],
-        "uyarilar": genel_uyarilar(sirali, az_kayit),
+        "uyarilar": genel_uyarilar(sirali, az_kayit, eski_kayitlar=donem_baslangici is None),
     }

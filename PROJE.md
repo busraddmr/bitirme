@@ -149,7 +149,7 @@ Başarı eşiği önceden uydurulmaz; ilk ölçümlerden sonra danışmanla beli
 
 Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 
-- `SITE_TASARIM.md`: sitenin ekranları, yazıları ve renkleri
+- `SITE_TASARIM.md`: açılış sayfası, demo girişi, ekranlar, yazılar ve araca verilecek istemler
 - `GOREV_RAPOR.md`: kod bitince yazılacak rapor; en az 20 akademik kaynak
 - `veri/ham/`: indirilen asıl veri, değiştirilmez
 - `Desktop\tedariq`: eski proje; gerektiğinde yalnızca bakılır
@@ -175,6 +175,7 @@ Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 | Girdinin sitede tek cümle olarak yazılması; PDF/Excel talep okumanın şimdilik yapılmaması | Danışmana sorulacak |
 | Ürünün ilaç + doz sayılması, tablet başına fiyatla karşılaştırma | Ekip onayladı, danışmana bilgi verilecek |
 | Gecikme riski modelinin (ML) eklenmesi; riskin nedeni de gösterilir | Ekip onayladı, metin yazılacak |
+| Şirketlere tanıtım yapan açılış sayfası ve demo girişi | Büşra istedi; Ravza onaylayacak, danışmana bilgi verilecek |
 | Dört kolay ek ve gelecek planı | Ekip onayladı, metin yazılacak |
 
 ## 9. Şu anki adım
@@ -193,7 +194,14 @@ Kodlar birleşip testler geçince rapor `GOREV_RAPOR.md` dosyasına göre hazır
 - **Büşra:** Global Fund değişikliğini danışmana sorar, teslim gününü teyit eder.
 - **Ravza:** İlk 10 test talebini doğru cevaplarıyla yazar.
 
+**Tasarım:** Görünüm ayrı bir araçta yaptırılacak (`SITE_TASARIM.md`), sonra çalışan siteye bağlanacak.
+
+**Verilen kararlar (Büşra, 13.12.2026)**
+- Karşılaştırmada son 3 yılın siparişleri ve bu dönemin ortanca fiyatı kullanılır. Yeterli sipariş yoksa bütün kayıtlar uyarıyla kullanılır. 3 yılla 57, 2 yılla 43 ürün karşılaştırılabiliyor; bütün kayıtlarla 104.
+- En geç teslim tarihi isteğe bağlıdır.
+- Benzer firma adları birleştirilmez.
+- Gecikme riski için lojistik regresyon kullanılır.
+
 **Karar bekleyenler**
-- Sıralamada ortanca fiyat mı, son fiyat mı kullanılacak?
 - Puan formülü ne olacak? Tasarım dosyasındaki formül geçicidir.
 - Planlanan tarihten kaç gün sonrası "geç" sayılacak?

@@ -1,6 +1,6 @@
 # TedarIQ: Site Tasarım Dosyası
 
-Bu dosya, sitenin ekranlarını tasarlayacak yapay zekâ aracı içindir. İstenen şey **tıklanabilir bir ekran taslağıdır**. Sunucu, veritabanı, üyelik ve gerçek dosya işleme istenmiyor.
+Bu dosya, sitenin ekranlarını tasarlayacak yapay zekâ aracı içindir. İstenen şey **tıklanabilir bir ekran taslağıdır**: şirketlere tanıtım yapan bir açılış sayfası, demo girişi ve uygulamanın beş ekranı. Sunucu, veritabanı, gerçek üyelik ve gerçek dosya işleme istenmiyor.
 
 ## 1. Ürün
 
@@ -28,7 +28,13 @@ Cevapladığı tek soru: **"Bunu kimden almalıyım, neden?"**
 
 ## 3. Görünüm
 
-**His:** Sakin, güvenilir, düzenli. İyi hazırlanmış bir çalışma belgesi gibi. Ekranda en belirgin şey öneri ve gerekçesi olsun.
+**His:** Sakin, güvenilir, düzenli. Şirkete satılan ciddi bir yazılım gibi görünmeli.
+
+- **Açılış sayfası** daha iddialı olabilir: büyük başlık, geniş boşluk, öne çıkan ürün ekranı.
+- **Uygulama ekranları** daha sade ve sıkı olur; en belirgin şey öneri ve gerekçesidir.
+- İkisi aynı ürün gibi durmalıdır: aynı renk, yazı tipi ve düğmeler.
+
+Şu anki çalışan sürümün görüntüsü (`talep_oneri_1440.png`) yalnızca içeriği göstermek içindir, görünümü örnek alınmaz. Aşağıdaki değerler başlangıçtır; okunurluğu koruyan daha iyi bir renk ve yazı tipi önerisi varsa gerekçesiyle sunulabilir.
 
 | Öğe | Karar |
 |---|---|
@@ -54,18 +60,72 @@ Cevapladığı tek soru: **"Bunu kimden almalıyım, neden?"**
 **Yapma**
 - Mor-mavi renk geçişi, cam efekti, parlayan gölge, emoji, robot ya da yıldız simgesi kullanma.
 - Her bilgiyi ayrı karta koyma.
-- Tanıtım sayfası, slogan, müşteri yorumu ya da fiyat sayfası ekleme.
+- Müşteri yorumu, müşteri logosu ya da fiyat sayfası ekleme.
 - Bu dosyada olmayan sayı, özellik ya da başarı oranı uydurma.
 
 ## 4. Genel düzen
 
-Üstte ince bir çubuk: solda `TedarIQ` yazısı, yanında dört bağlantı: **Yeni talep**, **Stok**, **Geçmiş kararlar**, **Veriler**. Sağda yüklü veri: `Örnek veri · 41.688 sipariş`.
+Bu bölüm uygulama ekranları (1–5) içindir. Üstte ince bir çubuk: solda `TedarIQ` yazısı, yanında dört bağlantı: **Yeni talep**, **Stok**, **Geçmiş kararlar**, **Veriler**. Sağda yüklü veri: `Örnek veri · 41.688 sipariş`.
 
 Yan menü, bildirim simgesi ve profil resmi yok.
 
-Akış: `Veriler → Yeni talep → Öneri → Geçmiş kararlar`. Veri yüklüyse uygulama **Yeni talep** ekranıyla açılır.
+Akış: `Açılış → Demoya giriş → Yeni talep → Öneri → Geçmiş kararlar`. Demoda veri yüklüdür, uygulama **Yeni talep** ekranıyla açılır. **Veriler** ekranına üst çubuktan gidilir.
 
 ## 5. Ekranlar
+
+### Ekran 0: Açılış sayfası
+
+**Amaç:** Siteye ilk kez gelen bir şirket çalışanı TedarIQ'nun ne yaptığını bir dakikada anlar ve demoyu açar.
+
+**Örnek alınan düzen:** lio.ai gibi kurumsal satın alma yazılımlarının açılış sayfası. Yalnızca bölüm düzeni örnek alınır; metin, görsel, logo ve renk kopyalanmaz.
+
+Bu sayfada 4. bölümdeki uygulama çubuğu yoktur. Kendi üst çubuğu vardır: solda `TedarIQ`, ortada `Nasıl çalışır?`, `Kimler için?`, `Sorular` (sayfa içi bağlantılar), sağda `Giriş yap` ve ana düğme `Demoyu aç`. Telefonda orta bağlantılar menüye girer, `Demoyu aç` görünür kalır.
+
+Yukarıdan aşağıya bölümler:
+
+1. **Giriş alanı**
+   - Başlık: `Kimden almalısınız, neden?`
+   - Alt metin: `TedarIQ geçmiş siparişlerinizi inceler, tedarikçilerinizi karşılaştırır ve önerisinin nedenini gösterir. Kararı siz verirsiniz.`
+   - Ana düğme `Demoyu aç`, ikinci bağlantı `Nasıl çalışır?`
+   - Yanında ya da altında **gerçek ürün ekranı:** Ekran 3'teki öneri ve karşılaştırma tablosunun sade hali. Stok fotoğrafı ya da soyut çizim kullanılmaz.
+2. **Nasıl çalışır?** Üç adım; her adımda ilgili ekrandan küçük bir parça gösterilir.
+   - `İhtiyacınızı yazın` · `Tek cümle yeter. Eksik bilgi varsa TedarIQ sorar.`
+   - `Stoğunuz düşülür` · `1.000 kutu gerekiyor, 200 kutu var: 800 kutu alınmalı.`
+   - `Tedarikçiler karşılaştırılır` · `Fiyat, teslim süresi ve zamanında teslim. Hangisinin önemli olduğunu siz seçersiniz.`
+3. **Neden güvenebilirsiniz?**
+   - `Her sayının kaynağı görünür.` Önerinin dayandığı siparişler listelenir.
+   - `Emin değilse tahmin etmez.` Ürünü bulamazsa bunu söyler.
+   - `Sipariş göndermez.` Son kararı insan verir.
+4. **Kimler için?** Başlık: `Farklı şirketler, aynı yöntem`. Şirketin nasıl alım yaptığına göre üç satır:
+
+| Nasıl alıyorsunuz? | Nasıl karşılaştırılır? |
+|---|---|
+| Kutuyla alıyorsunuz, içindeki adet yazıyor | Adet başına fiyatla |
+| Kilo, litre ya da adetle alıyorsunuz | Aynı birimin fiyatıyla |
+| Kutudaki adet yazmıyor | Yalnızca aynı kutular; adet tahmin edilmez |
+
+   Altında: `Şu ana kadar sağlık alımı kayıtlarıyla denendi.` Bu cümle kaldırılmaz.
+5. **Sorular** (açılır liste)
+   - `TedarIQ benim yerime sipariş verir mi?` → `Hayır. Öneriyi gösterir, kararınızı kaydeder. Siparişi siz verirsiniz.`
+   - `Öneri neye göre yapılıyor?` → `Son 3 yıldaki siparişlerinizin fiyatına, teslim süresine ve zamanında teslim oranına göre.`
+   - `Demoda hangi veri var?` → `Herkese açık gerçek satın alma kayıtları. Firma adları değiştirildi.`
+6. **Kapanış:** `Örnek veriyle kendiniz deneyin.` ve `Demoyu aç` düğmesi.
+7. **Alt bilgi:** `TedarIQ · İstanbul Sabahattin Zaim Üniversitesi bitirme projesi`
+
+**Bu sayfada olmayacaklar:** müşteri logosu, müşteri yorumu, "x şirket kullanıyor", tasarruf yüzdesi, fiyat tablosu, telefon numarası. Gerçek müşteri yoktur; varmış gibi gösterilmez.
+
+### Ekran 0b: Demoya giriş
+
+**Amaç:** Kullanıcı bir şirket seçip uygulamaya girer. `Demoyu aç` ve `Giriş yap` buraya gelir.
+
+1. Başlık: `Demoya girin`. Altında: `Şirketinizin verisi yerine örnek veriyle deneyebilirsiniz.`
+2. Şirket seçimi: `Örnek sağlık kurumu`, altında `41.688 sipariş · 310 ürün · 76 tedarikçi`. Seçili gelir.
+3. Ana düğme: `Demoya gir` → Ekran 2 (Yeni talep) açılır.
+4. Altta ikincil yazı: `Şirket hesabıyla giriş bu sürümde kapalı.`
+
+- E-posta, şifre ya da telefon istenmez.
+- Tasarım ileride birden çok şirket listelenebilecek biçimde kurulur, ama uydurma şirket eklenmez.
+- Demoya girince üst çubukta veri bilgisinin yanında `Demodan çık` bağlantısı görünür; açılış sayfasına döndürür.
 
 ### Ekran 1: Veriler
 
@@ -114,7 +174,7 @@ Akış: `Veriler → Yeni talep → Öneri → Geçmiş kararlar`. Veri yüklüy
 | Durum | Metin | Kullanıcı ne yapar? |
 |---|---|---|
 | Stok yazılmamış | `Elinizde kaç kutu var?` | Sayı girer |
-| Tarih yazılmamış | `Ne zamana kadar gerekiyor?` | Tarih seçer |
+| Tarih yazılmamış | `Ne zamana kadar gerekiyor? (isteğe bağlı)` | Tarih seçer ya da boş bırakır |
 | Kutudaki adet bilinmiyor | `Kutuda kaç tablet var?` | Listeden seçer ya da yazar |
 | Emin değil | `Hangisini kastettiniz?` ve en çok 3 ürün | Birini seçer ya da `Hiçbiri` der |
 | Ürün yok | `Bu ürünü kayıtlarınızda bulamadık. Tahmin yürütmedik.` | Yazıyı düzeltir |
@@ -129,23 +189,25 @@ Akış: `Veriler → Yeni talep → Öneri → Geçmiş kararlar`. Veri yüklüy
 **b) Öneri.** Ekranın en güçlü bölümü:
 
 > **Firma A'yı öneriyoruz**
-> Geçmişte en kısa sürede teslim eden firma. Fiyatı en ucuz firmadan 672 tabletlik kutu başına 6,37 dolar fazla. 53 siparişinin 23 tanesini zamanında teslim etmiş.
+> Ortanca fiyatı en düşük: 672 tabletlik kutu başına 59,25 $. Geçmişte en kısa sürede teslim eden firma: ortanca 136 gün. 18 siparişinin 9 tanesini zamanında teslim etmiş.
 
-Altında uyarı: `Puanlar birbirine yakın. Kararınızı vermeden önce güncel fiyatları sorun.`
+Altında not: `Geçmiş sonuçlar geleceği garanti etmez.`
+
+İlk iki firmanın puan farkı 5'ten azsa şu uyarı da çıkar: `Puanlar birbirine yakın. Kararınızı vermeden önce güncel fiyatları sorun.`
 
 **c) Karşılaştırma tablosu**
 
 | Sıra | Tedarikçi | Ortanca fiyat | Son fiyat | Ortanca teslim | Zamanında teslim | Puan |
 |---|---|---|---|---|---|---|
-| 1 | Firma A | 59,25 $ | 63,60 $ (23.03.2026) | 152 gün | %43 (53 siparişin 23'ü) | 91,7 |
-| 2 | Firma D | 64,61 $ | 64,61 $ (07.09.2025) | 165 gün | %50 (6 siparişin 3'ü) | 90,4 |
-| 3 | Firma C | 52,88 $ | 66,04 $ (02.10.2025) | 208 gün | %47 (90 siparişin 42'si) | 89,9 |
-| 4 | Firma B | 62,56 $ | 63,69 $ (08.06.2026) | 165 gün | %46 (338 siparişin 157'si) | 89,3 |
+| 1 | Firma A | 59,25 $ | 63,60 $ (23.03.2026) | 136 gün | %50 (18 siparişin 9'u) | 100,0 |
+| 2 | Firma D | 64,61 $ | 64,61 $ (07.09.2025) | 165 gün | %50 (6 siparişin 3'ü) | 91,3 |
+| 3 | Firma B | 64,67 $ | 63,69 $ (08.06.2026) | 189 gün | %43 (127 siparişin 55'i) | 84,1 |
+| 4 | Firma C | 66,04 $ | 66,04 $ (02.10.2025) | 261 gün | %40 (15 siparişin 6'sı) | 75,5 |
 
-- Tablonun üstünde `Fiyatlar 672 tabletlik kutu başınadır.` yazar. Sıralama tablet başına fiyatla yapılır, böylece farklı kutu satan firmalar karşılaştırılabilir.
+- Tablonun üstünde `Fiyatlar 672 tabletlik kutu başınadır. 14.12.2023 ve sonrasındaki siparişler kullanıldı.` yazar. Sıralama tablet başına fiyatla yapılır, böylece farklı kutu satan firmalar karşılaştırılabilir.
 
 - Her sütunun en iyi değeri kalın yazılır.
-- Firma C satırında uyarı: `Geçmişteki süreye göre 01.06.2027'ye yetişmeyebilir.`
+- Firma B ve Firma C satırlarında uyarı: `Geçmişteki süreye göre 01.06.2027'ye yetişmeyebilir.`
 - `Güncel fiyat gir` bağlantısıyla kullanıcı firmadan aldığı yeni fiyatı yazar, sıralama yenilenir.
 - Satıra tıklanınca o firmanın siparişleri açılır.
 
@@ -160,9 +222,11 @@ teslim puanı  = firmanın zamanında teslim oranı / en yüksek oran
 puan = 100 × (ağırlık_fiyat × fiyat + ağırlık_süre × süre + ağırlık_teslim × teslim)
 ```
 
-Fiyat olarak ortanca fiyat kullanılır; kullanıcı güncel fiyat girdiyse o geçer. Hesapta yuvarlanmamış oranlar kullanılır (23/53, 3/6, 42/90, 157/338).
+Fiyat olarak ortanca fiyat kullanılır; kullanıcı güncel fiyat girdiyse o geçer. Hesapta yuvarlanmamış değerler kullanılır: oranlar 9/18, 3/6, 55/127, 6/15; Firma A'nın süresi 135,5 gün (ekranda 136).
 
-Kontrol: Ağırlıklar %70, %10, %20 olunca Firma C 96,0 puanla birinci olmalı.
+Kontrol:
+- Ağırlıklar %70, %10, %20 olunca puanlar: A 100,0 · D 92,4 · B 88,6 · C 84,0. Firma A her ölçütte en iyi olduğu için sıra değişmez, yalnızca puanlar değişir.
+- %40, %30, %30 ağırlıkla Firma D için güncel fiyat 45,00 $ girilince Firma D 94,6 puanla birinci, Firma A 90,4 puanla ikinci olur.
 
 **e) Dayandığı siparişler.** Başlık: `Firma A'nın son 5 siparişi`
 
@@ -174,7 +238,7 @@ Kontrol: Ağırlıklar %70, %10, %20 olunca Firma C 96,0 puanla birinci olmalı.
 | 139649 | 02.10.2025 | 18.441 | 69,62 $ | 21.05.2026 | 06.05.2026 | 15 gün erken |
 | 137272 | 18.06.2025 | 962 | 59,25 $ | 30.07.2025 | 30.07.2025 | Zamanında |
 
-Altında bağlantı: `53 siparişin tümünü göster`
+Altında bağlantı: `18 siparişin tümünü göster`
 
 **f) Karar.** Ana düğme `Firma A'yı onayla`. Yanında `Başka firma seç` ve `Reddet`. Başka firma seçilir ya da öneri reddedilirse kısa bir neden istenir. Düğmelerin altında: `Onay yalnızca kararınızı kaydeder, sipariş göndermez.`
 
@@ -186,6 +250,7 @@ Onaydan sonra: `Kararınız kaydedildi. Sipariş gönderilmedi.`
 |---|---|
 | Az kayıt | `Bu firmanın yalnızca 3 siparişi var. Sonuca güvenimiz düşük.` |
 | Tek firma | `Bu ürünü yalnızca bir firmadan almışsınız. Kıyaslama yapamıyoruz.` |
+| Son 3 yılda sipariş az | `Son 3 yılda yeterli sipariş yok. Bütün kayıtlar kullanıldı; fiyatlar bugünü yansıtmayabilir.` |
 | Teslim tarihi yok | `Teslim bilgisi olmadığı için yalnızca fiyata göre sıraladık.` |
 | Geçmiş alım yok | `Bu ürün için geçmiş alım yok. Tedarikçi önermiyoruz.` |
 
@@ -227,13 +292,14 @@ Satıra tıklanınca o günkü öneri, ağırlıklar ve dayandığı siparişler
 
 ## 6. Örnek veri hakkında
 
-5. bölümdeki fiyat, süre ve sipariş bilgileri gerçek, herkese açık satın alma kayıtlarından hesaplandı. Yalnızca 2019 ve sonrasındaki siparişler kullanıldı, firma adları Firma A, B, C, D olarak değiştirildi. Sütun eşleştirme, talep, stok ve geçmiş karar satırları anlatım için yazıldı.
+5. bölümdeki fiyat, süre ve sipariş bilgileri gerçek, herkese açık satın alma kayıtlarından hesaplandı. Yalnızca son 3 yılın siparişleri kullanıldı (14.12.2023 ve sonrası), firma adları Firma A, B, C, D olarak değiştirildi. Sütun eşleştirme, talep, stok ve geçmiş karar satırları anlatım için yazıldı.
 
 ## 7. Teslim kontrolü
 
-- [ ] Beş ekran ve bölümler arası geçişler çalışıyor.
+- [ ] Açılış sayfası, demo girişi ve beş ekran arasındaki geçişler çalışıyor.
+- [ ] Açılış sayfasında uydurma müşteri, logo, yorum ya da başarı oranı yok.
 - [ ] 2. ve 3. ekrandaki tüm özel durumlar görülebiliyor.
-- [ ] Ağırlık değişince puan, sıra ve öneri metni birlikte yenileniyor.
+- [ ] Ağırlık ya da güncel fiyat değişince puan, sıra ve öneri metni birlikte yenileniyor.
 - [ ] Hiçbir yerde sipariş gönderen bir düğme yok.
 - [ ] Türkçe harfler, tarih ve sayı biçimleri doğru.
 - [ ] 390 px genişlikte sayfa yana kaymıyor; geniş tablolar kendi içinde kayıyor ya da satır düzenine geçiyor.
@@ -241,16 +307,19 @@ Satıra tıklanınca o günkü öneri, ağırlıklar ve dayandığı siparişler
 
 ## 8. Araca yapıştırılacak istemler
 
-Bu dosyayı araca ekleyin, istemleri sırayla verin. Dosya eklenemiyorsa 1–4. bölümleri ve ilgili ekranın bölümünü yapıştırın.
+Bu dosyayı ve `docs/ekran/talep_oneri_1440.png` görüntüsünü araca ekleyin, istemleri sırayla verin. Dosya eklenemiyorsa 1–4. bölümleri ve ilgili ekranın bölümünü yapıştırın.
 
 **1. İstem**
-> Ekteki tasarım dosyasını oku. Önce yalnızca Ekran 3'ü (Öneri) 1440 px masaüstü için tasarla. Renkleri, yazı tipini, metinleri ve örnek verileri dosyadan aynen al. Dosyada olmayan özellik ya da sayı ekleme.
+> Ekteki tasarım dosyasını oku. Önce yalnızca Ekran 0'ı (Açılış sayfası) 1440 px masaüstü için tasarla. Görünüm için birbirinden belirgin biçimde farklı 3 seçenek sun. Metinleri dosyadan aynen al; müşteri, logo, yorum ya da başarı oranı uydurma.
 
-**2. İstem**
-> Bu ekranın görünümünü koruyarak Ekran 2'yi (Yeni talep) tasarla. Tablodaki beş özel durumu da göster.
+**2. İstem** (beğendiğiniz seçeneği yazın)
+> … numaralı görünümle devam et. Aynı görünümle Ekran 0b'yi (Demoya giriş) ve Ekran 3'ü (Öneri) 1440 px masaüstü için tasarla. Metinleri ve örnek verileri dosyadan aynen al. Dosyada olmayan özellik ya da sayı ekleme.
 
 **3. İstem**
-> Aynı görünümle Ekran 1'i (Veriler), Ekran 4'ü (Geçmiş kararlar) ve Ekran 5'i (Stok) tasarla.
+> Bu ekranın görünümünü koruyarak Ekran 2'yi (Yeni talep) tasarla. Tablodaki özel durumların hepsini de göster.
 
 **4. İstem**
-> Beş ekranı birbirine bağla. Ağırlık kaydırıcılarını dosyadaki formülle çalıştır. 390 px telefon görünümünü ekle. Sonucu sade HTML, CSS ve JavaScript olarak ver, 7. bölümdeki listeyi tek tek kontrol et.
+> Aynı görünümle Ekran 1'i (Veriler), Ekran 4'ü (Geçmiş kararlar) ve Ekran 5'i (Stok) tasarla.
+
+**5. İstem**
+> Açılış sayfasını, demo girişini ve beş ekranı birbirine bağla. Ağırlık kaydırıcılarını dosyadaki formülle çalıştır. 390 px telefon görünümünü ekle. Sonucu sade HTML, CSS ve JavaScript olarak ver, 7. bölümdeki listeyi tek tek kontrol et.
