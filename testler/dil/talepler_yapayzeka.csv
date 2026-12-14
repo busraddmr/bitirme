@@ -1,0 +1,31 @@
+﻿id,metin,urun_kodu,miktar,birim,son_tarih,beklenen_durum,not
+1,"Raltegravir 400 mg tablet için 6.000 tablet sipariş rica ederiz. Elimizde 450 tablet kaldı, 15 Ocak 2027'ye kadar teslim edilirse iyi olur.",ca5fa90b7c,6000,tablet,2027-01-15,bulundu,açık talep; yapay zekâ yazdı (stok bilgisi var)
+2,"Sayın Satın Alma Birimi, çocuk servisimiz için nevirapin 10 mg/ml oral solüsyon, 100 ml'lik şişelerden 250 şişe talep ediyoruz. Bilgilerinize sunarız.",24e8315c94,250,şişe,,bulundu,açık talep; yapay zekâ yazdı
+3,"lopinavir/ritonavir 200/50 mg tb -> 3 bin tablet, ay sonuna kadar lazım",76450ca80c,3000,tablet,2026-12-31,bulundu,açık talep; yapay zekâ yazdı
+4,"Tenofovir disoproksil 300 mg tablet, 30'luk kutulardan 120 kutu istiyoruz.",e617d251dc,120,kutu,,bulundu,açık talep; yapay zekâ yazdı
+5,"ACİL: artesunat 60 mg enjeksiyonluk toz, tekli flakon, 400 flakon. 2 hafta içinde gelmesi lazım.",9fa045dabe,400,flakon,2026-12-27,bulundu,açık talep; yapay zekâ yazdı
+6,"Kinin 300 mg/ml enjeksiyon (2 ml ampul, 10'lu kutu) - 35 kutu. Teslim 20.02.2027.",da7bb0323d,35,kutu,2027-02-20,bulundu,açık talep; yapay zekâ yazdı
+7,"Sülfadoksin + pirimetamin 500/25 mg, 3'lü blister ambalaj, iki yüz kutu talep ediyoruz.",c54db2543d,200,kutu,,bulundu,açık talep; yapay zekâ yazdı
+8,"Artesunat-pironaridin 60/180 mg tablet 1.500 tablet, 10 gün içinde.",9b61e1c604,1500,tablet,2026-12-23,bulundu,açık talep; yapay zekâ yazdı
+9,"Merhaba, amikasin 500 mg/2 ml ampul, 10'lu kutulardan 80 kutu sipariş verelim. Depoda 12 kutu kaldı.",6653aced69,80,kutu,,bulundu,açık talep; yapay zekâ yazdı (stok bilgisi var)
+10,"rifapentin 150mg tablet bitmek üzere, elimizde 96 tablet var. 2.400 tablet istiyoruz, önümüzdeki ayın 5'ine kadar",d908804779,2400,tablet,2027-01-05,bulundu,açık talep; yapay zekâ yazdı (stok bilgisi var)
+11,"Linezolid 2 mg/ml infüzyon çözeltisi, 300 ml şişe, 10'lu kutu: 15 kutu. 1 ay içinde temin edilmesini rica ederiz.",8ebf0bc7f3,15,kutu,2027-01-13,bulundu,açık talep; yapay zekâ yazdı
+12,"İzoniazid + rifapentin 300/300 mg tablet, 36'lık kutudan 50 kutu rica ederim.",c0d421714d,50,kutu,,bulundu,açık talep; yapay zekâ yazdı
+13,"TLD (dolutegravir/lamivudin/tenofovir 50/300/300) için 4.500 lazım, elimizde 900 kutu kaldı. Ay sonuna kadar gelsin.",b68cbe96c6,4500,,2026-12-31,bulundu,eksik talep; yapay zekâ yazdı (birim yok; stok bilgisi var)
+14,"Delamanid 25 mg dağılabilir tablet, 750 tane.",63ae8b82dc,750,adet,,bulundu,"eksik talep; yapay zekâ yazdı (birim ""tane"" = adet, ölçümden önce düzeltildi)"
+15,"Klorokin 5 mg/ml şurup, 150 ml'lik şişe. Şişe olarak alınacak, miktarı sonra yazacağız.",438b93b30e,,şişe,,bulundu,eksik talep; yapay zekâ yazdı (miktar yok)
+16,"Pirazinamid 500 mg tablet sipariş edilecek, kutu bazında. Adedi hekimle netleşince bildiririz, 15 gün içinde gerekli.",f37c2fc3a4,,kutu,2026-12-28,bulundu,eksik talep; yapay zekâ yazdı (miktar yok)
+17,"abakavir 300mg tb yüz elli, acil",f033a96103,150,,,bulundu,eksik talep; yapay zekâ yazdı (birim yok)
+18,"Kapreomisin 750 mg enjeksiyonluk toz, 80 flakonluk ambalaj. Koli halinde gönderilsin, kaç koli olacağını yarın yazarım.",45b3692a1b,,koli,,bulundu,eksik talep; yapay zekâ yazdı (miktar yok)
+19,"Etravirin lazım, 1.200 tablet. Elimizde 240 tablet kaldı.",3464420e39;5270b96895,1200,tablet,,emin_degil,dozu yazılmamış talep; yapay zekâ yazdı (stok bilgisi var)
+20,"Daklatasvir tabletten 560 tablet sipariş, 20.02.2027'ye kadar.",f31f6424fc;39e3f8f678,560,tablet,2027-02-20,emin_degil,dozu yazılmamış talep; yapay zekâ yazdı
+21,"Levofloksasin tablet, 3000 tablet istiyoruz.",1b860387a4;c9cb7efaae;ea30a7207f,3000,tablet,,emin_degil,dozu yazılmamış talep; yapay zekâ yazdı
+22,"Sikloserin 50 kutu lazım, 15 Ocak 2027.",f3e7e8f403;ad6122b44d;66e9300ea3,50,kutu,2027-01-15,emin_degil,dozu yazılmamış talep; yapay zekâ yazdı
+23,Primakin 1.000 tablet.,4c170591ce;d9a14264b1;272d25360d,1000,tablet,,emin_degil,dozu yazılmamış talep; yapay zekâ yazdı
+24,"Rilpivirin 25 mg tablet, 900 tablet. Ay sonuna kadar.",,900,tablet,2026-12-31,bulunamadi,listede olmayan ürün; yapay zekâ yazdı
+25,Atovakuon/proguanil 250/100 mg tablet için 60 kutu talep ediyoruz.,,60,kutu,,bulunamadi,listede olmayan ürün; yapay zekâ yazdı
+26,"Doksisiklin 100 mg kapsül 2.000 kapsül, 2 hafta içinde.",,2000,kapsül,2026-12-27,bulunamadi,listede olmayan ürün; yapay zekâ yazdı
+27,"Parasetamol 500 mg tablet, 5 koli.",,5,koli,,bulunamadi,listede olmayan ürün; yapay zekâ yazdı
+28,"Dolutegavir 50mg tb 3.600 tablet, 10 gün içinde lazım",981cc9b8f9,3600,tablet,2026-12-23,bulundu,yazım hatalı talep; yapay zekâ yazdı (Dolutegravir)
+29,"Klofazmin 100 mg kapsl 1500 kapsül, 15.01.2027 tarihine kadar",5a93eff259,1500,kapsül,2027-01-15,bulundu,yazım hatalı talep; yapay zekâ yazdı (Klofazimin)
+30,Pertomanid 200 mg tablet 520 tablet,560cc50046,520,tablet,,bulundu,yazım hatalı talep; yapay zekâ yazdı (Pretomanid)
