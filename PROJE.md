@@ -151,9 +151,10 @@ Başarı eşiği önceden uydurulmaz; ilk ölçümlerden sonra danışmanla beli
 
 Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 
-- `SITE_TASARIM.md`: açılış sayfası, demo girişi, ekranlar, yazılar ve araca verilecek istemler
-- `docs/ekip/`: `ORTAK.md`, `GOREV_*.md` ve `GUNLUK_*.md` dosyaları
-- `GOREV_RAPOR.md`: kod bitince yazılacak rapor; en az 20 akademik kaynak
+- `docs/ekip/`: `ORTAK.md` (ortak kurallar) ve `GUNLUK_*.md` (günlükler, bekleyen kararlar)
+- `docs/anlatim/`: her bölümün sade anlatımı
+- Biten görev dosyaları ve eski tasarım dosyası 14.12.2026'da silindi; git geçmişinde durur
+- `rapor/`: rapor, kaynaklar ve `NOTLAR.md` (açık işler)
 - `veri/ham/`: indirilen asıl veri, değiştirilmez
 - `Desktop\tedariq`: eski proje; gerektiğinde yalnızca bakılır
 
@@ -185,7 +186,7 @@ Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 
 ## 9. Şu anki adım
 
-**Durum (14.12.2026):** İki parça Büşra'nın bilgisayarında birleşti, şirket verisi yükleme eklendi, 382 testin hepsi geçti. Birleşmiş hali henüz GitHub'daki `main` dalına gönderilmedi. Sırada ekranların görünümü var. Görevler: `GOREV_BUSRA.md`, `GOREV_RAVZA.md`. Ortak kurallar ve birleştirme: `ORTAK.md`.
+**Durum (14.12.2026):** İki parça Büşra'nın bilgisayarında birleşti, şirket verisi yükleme eklendi, 382 testin hepsi geçti. Birleşmiş hali GitHub'daki `main` dalındadır. Yeni mavi tasarım ekranlara uygulandı. Ortak kurallar: `docs/ekip/ORTAK.md`.
 
 Büşra'nın tarafında iki ekranlı ilk sürüm:
 
@@ -198,16 +199,14 @@ Sonradan eklenenler (13.12.2026): hazır alım listesi (ilk açılan ekran), Exc
 
 Cümleyle talep yazma (Ravza'nın parçası) siteye eklendi. Varsayılan olarak kurallı yöntemle çalışır; `.env` ile Groq veya Ollama açılabilir (`docs/anlatim/dil_03_dil_modeli.md`). Gerçek modelle küçük bir deneme yapıldı; başarı ölçümü için ekibin 10 talebi bekleniyor (`docs/anlatim/dil_05_olcum.md`). Bekleyen kararlar: `GUNLUK_BUSRA.md`, `GUNLUK_RAVZA.md`. Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
 
-Rapor Word olarak `rapor/` klasöründedir (`GOREV_RAPOR.md`); 14.12.2026'da son koda göre güncellendi. Açık işler: `rapor/NOTLAR.md`, eklenecek şekiller: `rapor/SEKIL_LISTESI.md`.
+Raporun teslim kopyası `rapor/TedarIQ_Rapor_teslim.docx` dosyasıdır (şekiller eklendi, 14.12.2026). Açık işler: `rapor/NOTLAR.md`.
 
 Ana sayfa ve giriş ekranı `tedariq/web/arayuz/site/` içindedir. Giriş henüz çalışmıyor.
 
 - **Büşra:** Global Fund değişikliğini danışmana sorar, teslim gününü teyit eder.
 - **Ravza:** İlk 10 test talebini doğru cevaplarıyla yazar.
 
-**Sıradaki iş (yeni sohbet):** Ekranların görünümü. Esas dosya `SITE_TASARIM.md`, görüntüler `docs/ekran/`, kod `tedariq/web/arayuz/`. Hesaplar ve sunucu adresleri değişmez.
-
-**Tasarım:** Görünüm ayrı bir araçta yaptırılacak (`SITE_TASARIM.md`), sonra çalışan siteye bağlanacak.
+**Sıradaki iş:** Test talepleri ve ölçüm (`docs/anlatim/dil_05_olcum.md`), sonra raporun son kontrolü.
 
 **Verilen kararlar (Büşra, 13.12.2026)**
 - Karşılaştırmada son 3 yılın siparişleri ve bu dönemin ortanca fiyatı kullanılır. Yeterli sipariş yoksa bütün kayıtlar uyarıyla kullanılır. 3 yılla 57, 2 yılla 43 ürün karşılaştırılabiliyor; bütün kayıtlarla 104.

@@ -41,7 +41,7 @@ Testler: `.venv\Scripts\python -m pytest` (veri yoksa gerçek veriyle yapılan t
 | `tedariq/ml` | Gecikme riski modeli ve deneyleri |
 | `testler` | Testler |
 | `docs/anlatim` | Her bölümün sade anlatımı |
-| `docs/ekip` | Görevler, ortak kurallar ve günlük |
+| `docs/ekip` | Ortak kurallar ve günlükler |
 | `docs/ekran` | Ekran görüntüleri |
 | `rapor` | Bitirme raporu ve kaynak tablosu |
 

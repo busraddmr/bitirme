@@ -3,14 +3,13 @@
 Rapor 14.12.2026'da koda bakılarak yeniden yazıldı ve Word'e geçirildi. Aynı gün son koda göre güncellendi: 3. bölüm kısaltıldı, formüller ve algoritma kutuları çıkarıldı; veri yükleme, ana sayfa ve giriş ekranı eklendi. LaTeX hali `Desktop\tedariq-arsiv\2026-12-14_temizlik\rapor_latex` içindedir.
 
 ## Dosyalar
-- `TedarIQ_Rapor.docx`: raporun düzenlenecek hali. Değişiklikten sonra Ctrl+A, F9 ile içindekiler ve numaralar yenilenir.
-- `SEKIL_LISTESI.md`: eklenecek şekiller ve yerleri.
+- `TedarIQ_Rapor_teslim.docx` ve `.pdf`: teslim kopyası. Şekil 4.3–4.7 yeni tasarımla yenilendi, 4.8–4.12 eklendi; 53 sayfa. Düzeltmeler bu dosyada yapılır.
 - `test_ciktisi.txt`: son test çıktısı (382 test geçti).
 - `kaynaklar.csv`: 34 kaynağın künyesi, nereden doğrulandığı ve **ne kadarının okunduğu**.
 
 ## Karar bekleyenler
 1. **Danışman onayı:** Global Fund'a geçiş, sağlık alanı, sentetik stok yerine kullanıcı stoğu, PDF/Excel talebin şimdilik yapılmaması (PROJE.md bölüm 8) metne işlendi, ama "danışmana sorulacak" durumunda.
-2. **Büşra'nın eklemeleri:** Açılış sayfası, Excel'den stok, alım listesi ve geçmiş alım analizi metinde var. Günlüğe göre Ravza'nın onayı ve danışmana bilgi bekleniyor. Ana sayfa ve giriş ekranı 4.4.7'ye eklendi; girişin henüz çalışmadığı yazıldı. Görüntüleri eklenecek.
+2. **Büşra'nın eklemeleri:** Açılış sayfası, Excel'den stok, alım listesi ve geçmiş alım analizi metinde var. Günlüğe göre Ravza'nın onayı ve danışmana bilgi bekleniyor. Ana sayfa ve giriş ekranı 4.4.7'ye eklendi; girişin henüz çalışmadığı yazıldı.
 3. **Açıklama modülü:** Ara raporda Ravza'nındı; kodu Büşra yazdı. Görev dağılımında böyle yazıldı, ikiniz onaylamalısınız.
 4. **Yapay zekâ aracı kullanımı:** Okulun kuralı bilinmiyor. 4. bölümün başında genel bir cümle var, kurala göre düzenlenmeli.
 5. **Sonuç bölümü:** Şablonda yok. Yorumlar 4.14 "Sonuçların Değerlendirilmesi" alt başlığında. Danışmana sorulmalı.
@@ -19,6 +18,12 @@ Rapor 14.12.2026'da koda bakılarak yeniden yazıldı ve Word'e geçirildi. Ayn�
 8. **Formül:** Ekibin isteğiyle raporda formül yok. Şablondaki "Semboller Listesi" tablolarda geçen işaretlerle dolduruldu; danışman isterse çıkarılabilir.
 9. **Dosya yükleme:** Gerçek bir şirket dosyasıyla denenmedi; raporda böyle yazıyor.
 10. **İlaç sözlüğü:** 52 satırın tamamı yapay zekâ önerisidir ve kontrol edilmedi; raporda böyle yazıyor.
+
+## Teslimden önce
+- Word'de Ctrl+A, F9 yapılır (içindekiler sorarsa "yalnızca sayfa numaraları"). PDF Word'den yeniden kaydedilir; eldeki PDF LibreOffice ile üretildi.
+- Şekil 4.7 (veri yükleme) okunmayacak kadar küçük, ikiye bölünmeli. 24–33. sayfalardaki boşluklar azaltılmalı.
+- Metindeki "Şekil 4.3" gibi göndermeler düz yazıdır; şekil eklenirse elle düzeltilir.
+- Kaynaklar teslim kopyası hazırlanırken dış siteden yeniden doğrulanmadı.
 
 ## Doğruluk notları
 - **Rapordaki her sayı bir çıktıdan alındı.** Dil sayıları `docs/anlatim/dil_05_olcum.md` ve 13.12.2026 test çıktısından; veri, karar, ML ve geçmiş alım sayıları Büşra'nın `docs/anlatim/01, 02, 05_ml_sonuc, 06_*` dosyalarından ve PROJE.md'den.
@@ -30,7 +35,7 @@ Rapor 14.12.2026'da koda bakılarak yeniden yazıldı ve Word'e geçirildi. Ayn�
 - Baton Rouge için "teslim tarihi yok" bilgisi ara rapordaki risk tablosuna dayanıyor; doğrulanmalı.
 - USAID ve Baton Rouge'un neden kullanılmadığı, PROJE.md'deki bilgiye göre yazıldı: farklı kurumlara ait oldukları için tek şirket verisi gibi birleştirilemiyorlar; Global Fund tüm alanları tek dosyada veriyor. Başka bir nedeniniz varsa ekleyin.
 
-## Son kontrol listesi (GOREV_RAPOR bölüm 6)
+## Son kontrol listesi
 - [x] Her sayı test veya ölçüm çıktısında bulunuyor; kötü sonuçlar da yazıldı
 - [x] Şablondaki her bölüm ve başlık var, Gantt şeması eklendi
 - [x] En az 20 akademik çalışma var (25); atıf ve kaynakça birebir eşleşiyor

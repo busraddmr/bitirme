@@ -20,7 +20,10 @@ python -m tedariq.dil.olc
 
 **Neden böyle?** Geliştirme sırasında yazılan örnekler (testlerdeki cümleler) sistemi kuran kişinin bildiği örneklerdir; başarıyı olduğundan iyi gösterir. Bu yüzden başarı yalnızca ekibin ayrıca yazdığı taleplerle ölçülür. Claude bu dosyaya talep eklemez ve doğru cevapları değiştirmez.
 
+**Talep dosyasının biçimi:** Sütunlar `id, metin, urun_kodu, miktar, birim, son_tarih, beklenen_durum, not`. `urun_kodu` `veri/katalog.csv` içinden alınır; birden fazla doğru cevap `;` ile ayrılır, listede yoksa boş kalır. `beklenen_durum`: `bulundu`, `emin_degil` ya da `bulunamadi`. "Bugün" 13.12.2026 sayılır. Başka bir dosya da ölçülebilir: `python -m tedariq.dil.olc dosya.csv`.
+
 **Ölçümün geçerliliği için kurallar**
+- Talepleri yapay zekâ yazdıysa dosya `talepler_ekip.csv` adıyla kaydedilmez ve raporda "ekip hazırladı" denmez.
 - Sonuca bakılıp aynı taleplere göre kural veya eşik değiştirilmez. Akla gelen düzeltmeler günlüğe yazılır; sonra yeni taleplerle denenir.
 - Eşikler (Aşama 2) ekip talepleri kullanılmadan seçildi.
 - 10 talep küçük bir deneme sayısıdır; raporda kesin başarı gibi sunulmaz. PROJE.md'deki hedef 30–50 taleptir.
