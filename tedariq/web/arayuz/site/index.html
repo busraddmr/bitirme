@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TedarIQ · Neden bu tedarikçi, görün</title>
+<meta name="description" content="TedarIQ geçmiş siparişlerinizi inceler, tedarikçilerinizi karşılaştırır ve önerisinin nedenini gösterir.">
+<link rel="icon" href="logo.svg">
+<link rel="preload" href="yazi-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window)document.documentElement.classList.add('hareketli')</script>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="kahraman">
+  <img class="zemin" src="depo.jpg" srcset="depo-kucuk.jpg 1000w, depo.jpg 1914w" sizes="(max-width: 900px) 200vw, 100vw" alt="Depoda rafların arasında tablete bakan bir çalışan" fetchpriority="high">
+  <div class="perde"></div>
+  <nav class="kap ust" aria-label="Site">
+    <a class="marka" href="./"><img src="logo.svg" alt="" width="28" height="28"><span>Tedar<b>IQ</b></span></a>
+    <div class="baglantilar"><a href="#nasil">Nasıl çalışır?</a><a href="#kimler">Kimler için?</a><a href="#sorular">Sorular</a></div>
+    <a class="giris" href="giris.html">Giriş yap</a>
+    <a class="dugme" href="../index.html">Demoyu aç</a>
+  </nav>
+  <div class="kap vitrin">
+    <div class="soz">
+      <h1><span>Rafta 200 kutu var.</span> <em>Kalanı kimden?</em></h1>
+      <p>TedarIQ geçmiş siparişlerinizi inceler, tedarikçilerinizi karşılaştırır ve önerisinin nedenini gösterir.</p>
+    </div>
+  </div>
+  <div class="kap talep-kap">
+    <div class="talep">
+      <div class="cumle"><small>İhtiyacınızı yazın</small><p aria-label="1.000 kutu dörtlü verem ilacı lazım, elimizde 200 kutu var."><span id="yazi" aria-hidden="true">1.000 kutu dörtlü verem ilacı lazım, elimizde 200 kutu var.</span><i aria-hidden="true"></i></p></div>
+      <a class="dugme" href="../index.html#talep">Talebi incele</a>
+    </div>
+  </div>
+</header>
+
+<main id="icerik">
+<section class="gece" id="nasil">
+  <div class="kap iki">
+    <div class="anlatim">
+      <h2>Her önerinin bir fişi var.</h2>
+      <p>Ne istendiği, ne hesaplandığı, hangi firmaların kıyaslandığı ve neden birinin seçildiği tek sayfada durur.</p>
+      <ol>
+        <li><b>Yazın.</b> İhtiyacı bir cümleyle ya da formla girin.</li>
+        <li><b>Karşılaştırın.</b> Fiyat, teslim süresi ve zamanında teslim yan yana gelir.</li>
+        <li><b>Karar verin.</b> Onaylayın, başka firma seçin ya da reddedin. Kararınız kaydedilir.</li>
+      </ol>
+      <p class="vurgulu">Sipariş gönderilmez. Kararı siz verirsiniz.</p>
+    </div>
+    <div class="fis">
+      <div class="fis-bas"><h3>Karar fişi</h3><small>Örnek veri</small></div>
+      <dl>
+        <div class="satir"><dt>Ürün</dt><dd>Dörtlü verem ilacı, 672 tablet</dd></div>
+        <div class="satir"><dt>Gereken − eldeki</dt><dd>1.000 − 200</dd></div>
+        <div class="satir"><dt>Alınacak</dt><dd>800 kutu</dd></div>
+        <div class="satir secili"><dt>Firma A</dt><dd>59,25 $ · 136 gün</dd></div>
+        <div class="satir"><dt>Firma B</dt><dd>64,61 $ · 165 gün</dd></div>
+        <div class="satir"><dt>Firma C</dt><dd>64,67 $ · 189 gün</dd></div>
+        <div class="satir"><dt>Firma D</dt><dd>66,04 $ · 261 gün</dd></div>
+      </dl>
+      <div class="satir sonuc"><p>Öneri: Firma A</p><small>Ortanca kutu fiyatı en düşük, ortanca teslim süresi en kısa. 18 siparişinin 9 tanesi zamanında gelmiş.</small></div>
+      <div class="satir kararlar" aria-hidden="true"><span class="dugme">Onayla</span><span class="dugme bos">Reddet</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="yari" id="kimler">
+  <img src="masa.jpg" alt="Masasında sipariş listesini inceleyen biri ve ekranda tedarikçi karşılaştırması" loading="lazy">
+  <div class="yari-yazi belir">
+    <h2>Kendi kayıtlarınız konuşur.</h2>
+    <p>Düzenli alım yapan şirketler için. Excel ya da CSV dosyanızdaki sipariş geçmişi yeterli; öneri sizin ödediğiniz fiyatlara ve gördüğünüz teslim sürelerine dayanır.</p>
+    <div class="rakamlar">
+      <div><b data-say="41688">41.688</b><span>sipariş</span></div>
+      <div><b data-say="310">310</b><span>ürün</span></div>
+      <div><b data-say="76">76</b><span>tedarikçi</span></div>
+    </div>
+    <p class="not">Demodaki sağlık alımı örnek verisi. Sistem bu veriyle denendi.</p>
+  </div>
+</section>
+
+<section class="kiyas">
+  <div class="kap belir">
+    <h2>En ucuz olan her zaman en hızlı gelmez.<br>İkisini yan yana görün.</h2>
+    <div class="karsi">
+      <div class="kazanan"><h3>Firma A · öneri</h3><b>59,25 $</b><p>136 gün ortanca teslim<br>18 siparişin 9’u zamanında</p></div>
+      <div><h3>Firma B</h3><b>64,61 $</b><p>165 gün ortanca teslim<br>6 siparişin 3’ü zamanında</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sorular" id="sorular">
+  <div class="kap dar belir">
+    <h2>Sorular</h2>
+    <details><summary>TedarIQ sipariş gönderir mi?</summary><p>Hayır. Yalnızca önerir ve nedenini gösterir. Kararı siz verirsiniz.</p></details>
+    <details><summary>Az kayıtlı bir firma da önerilir mi?</summary><p>Hayır. 5’ten az siparişi olan firma sıralamaya girmez, ayrı listede gösterilir. Yeterli kayıt yoksa sistem bunu açıkça söyler.</p></details>
+    <details><summary>Dosyam nereye gider?</summary><p>Yüklediğiniz sipariş dosyası sistemin çalıştığı bilgisayarda kalır. Dil modeli bağlıysa yalnızca yazdığınız talep cümlesi o hizmete gönderilir.</p></details>
+    <details><summary>Sadece sağlık sektörü için mi?</summary><p>Hayır. Sütunlarınızı eşleştirerek kendi sipariş dosyanızı yüklersiniz. Demodaki örnek veri sağlık alımlarından gelir.</p></details>
+  </div>
+</section>
+
+<section class="son">
+  <div class="kap"><div class="cagri belir"><h2>Örnek veriyle kendiniz deneyin</h2><a class="dugme beyaz" href="../index.html">Demoyu aç</a></div></div>
+</section>
+</main>
+<footer class="kap">TedarIQ sipariş göndermez. Kararı siz verirsiniz.</footer>
+<script src="site.js" defer></script>
+</body>
+</html>

@@ -3,8 +3,8 @@ import { iste, mesajGoster, oge } from "./ortak.js";
 
 let sayac = 0;
 
-// dugmeSinifi: listede her satırda ana düğme olmasın diye değiştirilebilir.
-export function kararAlani(kap, istek, oneri, dugmeSinifi = "ana") {
+// onayYazisi ve notYaz: alım listesi kartında firma adı ile not zaten sayfada yazar, düğme satırı kısa kalır.
+export function kararAlani(kap, istek, oneri, { onayYazisi = `${oneri.oneri} firmasını onayla`, notYaz = true } = {}) {
   sayac += 1;
   const onek = `karar-${sayac}`;
   const firmalar = [...oneri.firmalar, ...oneri.az_kayit].map((f) => f.firma).filter((f) => f !== oneri.oneri);
@@ -42,8 +42,8 @@ export function kararAlani(kap, istek, oneri, dugmeSinifi = "ana") {
   const dugme = (yazi, sinif, tikla) => oge("button", { type: "button", class: sinif, onclick: tikla }, yazi);
   kap.replaceChildren(
     oge("div", { class: "dugmeler" },
-      oneri.oneri ? dugme(`${oneri.oneri} firmasını onayla`, dugmeSinifi, () => kaydet(oneri.oneri)) : null,
+      oneri.oneri ? dugme(onayYazisi, "ana", () => kaydet(oneri.oneri)) : null,
       firmalar.length ? dugme(oneri.oneri ? "Başka firma seç" : "Firma seç", "ikinci", () => formAc(true)) : null,
       dugme("Reddet", "ikinci", () => formAc(false))),
-    formYeri, hata, oge("p", { class: "ikincil" }, "Onay yalnızca kararınızı kaydeder, sipariş göndermez."));
+    formYeri, hata, ...(notYaz ? [oge("p", { class: "ikincil" }, "Onay yalnızca kararınızı kaydeder, sipariş göndermez.")] : []));
 }

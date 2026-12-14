@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TedarIQ</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="site/logo.svg">
   <link rel="stylesheet" href="stil.css">
 </head>
 <body>
   <header class="ust">
-    <strong class="marka">TedarIQ</strong>
+    <a class="marka" href="site/"><img src="site/logo.svg" alt="" width="30" height="30"><span>Tedar<b>IQ</b></span></a>
     <nav aria-label="Ekranlar">
       <a href="#liste">Alım listesi</a>
       <a href="#talep">Yeni talep</a>
@@ -25,18 +25,14 @@
     <p id="genel-hata" class="hata" role="alert" hidden></p>
 
     <section id="ekran-liste" hidden>
-      <h1>Alım listesi</h1>
+      <div class="baslik-satiri">
+        <h1>Alım listesi</h1>
+        <div id="liste-ulke" class="alan"><label for="l-ulke">Teslim ülkesi</label><select id="l-ulke" data-ulke></select></div>
+      </div>
       <p id="liste-ozeti" class="buyuk" role="status"></p>
-      <div id="liste-ulke" class="alan dar"><label for="l-ulke">Teslim ülkesi (gecikme riski için)</label><select id="l-ulke" data-ulke></select></div>
       <div id="liste-satirlari"></div>
       <details id="liste-kararli" hidden><summary></summary><ul></ul></details>
-      <section id="liste-analiz" hidden>
-        <h2>Geçmiş alımlarda dikkat çekenler</h2>
-        <p class="ikincil">Daha ucuz bir firma kayıtlıyken verilen siparişler. Geçmiş siparişlerinizden kendiliğinden hazırlanır.</p>
-        <div class="tablo-kabi" tabindex="0" role="region" aria-label="Dikkat çeken ürünler"><table id="liste-analiz-tablosu"></table></div>
-        <p><a href="#analiz">Tümünü incele</a></p>
-      </section>
-      <p class="ikincil son-not">TedarIQ sipariş göndermez. Kararı siz verirsiniz.</p>
+      <p class="ikincil son-not">Geçmiş sonuçlar geleceği garanti etmez. Onay yalnızca kararınızı kaydeder, sipariş gönderilmez.</p>
     </section>
 
     <section id="ekran-veriler" hidden>

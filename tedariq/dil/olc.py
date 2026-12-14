@@ -21,7 +21,7 @@ from tedariq.dil.servis import eslesmeyi_bul
 from tedariq.ortak.modeller import Talep, Urun
 
 TALEP_YOLU = Path(__file__).resolve().parents[2] / "testler" / "dil" / "talepler_ekip.csv"
-BUGUN = date(2026, 12, 13)  # GOREV_RAVZA.md: tüm taleplerde "bugün" 13.12.2026
+BUGUN = date(2026, 12, 13)  # tüm taleplerde "bugün" 13.12.2026
 YONTEMLER = ["kelime", "tfidf", "sozluk"]
 ALANLAR = ["miktar", "birim", "son_tarih"]
 DURUMLAR = {"bulundu", "emin_degil", "bulunamadi"}

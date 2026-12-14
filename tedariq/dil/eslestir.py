@@ -1,6 +1,6 @@
 """Ürün metnini katalogla eşleştirir; emin değilse aday gösterir, yoksa "bulunamadı" der.
 
-Karar sırası (GOREV_RAVZA.md, Aşama 2):
+Karar sırası:
 1. Etken madde benzerliği düşükse bulunamadi.
 2. Tekli ve birleşik ilaç karıştırılmaz.
 3. Doz veya (kutu birimli üründe) kutu yazılmamışsa ve birden çok seçenek varsa emin_degil.
