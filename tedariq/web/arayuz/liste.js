@@ -16,7 +16,7 @@ const bas = (yazi) => yazi[0].toLocaleUpperCase("tr-TR") + yazi.slice(1);
 
 // Kartta kısa söylenen uyarılar; listede olmayanlar sunucudan geldiği gibi yazar.
 const KISA_UYARI = {
-  "Puanlar birbirine yakın. Kararınızı vermeden önce güncel fiyatları sorun.": "Fiyatlar yakın, güncel fiyat sorun.",
+  "Puanlar birbirine yakın. Kararınızı vermeden önce güncel fiyatları sorun.": "Puanlar yakın, güncel fiyat sorun.",
 };
 
 // Önerilen firmanın fiyatı, süresi ve riski. Risk hesaplanamadıysa nedeni altında yazar.
