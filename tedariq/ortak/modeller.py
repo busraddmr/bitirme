@@ -10,12 +10,13 @@ class Urun(BaseModel):
 
     Tablet ve kapsülde ilaç + doz: kutu boş, kutu_adetleri dolu.
     Diğerlerinde ilaç + doz + kutu: birim "kutu", kutu_adetleri boş.
+    "adet" yalnızca şirketin yüklediği dosyada olur; kutudaki adet biliniyorsa kutu_adetleri dolar.
     """
     kod: str
     grup: str
     ad: str
     doz: str
-    birim: Literal["tablet", "kapsül", "kutu"]
+    birim: Literal["tablet", "kapsül", "kutu", "adet"]
     kutu: str = ""
     kutu_adetleri: list[int] = Field(default_factory=list)
 

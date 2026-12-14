@@ -2,14 +2,14 @@
 
 Ürün yalnızca kod ya da tam ad ile eşleşir. Benzer ada bakıp tahmin yapılmaz; bulunamayan satırı kullanıcı seçer.
 """
-import csv
 import io
 import re
-import unicodedata
-from zipfile import BadZipFile
 
-from openpyxl import Workbook, load_workbook
+from openpyxl import Workbook
 from openpyxl.styles import Font
+
+from tedariq.veri import tablo_oku
+from tedariq.veri.tablo_oku import DosyaOkunamadi, sade
 
 EN_COK_SATIR = 5000
 SUTUNLAR = {   # alan → şirket dosyalarında görülebilecek başlıklar (sade yazımla)
@@ -25,43 +25,8 @@ SAYILAR = {"miktar": "Stok", "en_az": "En az miktar", "hedef": "Hedef stok", "ku
 SABLON_BASLIKLARI = ["Ürün kodu", "Ürün", "Stok", "En az", "Hedef", "Birim", "Kutudaki adet"]
 
 
-class DosyaOkunamadi(ValueError):
-    """Kullanıcıya gösterilecek dosya hatası."""
-
-
-def sade(metin):
-    """Büyük/küçük harf, Türkçe harf, noktalama ve boşluk farkını yok sayar."""
-    metin = unicodedata.normalize("NFKD", str(metin or "").replace("İ", "i").replace("I", "i").lower())
-    metin = "".join(h for h in metin if not unicodedata.combining(h)).replace("ı", "i")
-    return " ".join(re.sub(r"[^\w.+/%]+", " ", metin).split())
-
-
 def urun_adi(u):
     return ", ".join(p for p in (u.ad, u.doz.replace(" | ", " · "), u.kutu) if p)
-
-
-def _excel_satirlari(icerik):
-    try:
-        kitap = load_workbook(io.BytesIO(icerik), read_only=True, data_only=True)
-    except (BadZipFile, KeyError, ValueError, OSError) as hata:
-        raise DosyaOkunamadi("Bu dosyayı açamadık. Excel (.xlsx) ya da CSV dosyası yükleyin.") from hata
-    try:
-        yield from kitap.worksheets[0].iter_rows(values_only=True)
-    finally:
-        kitap.close()
-
-
-def _csv_satirlari(icerik):
-    for kodlama in ("utf-8-sig", "cp1254"):   # Türkçe Excel'in CSV kaydı çoğunlukla cp1254'tür
-        try:
-            metin = icerik.decode(kodlama)
-            break
-        except UnicodeDecodeError:
-            continue
-    else:
-        raise DosyaOkunamadi("Bu dosyayı açamadık. Excel (.xlsx) ya da CSV dosyası yükleyin.")
-    ilk = metin.split("\n", 1)[0]
-    return csv.reader(io.StringIO(metin), delimiter=max(";,\t", key=ilk.count))
 
 
 def _sutunlari_bul(baslik):
@@ -80,22 +45,16 @@ def _sutunlari_bul(baslik):
 
 def satirlari_oku(icerik, dosya_adi):
     """[{satir, kod, urun, miktar, ...}]: hücreler yazıldığı gibi. Stok yazılmamış satır atlanır."""
-    ad = dosya_adi.lower()
-    if not ad.endswith((".xlsx", ".csv")):
-        raise DosyaOkunamadi("Excel (.xlsx) ya da CSV dosyası yükleyin.")
-    satirlar = iter(_excel_satirlari(icerik) if ad.endswith(".xlsx") else _csv_satirlari(icerik))
-    try:
-        yerler = _sutunlari_bul(next(satirlar, ()))
-        sonuc = []
-        for no, satir in enumerate(satirlar, 2):
-            hucre = {alan: satir[i] if i < len(satir) else None for alan, i in yerler.items()}
-            if hucre["miktar"] is None or not str(hucre["miktar"]).strip():
-                continue   # şablonda doldurulmayan ürünler
-            sonuc.append({"satir": no, **hucre})
-            if len(sonuc) > EN_COK_SATIR:
-                raise DosyaOkunamadi(f"Dosyada en çok {EN_COK_SATIR} dolu satır olabilir.")
-    except csv.Error as hata:
-        raise DosyaOkunamadi("Bu dosyayı açamadık. Excel (.xlsx) ya da CSV dosyası yükleyin.") from hata
+    satirlar = tablo_oku.satirlar(icerik, dosya_adi)
+    yerler = _sutunlari_bul(next(satirlar, ()))
+    sonuc = []
+    for no, satir in enumerate(satirlar, 2):
+        hucre = {alan: satir[i] if i < len(satir) else None for alan, i in yerler.items()}
+        if hucre["miktar"] is None or not str(hucre["miktar"]).strip():
+            continue   # şablonda doldurulmayan ürünler
+        sonuc.append({"satir": no, **hucre})
+        if len(sonuc) > EN_COK_SATIR:
+            raise DosyaOkunamadi(f"Dosyada en çok {EN_COK_SATIR} dolu satır olabilir.")
     if not sonuc:
         raise DosyaOkunamadi("Dosyada stok yazılmış satır yok.")
     return sonuc

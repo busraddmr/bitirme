@@ -6,8 +6,11 @@ from threading import Lock
 
 from tedariq.ml.tahmin import RiskModeli, YeterliKayitYok
 from tedariq.veri import depo, kararlar
+from tedariq.veri.kaynak import ORNEK
 
 OLCUM = Path(__file__).resolve().parents[1] / "ml" / "olcum.json"
+# Global Fund ölçümü başka bir verinin başarısı gibi gösterilemez.
+SINANMADI = "Risk, sıralamayı değiştirmez. Bu tahmin yüklediğiniz veride sınanmadı; yalnızca ek bilgi olarak bakın."
 ULKE_YOK = "Gecikme riskini görmek için teslim ülkesini seçin."
 
 
@@ -19,16 +22,16 @@ def _sinama_notu():
 
 
 class RiskServisi:
-    def __init__(self, siparis_db, kullanici_db, bugun):
-        self.siparis_db, self.kullanici_db, self.bugun = siparis_db, kullanici_db, bugun
+    def __init__(self, kaynak, bugun):
+        self.kaynak, self.bugun = kaynak, bugun
         self._kilit, self._anahtar, self._model = Lock(), None, None
 
     def _modeli_getir(self):
-        anahtar = (self.bugun(), Path(self.siparis_db).stat().st_mtime_ns)
+        anahtar = (self.bugun(), self.kaynak.surum)
         with self._kilit:   # aynı anda gelen iki istek modeli iki kez eğitmesin
             if self._anahtar != anahtar:
                 try:
-                    self._model = RiskModeli(depo.tum_siparisler(self.siparis_db), self.bugun())
+                    self._model = RiskModeli(depo.tum_siparisler(self.kaynak.siparis_db), self.bugun())
                 except YeterliKayitYok as hata:
                     self._model = str(hata)
                 self._anahtar = anahtar
@@ -39,18 +42,18 @@ class RiskServisi:
         if not oneri["alim_gerekli"]:
             return oneri
         firmalar = oneri["firmalar"] + oneri["az_kayit"]
-        ulke, model = kararlar.ayar_getir("ulke", self.kullanici_db), None
+        ulke, model = kararlar.ayar_getir("ulke", self.kaynak.kullanici_db), None
         if not firmalar:
             notu = None
-        elif not ulke:
+        elif not ulke and depo.ulkeler(self.kaynak.siparis_db):
             notu = ULKE_YOK
         else:
             model = self._modeli_getir()
-            notu = model if isinstance(model, str) else _sinama_notu()
+            notu = model if isinstance(model, str) else _sinama_notu() if self.kaynak.ad == ORNEK else SINANMADI
         if model is None or isinstance(model, str):
             sonuclar = [None] * len(firmalar)
         else:
-            sonuclar = model.tahmin([self._girdi(oneri, f, ulke, son_tarih) for f in firmalar])
+            sonuclar = model.tahmin([self._girdi(oneri, f, ulke or "", son_tarih) for f in firmalar])
         for f, risk in zip(firmalar, sonuclar):
             f["risk"] = risk
         return {**oneri, "risk_notu": notu}

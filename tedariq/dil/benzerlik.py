@@ -76,7 +76,9 @@ class SozlukTfidf(TfidfBenzerligi):
         self.turkce = [(t, sira[e]) for t, e in self.sozluk if " " not in t and e in sira]
         # Türkçe harf parçaları da öğrenilsin ki yazım hatalı Türkçe kelime kaybolmasın.
         super().hazirla(katalog_kelimeleri, [t for t, _ in self.turkce])
-        self.turkce_vektorleri = self.vektorlestirici.transform([t for t, _ in self.turkce])
+        # İlaç dışı bir katalogda sözlüğün hiçbir karşılığı bulunmayabilir.
+        if self.turkce:
+            self.turkce_vektorleri = self.vektorlestirici.transform([t for t, _ in self.turkce])
 
     def on_isle(self, metin: str) -> str:
         for turkce, ingilizce in self.sozluk:

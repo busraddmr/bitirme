@@ -1,13 +1,14 @@
 // Geçmiş kararlar: liste, durum süzgeci ve o günkü önerinin değiştirilemeyen ayrıntısı.
-import { bul, dolar, iste, mesajGoster, oge, sayi, sayiHucresi, tabloyaYaz, tarih, urunAdi } from "./ortak.js";
+import { bul, iste, mesajGoster, oge, para, sayi, sayiHucresi, tabloyaYaz, tarih, urunAdi } from "./ortak.js";
 import { riskHucresi } from "./risk.js";
 
 const AYRINTI_BASLIKLARI = [["Tedarikçi"], ["Ortanca fiyat", "sayi"], ["Ortanca teslim", "sayi"], ["Zamanında teslim", "sayi"],
   ["Gecikme riski"], ["Puan", "sayi"], ["Son siparişleri (kayıt no)"]];
 
-function firmaSatiri(f, secilen) {
+// Para birimi karar günündekidir; sonradan başka para biriminde dosya yüklenmiş olabilir.
+function firmaSatiri(f, secilen, birim) {
   return oge("tr", { class: f.firma === secilen ? "secili" : "" },
-    oge("td", { class: "metin" }, f.firma), sayiHucresi(dolar(f.fiyat)), sayiHucresi(`${sayi(f.gun)} gün`),
+    oge("td", { class: "metin" }, f.firma), sayiHucresi(para(f.fiyat, birim)), sayiHucresi(`${sayi(f.gun)} gün`),
     sayiHucresi(`%${sayi(f.oran * 100)}`, `${sayi(f.siparis_sayisi)} sipariş`), riskHucresi(f.risk),
     sayiHucresi(f.puan === undefined ? "–" : sayi(f.puan, 1)), oge("td", { class: "metin" }, f.son_siparisler.map((s) => s.kayit_no).join(", ")));
 }
@@ -17,7 +18,7 @@ export function kararlarEkrani() {
 
   function ayrintiCiz(k) {
     const o = k.ayrinti, a = o.agirlik, tablo = oge("table");
-    tabloyaYaz(tablo, AYRINTI_BASLIKLARI, [...o.firmalar, ...o.az_kayit].map((f) => firmaSatiri(f, k.secilen)));
+    tabloyaYaz(tablo, AYRINTI_BASLIKLARI, [...o.firmalar, ...o.az_kayit].map((f) => firmaSatiri(f, k.secilen, o.para)));
     bul("karar-ayrinti-basligi").textContent = `${tarih(k.tarih)}: ${urunAdi(k.urun)}`;
     bul("karar-ayrinti-icerik").replaceChildren(
       oge("p", { class: "hesap" }, k.hesap),

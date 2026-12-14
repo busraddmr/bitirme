@@ -144,7 +144,7 @@ Yukarıdan aşağıya bölümler:
 | Termin | Planlanan teslim | Kontrol edin |
 | (bulunamadı) | Gerçekleşen teslim | Eksik |
 
-4. Eksik bilgi uyarısı: `Gerçekleşen teslim tarihi yok. Tedarikçileri yalnızca fiyata göre kıyaslayabiliriz.`
+4. Eksik bilgi uyarısı: `Devam etmek için gerekli: Gerçekleşen teslim.` (14.12.2026: ilk sürümde teslim tarihleri zorunludur; yalnız fiyatla kıyas yapılmaz.)
 5. Ana düğme: `Eşleştirmeyi onayla`
 6. Yükleme bitince özet satırı: `41.688 sipariş · 310 ürün · 76 tedarikçi`
 

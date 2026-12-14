@@ -180,11 +180,12 @@ Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 | Gecikme riski modelinin (ML) eklenmesi; riskin nedeni de gösterilir | Ekip onayladı, metin yazılacak |
 | Şirketlere tanıtım yapan açılış sayfası ve demo girişi | Büşra istedi; Ravza onaylayacak, danışmana bilgi verilecek |
 | Excel'den stok yükleme, hazır alım listesi, geçmiş alım analizi | Büşra istedi; Ravza onaylayacak, danışmana bilgi verilecek |
+| Şirketin sipariş geçmişini Excel/CSV ile yüklemesi | Eklendi; Ravza onaylayacak, danışmana bilgi verilecek |
 | Dört kolay ek ve gelecek planı | Ekip onayladı, metin yazılacak |
 
 ## 9. Şu anki adım
 
-**Durum (14.12.2026):** İki parça Büşra'nın bilgisayarında birleşti, 316 testin hepsi geçti. Birleşmiş hali henüz GitHub'daki `main` dalına gönderilmedi. Sırada ekranların görünümü var. Görevler: `GOREV_BUSRA.md`, `GOREV_RAVZA.md`. Ortak kurallar ve birleştirme: `ORTAK.md`.
+**Durum (14.12.2026):** İki parça Büşra'nın bilgisayarında birleşti, şirket verisi yükleme eklendi, 382 testin hepsi geçti. Birleşmiş hali henüz GitHub'daki `main` dalına gönderilmedi. Sırada ekranların görünümü var. Görevler: `GOREV_BUSRA.md`, `GOREV_RAVZA.md`. Ortak kurallar ve birleştirme: `ORTAK.md`.
 
 Büşra'nın tarafında iki ekranlı ilk sürüm:
 
@@ -193,7 +194,9 @@ Büşra'nın tarafında iki ekranlı ilk sürüm:
 
 Sonradan eklenenler (13.12.2026): hazır alım listesi (ilk açılan ekran), Excel'den stok yükleme, geçmiş alım analizi, gecikme riski ve karar kaydı. Anlatım: `docs/anlatim/06_yeni_ekranlar.md`.
 
-Cümleyle talep yazma (Ravza'nın parçası) siteye eklendi. Varsayılan olarak kurallı yöntemle çalışır; `.env` ile Groq veya Ollama açılabilir (`docs/anlatim/dil_03_dil_modeli.md`). Gerçek modelle başarı henüz ölçülmedi. Bekleyen kararlar: `GUNLUK_BUSRA.md`, `GUNLUK_RAVZA.md`. Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
+**Veriler ekranı (14.12.2026):** Şirket sipariş geçmişini Excel ya da CSV ile yükler; sütunları eşleştirir, önizler, onaylar. Gerçek bir şirket dosyasıyla denenmedi, yalnızca Global Fund kayıtlarından hazırlanmış deneme dosyasıyla denendi. Anlatım: `docs/anlatim/07_veri_yukleme.md`.
+
+Cümleyle talep yazma (Ravza'nın parçası) siteye eklendi. Varsayılan olarak kurallı yöntemle çalışır; `.env` ile Groq veya Ollama açılabilir (`docs/anlatim/dil_03_dil_modeli.md`). Gerçek modelle küçük bir deneme yapıldı; başarı ölçümü için ekibin 10 talebi bekleniyor (`docs/anlatim/dil_05_olcum.md`). Bekleyen kararlar: `GUNLUK_BUSRA.md`, `GUNLUK_RAVZA.md`. Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
 
 Rapor Word olarak `rapor/` klasöründedir (`GOREV_RAPOR.md`). Açık işler: `rapor/NOTLAR.md`.
 
@@ -211,5 +214,6 @@ Rapor Word olarak `rapor/` klasöründedir (`GOREV_RAPOR.md`). Açık işler: `r
 - Gecikme riski için lojistik regresyon kullanılır.
 
 **Karar bekleyenler**
+- `Urun.birim` değerlerine `adet` eklendi; Ravza onaylayacak.
 - Puan formülü ne olacak? Tasarım dosyasındaki formül geçicidir.
 - Planlanan tarihten kaç gün sonrası "geç" sayılacak?

@@ -11,7 +11,9 @@ export function urunSecici(kap, kimlik, urunler, secilince) {
     id: kimlik, role: "combobox", autocomplete: "off", "aria-expanded": "false", "aria-autocomplete": "list",
     "aria-controls": liste.id, "aria-describedby": `${kimlik}-not`,
   });
-  const not = oge("small", { id: `${kimlik}-not`, class: "ikincil" }, "Ürün adları kayıtlardaki gibi İngilizcedir. Örnek: isoniazid 300");
+  const not = oge("small", { id: `${kimlik}-not`, class: "ikincil" }, 
+    // Yüklenen dosyadaki ürünlerin grubu yoktur; ilaç örneği onlara uymaz.
+    urunler.some((u) => u.grup) ? "Ürün adları kayıtlardaki gibi İngilizcedir. Örnek: isoniazid 300" : "Dosyanızdaki ürün adını ya da kodunu yazın.");
   kap.replaceChildren(oge("label", { for: kimlik }, "Ürün"), girdi, liste, not);
 
   function kapat() {
@@ -47,7 +49,7 @@ export function urunSecici(kap, kimlik, urunler, secilince) {
   function ac() {
     const kelimeler = secilen ? [] : sade(girdi.value).split(/\s+/).filter(Boolean);
     const uyan = urunler.filter((u) => {
-      const metin = sade(`${urunAdi(u)} ${u.grup}`);
+      const metin = sade(`${urunAdi(u)} ${u.grup || u.kod}`); // yüklenen veride kodla da aranır
       return kelimeler.every((k) => metin.includes(k));
     });
     sonuclar = uyan.slice(0, EN_COK_SONUC);

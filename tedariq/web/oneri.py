@@ -68,6 +68,8 @@ def _fiyat_gosterimi(istek, urun):
         return 1, "kutu"
     if istek.birim == "kutu":
         return istek.kutu_adedi, f"{bicim(istek.kutu_adedi, 0)} {urun.birim}lik kutu".replace("kapsüllik", "kapsüllük")
+    if urun.birim == "adet":
+        return 1, "adet"
     return TABLET_FIYAT_ADEDI, f"{bicim(TABLET_FIYAT_ADEDI, 0)} {urun.birim}"
 
 
@@ -77,7 +79,7 @@ def siparis_satiri(s, carpan=1):
     return {**{a: s[a] for a in alanlar}, "fiyat": s["fiyat"] * carpan}
 
 
-def oneri_hazirla(istek, urun, siparisler, stok_kaydi, bugun):
+def oneri_hazirla(istek, urun, siparisler, stok_kaydi, bugun, para="$"):
     eksikleri_denetle(istek, urun, bugun)
     talep = _cevir(istek.miktar, istek.birim, urun, istek.kutu_adedi)
     hesap = _hesap(talep, _stok_miktari(istek, urun, stok_kaydi), istek, urun)
@@ -105,10 +107,11 @@ def oneri_hazirla(istek, urun, siparisler, stok_kaydi, bugun):
 
     return {
         "alim_gerekli": True, "hesap": hesap, "agirlik": agirlik, "fiyat_birimi": fiyat_birimi,
+        "para": para,
         "fiyat_carpani": carpan, "donem_baslangici": donem_baslangici,
         # Tek firma varken "öneriyoruz" demek, yapılmamış bir kıyaslamayı yapılmış gibi gösterir.
         "oneri": sirali[0]["firma"] if len(sirali) > 1 else None,
-        "gerekce": gerekce(sirali, carpan, fiyat_birimi),
+        "gerekce": gerekce(sirali, carpan, fiyat_birimi, para),
         "firmalar": [ekrana(f) for f in sirali], "az_kayit": [ekrana(f) for f in az_kayit],
         "uyarilar": genel_uyarilar(sirali, az_kayit, eski_kayitlar=donem_baslangici is None),
     }

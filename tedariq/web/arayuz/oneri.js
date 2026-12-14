@@ -2,7 +2,7 @@
 import { agirlikAyari } from "./agirlik.js";
 import { kararAlani } from "./karar.js";
 import { riskHucresi } from "./risk.js";
-import { bul, dolar, iste, mesajGoster, oge, sayi, tabloyaYaz, tarih } from "./ortak.js";
+import { bul, iste, mesajGoster, oge, para, sayi, tabloyaYaz, tarih } from "./ortak.js";
 
 const GUN_MS = 86400000;
 const FIRMA_BASLIKLARI = [["Tedarikçi"], ["Ortanca fiyat", "sayi"], ["Son fiyat", "sayi"], ["Ortanca teslim", "sayi"], ["Zamanında teslim", "sayi"]];
@@ -24,7 +24,7 @@ export function oneriEkrani(agirlikDegisti) {
   function firmaHucresi(f) {
     const tikla = () => { firmaSec(f.firma); bul("dayanak").scrollIntoView({ block: "nearest" }); };
     // Ürün zaten tek bir kutuysa kutu boyu bilgisi bir şey anlatmaz.
-    const kutular = cevap.urun.birim === "kutu" ? null : oge("small", {}, `Sattığı kutular: ${f.kutu_boylari.map((k) => sayi(k)).join(", ")}`);
+    const kutular = cevap.urun.birim === "kutu" || !f.kutu_boylari.length ? null : oge("small", {}, `Sattığı kutular: ${f.kutu_boylari.map((k) => sayi(k)).join(", ")}`);
     return oge("td", { class: "metin" },
       oge("button", { type: "button", class: "baglanti", "aria-pressed": String(f.firma === secili), onclick: tikla }, f.firma),
       kutular, ...f.uyarilar.map((u) => oge("span", { class: "uyari-yazi" }, u)));
@@ -36,7 +36,7 @@ export function oneriEkrani(agirlikDegisti) {
     const iyi = (alan) => Boolean(enIyi) && f[alan] === enIyi[alan];
     return oge("tr", { class: f.firma === secili ? "secili" : "" },
       enIyi ? hucre(String(i + 1)) : null, firmaHucresi(f),
-      hucre(dolar(f.fiyat), iyi("fiyat")), hucre(dolar(f.son_fiyat), iyi("son_fiyat"), tarih(f.son_tarih)),
+      hucre(para(f.fiyat), iyi("fiyat")), hucre(para(f.son_fiyat), iyi("son_fiyat"), tarih(f.son_tarih)),
       hucre(`${sayi(f.gun)} gün`, iyi("gun")),
       hucre(`%${sayi(f.oran * 100)}`, iyi("oran"), `${sayi(f.siparis_sayisi)} siparişten ${sayi(f.zamaninda)}`),
       riskVar() ? riskHucresi(f.risk) : null,
@@ -55,13 +55,18 @@ export function oneriEkrani(agirlikDegisti) {
   }
 
   function dayanakCiz(baslik, siparisler) {
-    const kutuUrun = cevap.urun.birim === "kutu"; // birim fiyat zaten kutu fiyatıdır, iki kez yazılmaz
-    const sutunlar = [["Kayıt no"], ["Sipariş"], ["Miktar", "sayi"], ["Kutu"], ["Kutu fiyatı", "sayi"],
-      ...(kutuUrun ? [] : [[`${cevap.fiyat_birimi} fiyatı`, "sayi"]]), ["Planlanan teslim"], ["Gerçekleşen teslim"], ["Sonuç"]];
+    // Birim fiyat zaten kutu fiyatıysa ya da dosyada kutu yazmıyorsa fiyat iki kez yazılmaz.
+    const kutuUrun = cevap.urun.birim === "kutu", kutuVar = !kutuUrun && siparisler.some((s) => s.kutu);
+    const tekFiyat = !kutuUrun && !kutuVar;
+    const sutunlar = [["Kayıt no"], ["Sipariş"], ["Miktar", "sayi"], ...(tekFiyat ? [] : [["Kutu"], ["Kutu fiyatı", "sayi"]]),
+      ...(kutuUrun ? [] : [[cevap.urun.birim === "adet" ? "Birim fiyat" : `${cevap.fiyat_birimi} fiyatı`, "sayi"]]), ["Planlanan teslim"], ["Gerçekleşen teslim"], ["Sonuç"]];
+    const kutulu = (s) => kutuUrun || Boolean(s.kutu);
     bul("dayanak-basligi").textContent = baslik;
     tabloyaYaz(bul("dayanak-tablosu"), sutunlar, siparisler.map((s) => oge("tr", {},
-      oge("td", {}, String(s.kayit_no)), oge("td", {}, tarih(s.siparis)), oge("td", { class: "sayi" }, `${sayi(s.kutu_miktari)} kutu`),
-      oge("td", {}, s.kutu), oge("td", { class: "sayi" }, dolar(s.kutu_fiyati)), kutuUrun ? null : oge("td", { class: "sayi" }, dolar(s.fiyat)),
+      oge("td", {}, String(s.kayit_no)), oge("td", {}, tarih(s.siparis)),
+      oge("td", { class: "sayi" }, `${sayi(s.kutu_miktari)} ${kutulu(s) ? "kutu" : cevap.urun.birim}`),
+      ...(tekFiyat ? [] : [oge("td", {}, s.kutu || "–"), oge("td", { class: "sayi" }, kutulu(s) ? para(s.kutu_fiyati) : "–")]),
+      kutuUrun ? null : oge("td", { class: "sayi" }, para(s.fiyat)),
       oge("td", {}, tarih(s.planlanan)), oge("td", {}, tarih(s.gerceklesen)), oge("td", {}, teslimSonucu(s)))));
   }
 

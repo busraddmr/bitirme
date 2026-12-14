@@ -75,16 +75,19 @@ def _talebe_cevir(metin: str, bugun: date, cevap: ModelCevabi) -> Talep:
     if cevap.birden_fazla_urun:
         urun, miktar, birim = None, None, None
         uyarilar.append(BIRDEN_FAZLA_URUN)
-    if cevap.son_tarih and cevap.son_tarih < bugun:
-        uyarilar.append(gecmis_tarih_uyarisi(cevap.son_tarih))
+    # "Haftaya cuma" gibi ifadelerde model günü yanlış hesapladı (14.12.2026 denemesi, 20 cümlede 3 hata).
+    # Takvim hesabı sabit kuralla yapılır; modelin tarihi yalnızca kural tarih bulamayınca kullanılır.
+    son_tarih = cikar_kural.cikar(metin, bugun).son_tarih or cevap.son_tarih
+    if son_tarih and son_tarih < bugun:
+        uyarilar.append(gecmis_tarih_uyarisi(son_tarih))
     return Talep(
         ham_metin=metin,
         urun_metni=urun,
         miktar=miktar,
         birim=birim,
         kutu_ici_adet=cevap.kutu_ici_adet,
-        son_tarih=cevap.son_tarih,
-        eksik_alanlar=eksik_alanlari(urun, miktar, birim, cevap.son_tarih),
+        son_tarih=son_tarih,
+        eksik_alanlar=eksik_alanlari(urun, miktar, birim, son_tarih),
         uyarilar=uyarilar,
     )
 

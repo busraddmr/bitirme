@@ -17,7 +17,7 @@ def stok_azaldi(stok, en_az):
 def firma_uyarilari(firma, bugun, son_gun=None, kutu_adedi=None):
     """Tek firmaya ait uyarılar. kutu_adedi: kullanıcının istediği kutu boyu."""
     uyarilar = []
-    if kutu_adedi and kutu_adedi not in firma["kutu_boylari"]:
+    if kutu_adedi and firma["kutu_boylari"] and kutu_adedi not in firma["kutu_boylari"]:
         uyarilar.append(f"Geçmişte {kutu_adedi} adetlik kutu satmamış.")
     if (bugun - date.fromisoformat(firma["son_tarih"])).days > ESKI_GUN:
         uyarilar.append("Son siparişi 2 yıldan eski.")

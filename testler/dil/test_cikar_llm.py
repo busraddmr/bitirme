@@ -146,3 +146,11 @@ def test_istemci_yoksa_kural_surumu(monkeypatch):
 def test_ayni_arayuz():
     # Kural ve model sürümü aynı biçimde çağrılır: cikar(metin, bugun) -> Talep.
     assert type(cikar(METIN, BUGUN)) is type(kural_cikar(METIN, BUGUN))
+
+
+def test_gun_adi_takvimden_hesaplanir_modele_birakilmaz():
+    class Yanlis:
+        def tamamla(self, talimat, mesaj):
+            return '{"urun_metni": "izoniazid", "miktar": 400, "birim": "kutu", "son_tarih": "2026-12-16"}'
+    talep = cikar("400 kutu izoniazid lazım, cuma gününe kadar.", date(2026, 12, 13), Yanlis())
+    assert talep.son_tarih == date(2026, 12, 18)

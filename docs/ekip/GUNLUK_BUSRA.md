@@ -73,3 +73,12 @@
 - GitHub'a gönderildi (`busraddmr/bitirme`, Büşra'nın isteğiyle). Eski projenin geçmişi korundu. `arsiv/` proje klasöründen `Desktop\tedariq-arsiv` içine taşındı.
 - Tasarım yalnızca bilgisayar ekranı için yapılacak; telefon görünümü istenmiyor (Büşra).
 - Ravza siteyi çalıştırmak için `veri/ham/` dosyasını Büşra'dan almalı; veri GitHub'da yoktur.
+
+## Şirket verisi yükleme (14.12.2026) – bitti
+- Yeni ekran: **Veriler**. Excel/CSV seçilir, sütunlar eşleştirilir, önizlenir, onaylanınca kaydedilir. Anlatım: `docs/anlatim/07_veri_yukleme.md`.
+- Test: 382 geçti. Yükleme, cümleyle talep ve karşılaştırma Chrome'da geçici klasörle denendi.
+- Deneme dosyası Global Fund kayıtlarından hazırlandı, şirket verisi değildir ve git'e girmez.
+- **KARAR GEREKİYOR (Ravza):** `ortak/modeller.py` içinde `Urun.birim` değerlerine `adet` eklendi (`ORTAK.md` de güncellendi). Ravza kendi tarafında aynısını yapmalı.
+- **KARAR GEREKİYOR (Ravza):** `tedariq/dil/` içinde üç değişiklik: ilaç dışı katalogda çökme düzeltildi; yüklenen veride yalnızca ürün kodu kesin sayılıyor; dil modeli açıkken tarihi önce kural hesaplıyor.
+- **EKSİK:** Ekibin yazacağı 10 talep (`testler/dil/talepler_ekip.csv`). Bu dosya olmadan dil parçasının başarısı ölçülemez.
+- **KARAR GEREKİYOR:** Gerçekleşen teslim tarihi zorunlu tutuldu; `SITE_TASARIM.md` yoksa yalnız fiyatla kıyaslanabileceğini yazıyordu.

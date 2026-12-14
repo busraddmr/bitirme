@@ -56,46 +56,46 @@ def _onizleme_satiri(s, eski):
     return {**s, "guncelleme": bool(eski), "hata": hata}
 
 
-async def _govde(istek):
+async def govde_oku(istek, en_cok=EN_COK_BAYT):
     icerik = bytearray()
     async for parca in istek.stream():
         icerik += parca
-        if len(icerik) > EN_COK_BAYT:
-            raise IstekHatasi("Dosya 5 MB'tan büyük olamaz.", 413)
+        if len(icerik) > en_cok:
+            raise IstekHatasi(f"Dosya {en_cok // 1024 ** 2} MB'tan büyük olamaz.", 413)
     return bytes(icerik)
 
 
-def adresleri_ekle(app, siparis_db, kullanici_db, urunu_bul):
+def adresleri_ekle(app, kaynak, urunu_bul):
     @app.get("/api/stok")
     def stok_listesi():
-        return stok_satirlari(siparis_db, kullanici_db)
+        return stok_satirlari(kaynak.siparis_db, kaynak.kullanici_db)
 
     @app.put("/api/stok")
     def stok_yaz(istek: StokIstegi):
         denetle(istek, urunu_bul(istek.urun_kod))
-        depo.stoklari_yaz([istek.model_dump()], kullanici_db)
+        depo.stoklari_yaz([istek.model_dump()], kaynak.kullanici_db)
         return {"mesaj": "Stok kaydedildi."}
 
-    @app.delete("/api/stok/{urun_kod}")
+    @app.delete("/api/stok/{urun_kod:path}")
     def stok_sil(urun_kod: str):
-        if not depo.stok_sil(urun_kod, kullanici_db):
+        if not depo.stok_sil(urun_kod, kaynak.kullanici_db):
             raise IstekHatasi("Bu ürün stok listesinde yok.", 404)
         return {"mesaj": "Ürün stok listesinden çıkarıldı."}
 
     @app.get("/api/stok/sablon")
     def stok_sablonu():
-        return Response(sablon(depo.urunleri_getir(siparis_db)), media_type=XLSX_TURU,
+        return Response(sablon(depo.urunleri_getir(kaynak.siparis_db)), media_type=XLSX_TURU,
                         headers={"Content-Disposition": 'attachment; filename="tedariq_stok.xlsx"'})
 
     @app.post("/api/stok/dosya")
     async def dosya_oku(istek: Request, ad: str):
         """Yalnızca okur ve gösterir; kullanıcı onaylamadan stok değişmez."""
-        icerik = await _govde(istek)
+        icerik = await govde_oku(istek)
         try:
-            satirlar = urunlere_bagla(satirlari_oku(icerik, ad), depo.urunleri_getir(siparis_db))
+            satirlar = urunlere_bagla(satirlari_oku(icerik, ad), depo.urunleri_getir(kaynak.siparis_db))
         except DosyaOkunamadi as hata:
             raise IstekHatasi(str(hata)) from hata
-        eskiler = {s["urun_kod"]: s for s in depo.stok_listesi(kullanici_db)}
+        eskiler = {s["urun_kod"]: s for s in depo.stok_listesi(kaynak.kullanici_db)}
         sonuc, gorulen = [], {}
         for s in satirlar:
             kod = s["urun"].kod if s["urun"] else None
@@ -109,12 +109,12 @@ def adresleri_ekle(app, siparis_db, kullanici_db, urunu_bul):
 
     @app.put("/api/stok/toplu")
     def toplu_yaz(istek: TopluStokIstegi):
-        urunler = {u.kod: u for u in depo.urunleri_getir(siparis_db)}
+        urunler = {u.kod: u for u in depo.urunleri_getir(kaynak.siparis_db)}
         if len({s.urun_kod for s in istek.satirlar}) < len(istek.satirlar):
             raise IstekHatasi("Aynı ürün listede iki kez var. Hiçbir satır kaydedilmedi.")
         for s in istek.satirlar:
             if s.urun_kod not in urunler:
                 raise IstekHatasi("Listede bulunmayan bir ürün var. Hiçbir satır kaydedilmedi.", 404)
             denetle(s, urunler[s.urun_kod])
-        depo.stoklari_yaz([s.model_dump() for s in istek.satirlar], kullanici_db)
+        depo.stoklari_yaz([s.model_dump() for s in istek.satirlar], kaynak.kullanici_db)
         return {"mesaj": f"{len(istek.satirlar)} ürünün stoğu kaydedildi."}

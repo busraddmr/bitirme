@@ -24,6 +24,7 @@ h1, h2, h3, p, li, td.metin { overflow-wrap: anywhere; }
 .ust a:hover { color: var(--vurgu); }
 .ust a[aria-current] { border-color: var(--vurgu); color: var(--vurgu); font-weight: 600; }
 .marka { font-size: 20px; }
+.ust #veri-bilgisi { color: var(--ikincil); font-size: 15px; }
 
 form { margin-bottom: var(--b3); }
 #talep-formu, #stok-formu { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--b2); align-items: start; }
@@ -91,6 +92,19 @@ a { color: var(--vurgu); }
 #yukleme td.metin { min-width: 260px; }
 #yukleme td input { width: 100%; text-align: left; }
 .satir-hatasi { display: block; color: var(--hata); font-size: 14px; white-space: normal; }
+.birakma { border: 1px dashed var(--kenar); border-radius: var(--kose); padding: var(--b3); margin: var(--b2) 0; max-width: 640px; }
+.birakma.uzerinde { border-color: var(--vurgu); background: var(--yuzey); }
+.birakma p { margin: var(--b1) 0; }
+#v-deneme-uyarisi { padding-left: var(--b2); margin-bottom: var(--b2); }
+.bilgi { background: var(--yuzey); border-radius: var(--kose); padding: 12px var(--b2); }
+.adim { border-top: 1px solid var(--cizgi); margin-top: var(--b3); padding-top: var(--b3); }
+.adim h3 { font-size: 17px; margin: var(--b3) 0 4px; }
+.adim td select { min-width: 190px; }
+.yan-yana { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--b2); margin: var(--b2) 0; align-items: end; }
+.yan-yana .alan { max-width: 480px; }
+.yan-yana:empty { display: none; }
+.onay { display: flex; gap: var(--b1); align-items: center; font-weight: 400; margin: var(--b2) 0; }
+.onay input { width: 20px; min-height: 20px; flex: none; accent-color: var(--vurgu); }
 .kalem { padding: var(--b3) 0; border-top: 1px solid var(--cizgi); }
 .kalem h2 { margin-bottom: 4px; }
 .kalem .oneri-yazisi { font-size: 18px; margin-top: var(--b1); }
@@ -105,7 +119,7 @@ summary { cursor: pointer; min-height: 32px; }
 @media (max-width: 600px) {
   main { padding: var(--b3) var(--b2) 64px; }
   .ust { padding: var(--b1) var(--b2); }
-  .ust > span { width: 100%; font-size: 14px; }
+  .ust > #veri-bilgisi { width: 100%; font-size: 14px; }
   .kaydirici { grid-template-columns: 1fr 56px; gap: 0 var(--b1); }
   .kaydirici label { grid-column: 1 / -1; }
   /* Stok alanları ekran dışında kalmasın: tablo satırı alt alta dizilir. */

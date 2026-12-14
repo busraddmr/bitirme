@@ -25,7 +25,8 @@ export function cumleKutusu(urunler, formuDoldur) {
     formuDoldur(talep, durum === "bulundu" ? katalogdan(eslesme.secilen) : null);
     const adaySor = durum === "emin_degil" && adaylar.length > 0;
     const uyarilar = [...talep.uyarilar];
-    if (talep.birim && !BILINEN_BIRIMLER.includes(talep.birim)) uyarilar.push(`“${talep.birim}” birimini çeviremedik. Kaç kutu ya da kaç tablet gerekiyor?`);
+    const bilinen = [...BILINEN_BIRIMLER, ...new Set(urunler.map((u) => u.birim))];
+    if (talep.birim && !bilinen.includes(talep.birim)) uyarilar.push(`“${talep.birim}” birimini çeviremedik. Kaç kutu ya da kaç tablet gerekiyor?`);
     kutu.replaceChildren(
       oge("p", {}, durum === "emin_degil" && !adaySor ? "Ürünü belirleyemedik. Listeden seçin." : MESAJ[durum]),
       adaySor ? adayListesi(talep, adaylar) : "",

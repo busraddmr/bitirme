@@ -28,6 +28,7 @@ Testler: `.venv\Scripts\python -m pytest` (veri yoksa gerçek veriyle yapılan t
 - **Stok:** Excel ya da CSV'den toplu yükleme, tek ürün ekleme.
 - **Geçmiş alımlar:** daha ucuz bir firma kayıtlıyken verilen siparişler.
 - **Kararlar:** verilen kararlar ve o günkü karşılaştırma.
+- **Veriler:** şirketin sipariş geçmişini Excel ya da CSV ile yükleme, örnek veri ile yüklenen veri arasında geçiş.
 
 ## Klasörler
 

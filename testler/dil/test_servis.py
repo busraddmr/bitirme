@@ -12,7 +12,7 @@ import pytest
 
 from tedariq.dil.katalog import katalogu_oku
 from tedariq.dil.servis import talebi_yorumla
-from tedariq.ortak.modeller import TalepYorumu
+from tedariq.ortak.modeller import TalepYorumu, Urun
 
 URUNLER = katalogu_oku()
 BUGUN = date(2026, 12, 13)
@@ -90,3 +90,22 @@ def test_deneme_komutu():
     assert sonuc.returncode == 0, sonuc.stderr
     assert "140a2e170a" in sonuc.stdout
     assert "bulundu" in sonuc.stdout
+
+
+# --- şirketin yüklediği, ilaç olmayan katalog ---
+def _sirket(*adlar):
+    return [Urun(kod=kod, grup="", ad=ad, doz="", birim="adet") for kod, ad in adlar]
+
+
+@pytest.mark.parametrize("adlar", [[("K1", "Rulman 6205")], [("1", "6204")], []])
+def test_ilac_disi_katalog_cokmez(adlar):
+    assert talebi_yorumla("20 adet rulman lazım", _sirket(*adlar), BUGUN).eslesme.durum != "bulundu"
+
+
+def test_yuklenen_katalogda_benzer_ad_sorulur_kod_kesindir():
+    urunler = _sirket(("RLM-05", "Rulman 6205"), ("HDY-46", "Hidrolik Yağ"))
+    y = talebi_yorumla("Rulman 6204 için 20 adet alalım", urunler, BUGUN)
+    assert y.eslesme.durum == "emin_degil" and y.eslesme.adaylar[0].urun.kod == "RLM-05" and y.talep.miktar == 20
+    y = talebi_yorumla("20 adet rlm-05 lazım.", urunler, BUGUN)
+    assert y.eslesme.durum == "bulundu" and y.eslesme.secilen.kod == "RLM-05"
+    assert talebi_yorumla("10 adet projektör lazım", urunler, BUGUN).eslesme.durum == "bulunamadi"

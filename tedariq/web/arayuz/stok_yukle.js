@@ -1,21 +1,11 @@
 // Stok dosyası yükleme: dosya okunur, sonuç gösterilir, kullanıcı onaylayınca kaydedilir.
-import { bul, iste, mesajGoster, oge, sayi, sayiHucresi, tabloyaYaz, urunAdi } from "./ortak.js";
+import { bul, dosyaGonder, iste, mesajGoster, oge, sayi, sayiHucresi, tabloyaYaz, urunAdi } from "./ortak.js";
 import { urunSecici } from "./urun_secici.js";
 
 const BASLIKLAR = [["Satır", "sayi"], ["Ürün"], ["Stok", "sayi"], ["En az", "sayi"], ["Hedef", "sayi"], ["Birim"], ["Durum"]];
 const yaz = (x) => (x === null ? "–" : sayi(x));
 
-async function dosyayiGonder(dosya, ad) {
-  let cevap;
-  try {
-    cevap = await fetch(`/api/stok/dosya?ad=${encodeURIComponent(ad)}`, { method: "POST", body: dosya });
-  } catch {
-    throw new Error("Dosya okunamadı. Dosya Excel'de açıksa kapatın, baslat.bat penceresinin açık olduğunu kontrol edin.");
-  }
-  const veri = await cevap.json().catch(() => ({}));
-  if (!cevap.ok) throw new Error(veri.mesaj || "Beklenmeyen bir hata oluştu.");
-  return veri.satirlar;
-}
+const dosyayiGonder = async (dosya, ad) => (await dosyaGonder("/api/stok/dosya", dosya, ad)).satirlar;
 
 export function stokYukleme(urunler, kaydedilince) {
   let satirlar = [], sira = 0; // sira: yeni dosya seçilince ya da vazgeçilince eski cevap yok sayılır

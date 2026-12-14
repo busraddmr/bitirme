@@ -2,12 +2,30 @@
 
 export const bul = (id) => document.getElementById(id);
 
+// Açık olan verinin para birimi ve sürümü; sayfa açılırken sunucudan gelir.
+let simge = "$", surum = "";
+export function veriyiTanit(yeniSimge, yeniSurum) { simge = yeniSimge; surum = yeniSurum; }
+// Başka sekmede veri değiştiyse sunucu bu başlıktan anlar ve isteği reddeder.
+const surumBasligi = () => (surum ? { "X-Veri-Surumu": surum } : {});
+
+export async function dosyaGonder(adres, dosya, ad) {
+  let cevap;
+  try {
+    cevap = await fetch(`${adres}?ad=${encodeURIComponent(ad)}`, { method: "POST", headers: surumBasligi(), body: dosya });
+  } catch {
+    throw new Error("Dosya okunamadı. Dosya Excel'de açıksa kapatın, baslat.bat penceresinin açık olduğunu kontrol edin.");
+  }
+  const veri = await cevap.json().catch(() => ({}));
+  if (!cevap.ok) throw new Error(veri.mesaj || "Beklenmeyen bir hata oluştu.");
+  return veri;
+}
+
 export async function iste(adres, yontem = "GET", govde) {
   let cevap;
   try {
     cevap = await fetch(adres, {
       method: yontem,
-      headers: govde ? { "Content-Type": "application/json" } : {},
+      headers: { ...surumBasligi(), ...(govde ? { "Content-Type": "application/json" } : {}) },
       body: govde ? JSON.stringify(govde) : undefined,
     });
   } catch {
@@ -21,7 +39,8 @@ export async function iste(adres, yontem = "GET", govde) {
 export const sayi = (x, basamak = 0) =>
   x.toLocaleString("tr-TR", { minimumFractionDigits: basamak, maximumFractionDigits: basamak });
 // Çok küçük fiyat 0,00 görünmesin diye dört basamağa çıkar.
-export const dolar = (x) => `${sayi(x, x < 0.1 ? 4 : 2)} $`;
+export const para = (x, birim = simge) => `${sayi(x, x < 0.1 ? 4 : 2)} ${birim}`;
+export const tutar = (x) => `${sayi(x)} ${simge}`; // büyük toplamlar kuruşsuz yazılır
 export const tarih = (iso) => iso.split("-").reverse().join(".");
 
 // Yazılar metin olarak basılır; veriden ya da kullanıcıdan gelen yazı kod olarak çalışamaz.

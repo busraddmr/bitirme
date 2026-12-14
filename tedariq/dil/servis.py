@@ -4,13 +4,14 @@ Bilgiyi çıkarır, ürünü eşleştirir, eksikleri bildirir. Stok bu fonksiyon
 Deneme: python -m tedariq.dil.servis "1.000 kutu izoniazid 300 mg lazım"
 """
 import argparse
+import re
 import sys
 from datetime import date
 
 from tedariq.dil import cikar_llm
 from tedariq.dil.cikar_kural import BIRDEN_FAZLA_URUN
 from tedariq.dil.eslestir import Eslestirici
-from tedariq.ortak.modeller import Eslesme, Talep, TalepYorumu, Urun
+from tedariq.ortak.modeller import Eslesme, Talep, TalepYorumu, Urun, UrunAdayi
 
 ESLESTIRME_YONTEMI = "sozluk"  # (c) sözlük + TF-IDF; Aşama 5'te üç yöntem karşılaştırılır
 
@@ -36,9 +37,34 @@ def eslesmeyi_bul(talep: Talep, eslestirici: Eslestirici) -> Eslesme:
     return eslestirici.eslestir(talep.urun_metni, talep.kutu_ici_adet)
 
 
+def kodla_bul(metin: str, urunler: list[Urun]) -> Urun | None:
+    """Cümlede yazan ürün kodu. Yalnızca rakamdan oluşan kod miktarla karışabileceği için aranmaz."""
+    kelimeler = set(re.findall(r"[^\s,;:'’()\"]+", metin.lower().rstrip(".!?")))
+    uyan = [u for u in urunler if len(u.kod) > 2 and not u.kod.isdigit() and u.kod.lower() in kelimeler]
+    return uyan[0] if len(uyan) == 1 else None
+
+
+def yuklenen_veride(eslesme: Eslesme, metin: str, urunler: list[Urun]) -> Eslesme:
+    """Şirketin yüklediği katalogda ürün yalnızca koduyla kesin seçilir; benzer ad aday olarak sorulur.
+
+    Eşikler ilaç adlarıyla seçildi. "Rulman 6204" yazana, listede yalnızca 6205 varken "bulundu" denmemeli.
+    """
+    urun = kodla_bul(metin, urunler)
+    if urun:
+        return Eslesme(durum="bulundu", secilen=urun, adaylar=[UrunAdayi(urun=urun, benzerlik=1)],
+                       gerekce=f"Cümlede {urun.kod} ürün kodu yazıyor.")
+    if eslesme.durum == "bulundu":
+        return Eslesme(durum="emin_degil", adaylar=eslesme.adaylar, gerekce="Ürün kodu yazılmadı; ürünü onaylayın.")
+    return eslesme
+
+
 def talebi_yorumla(metin: str, urunler: list[Urun], bugun: date) -> TalepYorumu:
     talep = cikar_llm.cikar(metin or "", bugun)
-    return TalepYorumu(talep=talep, eslesme=eslesmeyi_bul(talep, _eslestirici(urunler)))
+    eslesme = eslesmeyi_bul(talep, _eslestirici(urunler))
+    # Global Fund ürünlerinin grubu vardır; yüklenen dosyadan gelen ürünlerin grubu boştur.
+    if urunler and not any(u.grup for u in urunler):
+        eslesme = yuklenen_veride(eslesme, metin or "", urunler)
+    return TalepYorumu(talep=talep, eslesme=eslesme)
 
 
 def _yazdir(yorum: TalepYorumu) -> None:

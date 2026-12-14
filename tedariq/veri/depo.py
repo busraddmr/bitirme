@@ -24,6 +24,8 @@ SEMA = """
         firma TEXT, araci TEXT, ulke TEXT, navlun TEXT, miktar REAL, fiyat REAL, kutu TEXT, adet INTEGER,
         kutu_miktari REAL, kutu_fiyati REAL, siparis TEXT, planlanan TEXT, gerceklesen TEXT);
     CREATE INDEX siparis_urun ON siparis(urun_kod);
+    -- Verinin kendisiyle ilgili bilgiler: para birimi, yüklenen dosyanın adı ve tarihi.
+    CREATE TABLE bilgi (ad TEXT PRIMARY KEY, deger TEXT);
 """
 STOK_SEMASI = """CREATE TABLE IF NOT EXISTS stok (urun_kod TEXT PRIMARY KEY,
     miktar INTEGER NOT NULL CHECK (miktar >= 0), en_az INTEGER NOT NULL CHECK (en_az >= 0),
@@ -35,7 +37,7 @@ class VeriHazirDegil(Exception):
     """Sipariş veritabanı henüz üretilmemiş."""
 
 
-def siparis_db_yaz(urunler, siparisler, yol=SIPARIS_DB):
+def siparis_db_yaz(urunler, siparisler, yol=SIPARIS_DB, bilgi=None):
     # Önce geçici dosyaya yazılır; işlem yarıda kalırsa eldeki veritabanı bozulmaz.
     yol, gecici = Path(yol), Path(f"{yol}.gecici")
     gecici.unlink(missing_ok=True)
@@ -43,6 +45,7 @@ def siparis_db_yaz(urunler, siparisler, yol=SIPARIS_DB):
         bag.executescript(SEMA)
         bag.executemany("INSERT INTO urun VALUES (:kod,:grup,:ad,:doz,:birim,:kutu,:kutu_adetleri)", urunler)
         bag.executemany(f"INSERT INTO siparis VALUES ({','.join(':' + a for a in SIPARIS_ALANLARI)})", siparisler)
+        bag.executemany("INSERT INTO bilgi VALUES (?, ?)", (bilgi or {}).items())
         bag.commit()
     os.replace(gecici, yol)
 
@@ -74,6 +77,18 @@ def tum_siparisler(yol=SIPARIS_DB):
 
 def ulkeler(yol=SIPARIS_DB):
     return [s["ulke"] for s in _siparis_sorgu(yol, "SELECT DISTINCT ulke FROM siparis WHERE ulke <> '' ORDER BY ulke")]
+
+
+def bilgi_getir(yol=SIPARIS_DB):
+    """Para birimi ve dosya bilgisi. Bu tablo eklenmeden önce üretilmiş veride boş döner."""
+    if not Path(yol).exists() or not _siparis_sorgu(yol, "SELECT 1 FROM sqlite_master WHERE name = 'bilgi'"):
+        return {}
+    return {s["ad"]: s["deger"] for s in _siparis_sorgu(yol, "SELECT * FROM bilgi")}
+
+
+def sayilar(yol=SIPARIS_DB):
+    return _siparis_sorgu(yol, """SELECT COUNT(*) AS siparis, COUNT(DISTINCT urun_kod) AS urun,
+        COUNT(DISTINCT firma) AS firma FROM siparis""")[0]
 
 
 def siparis_sayisi(yol=SIPARIS_DB):

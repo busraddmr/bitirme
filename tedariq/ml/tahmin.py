@@ -31,7 +31,7 @@ class RiskModeli:
         # Henüz gelmemiş siparişin sonucu bilinmez.
         df = df[df["gerceklesen"] < bugun.isoformat()] if len(df) else df
         if len(df) < EN_AZ_KAYIT or hedef(df).nunique() < 2:
-            raise YeterliKayitYok(f"Gecikme tahmini için en az {EN_AZ_KAYIT:,} sipariş gerekir.".replace(",", "."))
+            raise YeterliKayitYok(f"Yeterli kayıt yok: gecikme tahmini için en az {EN_AZ_KAYIT:,} sipariş gerekir.".replace(",", "."))
         self.kayit_sayisi = len(df)
         self.firma_sayilari = df["firma"].value_counts()
         self.model, X = egit(df)

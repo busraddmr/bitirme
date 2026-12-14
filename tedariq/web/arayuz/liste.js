@@ -1,7 +1,8 @@
 // Alım listesi: azalan ürünler için hazır öneriler ve geçmiş alımlardan dikkat çekenler. İlk açılan ekran.
 import { kararAlani } from "./karar.js";
-import { bul, iste, oge, sayi, sayiHucresi, tabloyaYaz, tarih, urunAdi } from "./ortak.js";
+import { bul, iste, oge, sayi, sayiHucresi, tabloyaYaz, tarih, tutar, urunAdi } from "./ortak.js";
 import { riskCumlesi } from "./risk.js";
+import { ulkeVar } from "./ulke.js";
 
 const ILK_URUN = 3; // tamamı Geçmiş alımlar ekranındadır
 
@@ -47,7 +48,7 @@ export function listeEkrani(talebeGit) {
   function listeyiCiz({ stok_sayisi, satirlar }) {
     const bekleyen = satirlar.filter((s) => s.bekliyor), kararli = satirlar.filter((s) => !s.bekliyor);
     ozetiYaz(stok_sayisi, bekleyen.length);
-    bul("liste-ulke").hidden = !bekleyen.some((s) => s.oneri);
+    bul("liste-ulke").hidden = !ulkeVar() || !bekleyen.some((s) => s.oneri);
     bul("liste-satirlari").replaceChildren(...bekleyen.map(kalem));
     const kutu = bul("liste-kararli");
     kutu.hidden = !kararli.length;
@@ -60,7 +61,7 @@ export function listeEkrani(talebeGit) {
     bul("liste-analiz").hidden = !urunler.length;
     tabloyaYaz(bul("liste-analiz-tablosu"), [["Ürün"], ["Sipariş", "sayi"], ["Fiyat farkı", "sayi"]],
       urunler.slice(0, ILK_URUN).map((u) => oge("tr", {}, oge("td", { class: "metin" }, urunAdi(u.urun)),
-        sayiHucresi(sayi(u.siparis_sayisi)), sayiHucresi(`${sayi(u.fark)} $`))));
+        sayiHucresi(sayi(u.siparis_sayisi)), sayiHucresi(tutar(u.fark)))));
   }
 
   return {

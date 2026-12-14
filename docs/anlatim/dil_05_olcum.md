@@ -79,3 +79,17 @@ Kalan iki hata (düzeltilmedi; bu taleplere bakılarak düzeltilirse aynı talep
 ### İkinci düzeltme (13.12.2026)
 
 İki hata düzeltildi: ekli doz birimi ("400 miligramlık") doz sayılıyor; "ocağın 20'sine", "mart 3'üne" gibi tarih kalıpları tanınıyor. İki setle yapılan kontrolde bilgi çıkarma 27/27, 2. sette sözlük yöntemiyle doğru ürün 7/9 (en yüksek olası değer). Bu sayılar da ölçüm değildir; düzeltmeler bu taleplere bakılarak yapıldı.
+
+### Dil modeli denemesi (14.12.2026)
+
+**Bu da başarı ölçümü değildir;** aynı iki Claude seti (10'ar talep) kullanıldı. Model: Groq, `openai/gpt-oss-120b`. Ekibin 10 talebi (`talepler_ekip.csv`) henüz yazılmadı.
+
+| Bilgi çıkarma (miktar, birim, tarih) | 1. set | 2. set |
+|---|---|---|
+| Kural | 27/27 | 27/27 |
+| Dil modeli | 25/27 | 26/27 |
+
+- Kural bu taleplere bakılarak düzeltildi, bu yüzden sonucu iyimserdir. "Kural daha iyi" denemez.
+- Modelin cevabı hiçbir talepte reddedilmedi. Üç hatanın üçü de gün adlı tarihti ("cuma gününe kadar", "haftaya cuma", "gelecek hafta cuma").
+- **Düzeltme:** Tarihi artık önce kural hesaplar; kural bulamazsa modelin tarihi kullanılır. Düzeltmeden sonra model yeniden çalıştırılmadı.
+- Ürün bulma (sözlük): doğru ürün 6/9 ve 7/9, ilk 3 adayda 9/9 ve 9/9, yanlış "bulundu" 0.

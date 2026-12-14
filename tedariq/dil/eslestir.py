@@ -58,11 +58,13 @@ class Eslestirici:
         self.yontem_adi = yontem
         self.yontem = YONTEMLER[yontem]()
         self.esik, self.guclu_esik = ESIKLER[yontem]
-        self.katalog = katalogu_hazirla(urunler)
+        # Adında hiç kelime olmayan ürün ("6204") ada göre eşleştirilemez; listeden elle seçilir.
+        self.katalog = [o for o in katalogu_hazirla(urunler) if o.etkenler]
         kelimeler = {k for o in self.katalog for e in o.etkenler for k in [e.ana, *e.takma, *e.ek]}
         self.kelimeler = sorted(kelimeler)
         self.kelime_sirasi = {k: i for i, k in enumerate(self.kelimeler)}
-        self.yontem.hazirla(self.kelimeler)
+        if self.kelimeler:
+            self.yontem.hazirla(self.kelimeler)
 
     # --- 1-2. Etken madde puanı ----------------------------------------------
 
@@ -123,7 +125,7 @@ class Eslestirici:
 
     def eslestir(self, urun_metni: str | None, kutu_ici_adet: int | None = None) -> Eslesme:
         sorgu = sorguyu_coz(self.yontem.on_isle(normallestir(urun_metni or "")))
-        if not sorgu.ad_kelimeleri:
+        if not sorgu.ad_kelimeleri or not self.kelimeler:
             return self._bulunamadi("Ürün adı anlaşılamadı.")
         sorgu, yok_sayilan, en_yakin = self._ad_kelimelerini_ayir(sorgu)
         if not sorgu.ad_kelimeleri:

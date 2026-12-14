@@ -16,8 +16,9 @@
       <a href="#stok">Stok</a>
       <a href="#analiz">Geçmiş alımlar</a>
       <a href="#kararlar">Kararlar</a>
+      <a href="#veriler">Veriler</a>
     </nav>
-    <span id="veri-bilgisi" class="ikincil"></span>
+    <a id="veri-bilgisi" class="ikincil" href="#veriler" title="Veriyi değiştir"></a>
   </header>
 
   <main>
@@ -36,6 +37,64 @@
         <p><a href="#analiz">Tümünü incele</a></p>
       </section>
       <p class="ikincil son-not">TedarIQ sipariş göndermez. Kararı siz verirsiniz.</p>
+    </section>
+
+    <section id="ekran-veriler" hidden>
+      <h1>Şirket verisini yükleyin</h1>
+      <p id="v-sonuc" class="bilgi" role="status" hidden></p>
+      <p>ERP'nizden aldığınız Excel ya da CSV dosyasını seçin. <span class="ikincil">Dosya bu bilgisayarda kalır, internete gönderilmez.</span></p>
+      <div id="v-birakma" class="birakma">
+        <label for="v-dosya">Dosya seç</label>
+        <input id="v-dosya" type="file" accept=".xlsx,.csv">
+        <p class="ikincil">Dosyayı buraya da bırakabilirsiniz. En çok 20 MB, 50.000 satır.</p>
+        <a href="/api/veriler/sablon" download>Örnek şablonu indir</a>
+      </div>
+      <p id="v-yok" class="ikincil" hidden>Henüz kendi dosyanızı yüklemediniz.</p>
+      <p id="v-deneme-uyarisi" class="uyari" hidden></p>
+      <p id="v-durum" role="status" hidden></p>
+      <p id="v-hata" class="hata" role="alert" hidden></p>
+
+      <section id="v-sayfa-adimi" hidden>
+        <p id="v-dosya-adi"></p>
+        <div class="alan dar" id="v-sayfa-alani"><label for="v-sayfa">Siparişler hangi sayfada?</label><select id="v-sayfa"></select></div>
+      </section>
+
+      <section id="v-sutun-adimi" class="adim" hidden>
+        <h2 id="v-sutun-basligi">Sütunları eşleştirin</h2>
+        <p class="ikincil">Tanıdığımız sütunları biz seçtik. Yanlış olanı değiştirin.</p>
+        <div class="tablo-kabi" tabindex="0" role="region" aria-label="Sütun eşleştirme tablosu"><table id="v-sutun-tablosu"></table></div>
+        <div id="v-sabitler" class="yan-yana"></div>
+        <p id="v-eksik" class="uyari-yazi" hidden></p>
+        <button type="button" class="ana" id="v-eslesme-onayla">Eşleştirmeyi onayla</button>
+      </section>
+
+      <section id="v-onizleme-adimi" class="adim" hidden>
+        <h2 id="v-onizleme-basligi">Önizleme</h2>
+        <p id="v-ozet" class="buyuk" role="status"></p>
+        <div id="v-sorular" class="yan-yana"></div>
+        <p id="v-engel" class="hata" role="alert" hidden></p>
+        <div id="v-cikanlar">
+          <h3>Alınmayacak satırlar</h3>
+          <div class="tablo-kabi" tabindex="0" role="region" aria-label="Alınmayacak satırlar"><table id="v-cikan-tablosu"></table></div>
+        </div>
+        <div id="v-ornekler">
+          <h3>Alınacak ilk siparişler</h3>
+          <div class="tablo-kabi" tabindex="0" role="region" aria-label="Alınacak siparişlerden örnekler"><table id="v-ornek-tablosu"></table></div>
+        </div>
+        <div id="v-kaydet-alani">
+          <label id="v-uzerine-alani" class="onay"><input id="v-uzerine" type="checkbox"> <span id="v-uzerine-yazisi"></span></label>
+          <div class="dugmeler">
+            <button type="button" class="ana" id="v-kaydet"></button>
+            <button type="button" class="ikinci" id="v-vazgec">Vazgeç</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="adim">
+        <h2>Yüklü veriler</h2>
+        <p class="ikincil">Her verinin siparişleri, stoğu ve kararları ayrıdır.</p>
+        <div class="tablo-kabi" tabindex="0" role="region" aria-label="Yüklü veriler"><table id="v-kaynak-tablosu"></table></div>
+      </section>
     </section>
 
     <section id="ekran-analiz" hidden>

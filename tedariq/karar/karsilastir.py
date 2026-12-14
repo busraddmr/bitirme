@@ -36,7 +36,7 @@ def _firma_ozeti(firma, liste):
         "fiyat": median(s["fiyat"] for s in liste), "gun": median(map(teslim_gunu, liste)),
         "plan_gun": median(map(planlanan_gun, liste)),   # gecikme riski modeli kullanır, puana girmez
         "son_fiyat": son["fiyat"], "son_tarih": son["siparis"],
-        "kutu_boylari": sorted({s["adet"] for s in liste}),
+        "kutu_boylari": sorted({s["adet"] for s in liste if s["adet"]}),   # şirket dosyasında yazmayabilir
     }
 
 

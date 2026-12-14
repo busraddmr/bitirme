@@ -189,7 +189,9 @@ def test_siparis_olusturan_adres_yok(web):
     yazan = {(y, m) for y, islem in yollar.items() for m in islem if m != "get"}
     assert yazan == {("/api/stok", "put"), ("/api/stok/{urun_kod}", "delete"), ("/api/oneri", "post"),
                      ("/api/yorumla", "post"), ("/api/stok/dosya", "post"), ("/api/stok/toplu", "put"),
-                     ("/api/karar", "post"), ("/api/ayar", "put")}
+                     ("/api/karar", "post"), ("/api/ayar", "put"), ("/api/veriler/dosya", "post"),
+                     ("/api/veriler/sutunlar", "post"), ("/api/veriler/onizle", "post"),
+                     ("/api/veriler/kaydet", "post"), ("/api/veriler/secim", "put")}
 
 
 def test_baska_site_adiyla_erisim_reddedilir(web):
