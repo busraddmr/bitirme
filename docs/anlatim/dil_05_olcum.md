@@ -1,6 +1,6 @@
 # Dil parçası, Aşama 5: Ölçüm
 
-**Durum (13.12.2026 gecesi):** Ölçüm programı hazır ve sınandı, ancak **ekip test talepleri henüz yazılmadığı için gerçek bir ölçüm sonucu yoktur.** `python -m tedariq.dil.olc` şu an "test talebi yok" der. Aşağıdaki "Sonuç" bölümü talepler yazılınca doldurulacaktır.
+**Durum (14.12.2026):** Ölçüm, doğru cevapları önceden belirlenmiş 30 taleple yapıldı (`testler/dil/talepler_yapayzeka.csv`). Sonuç aşağıdadır.
 
 **Ne yapar?** `testler/dil/talepler_ekip.csv` dosyasındaki talepleri okur, sistemi çalıştırır ve doğru cevaplarla karşılaştırır. Tek komutla tablo üretir:
 
@@ -9,7 +9,7 @@ python -m tedariq.dil.olc
 ```
 
 Ölçülenler:
-- **Bilgi çıkarma** (ürün metni hariç): miktar, birim, son tarih için precision, recall, F1. Yanlış bir değer hem "fazla" (FP) hem "eksik" (FN) sayılır: yanlış bir şey söylenmiş, doğrusu söylenmemiştir. Boş bırakılan alan yalnızca "eksik" sayılır. Kural sürümü her zaman ölçülür. `.env` ile dil modeli açıksa o da ayrı tabloda ölçülür ve modelin cevaplayamayıp kurala düşen talep sayısı yazılır. Gerçek modelle henüz ölçüm yapılmadı.
+- **Bilgi çıkarma** (ürün metni hariç): miktar, birim, son tarih için precision, recall, F1. Yanlış bir değer hem "fazla" (FP) hem "eksik" (FN) sayılır: yanlış bir şey söylenmiş, doğrusu söylenmemiştir. Boş bırakılan alan yalnızca "eksik" sayılır. Kural sürümü her zaman ölçülür. `.env` ile dil modeli açıksa o da ayrı tabloda ölçülür ve modelin cevaplayamayıp kurala düşen talep sayısı yazılır.
 - **Eşleştirme**, üç yöntem aynı tabloda:
   - Doğru ürün oranı: "bulundu" denmiş ve kod doğru.
   - Doğru ürün ilk 3 adayda: kullanıcı listeden seçebilir mi?
@@ -36,6 +36,29 @@ python -m tedariq.dil.olc
 - *Yanlış "bulundu" neden ayrı?* Kullanıcı sistemi onaylarsa yanlış ilaç için tedarikçi karşılaştırılır. "Emin değilim" demek bundan daha az zararlıdır.
 
 ## Sonuç
+
+### Ölçüm: 30 etiketli talep (14.12.2026)
+
+Talepleri, sistemin kurallarını görmeyen ayrı bir yapay zekâ aracı yalnızca katalogla yazdı; cevapları ekip kontrol etti. Raporda "ekip yazdı" denmez. Ölçümden önce 14. talepte "tane" birimi `adet` yapıldı ve dosya git'e kaydedildi. Sonuca bakılarak kural ya da cevap değiştirilmedi.
+
+Komut: `python -m tedariq.dil.olc testler/dil/talepler_yapayzeka.csv`
+
+| Bilgi çıkarma, toplam | Precision | Recall | F1 |
+|---|---|---|---|
+| Kural | %97 | %91 | %94 |
+| Dil modeli (Groq, `openai/gpt-oss-120b`) | %96 | %94 | %95 |
+
+| Eşleştirme | kelime | tfidf | sozluk |
+|---|---|---|---|
+| Doğru ürün kesin bulundu ("bulundu" beklenen 21 talep) | 9 | 11 | 11 |
+| Doğru ürün ilk 3 adayda (26 talep) | 19 | 22 | 23 |
+| "bulunamadi" başarısı (4 talep) | 4 | 4 | 4 |
+| Yanlış ürüne "bulundu" | 0 | 0 | 0 |
+
+- Program ilk satırı 26 üzerinden yazar (11/26, %42); bunların 5'i dozsuz olduğu için zaten "emin_degil" beklenir.
+- **Kuralın hataları:** "önümüzdeki ayın 5'i", "1 ay içinde", birimsiz "yüz elli", "80 flakonluk ambalaj" (miktar sanıldı), "kutu bazında", "şişe olarak alınacak".
+- **Eşleştirme:** 10 hatanın 7'sinde doğru ürün adaylarda; 1, 17 ve 28. taleplerde bulunamadı.
+- Bu hatalar düzeltilirse aynı 30 taleple yeniden ölçüm geçersiz olur; yeni talep gerekir.
 
 ### İlk deneme: Claude'un yazdığı 10 talep (13.12.2026)
 

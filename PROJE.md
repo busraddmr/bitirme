@@ -1,6 +1,6 @@
 # TedarIQ: Proje Rehberi
 
-> Güncelleme: 14.12.2026. Yeni sohbetler buradan başlar.
+> Güncelleme: 15.12.2026. Yeni sohbetler buradan başlar.
 > Esas belge Kasım 2026 tarihli ara rapordur: `Desktop\Demir_Çalışkan (2).pdf`. Rapordan farklı kararlar bölüm 8'dedir. Orada yazmayan bir çelişki çıkarsa rapor geçerlidir ve ekibe sorulur.
 
 ## 1. Proje nedir?
@@ -64,7 +64,7 @@ Ekip onayladı (13.12.2026); danışmana ayrıca sorulmayacak. Temel site bittik
 | **Geçmiş siparişler** | Global Fund, gerçek ve herkese açık | Tedarikçi karşılaştırma, açıklama |
 | **Ürün listesi** | Aynı Global Fund dosyasından çıkarılır | Ürünü bulma |
 | **Stok** | Kullanıcı stok listesine bir kez girer, değiştikçe günceller | İhtiyaç hesabı, düşük stok uyarısı |
-| **Test talepleri** | Ekip 30–50 talep yazar, doğru cevaplarını belirler | Sistemi sınama; ekibin yazdığı raporda belirtilir |
+| **Test talepleri** | Bitirme I: 30 etiketli talep (yapay zekâ aracı yazdı, ekip kontrol etti). Bitirme II: yeni talepleri ekip yazacak | Sistemi sınama |
 
 Sentetik veri ve başka bir veri seti kullanılmaz.
 
@@ -106,32 +106,40 @@ Firmanın ürün kodu varsa ada göre değil koda göre eşleştirilir. Sayılar
 
 **Sınır:** Sistem sağlık alımlarında sınanmış olur; "her şirkette denendi" denmez.
 
-## 4. Ne yapacağız?
+## 4. Neler bitti, neler kaldı?
 
-**Önce temel sistem**
-1. Veriyi temizlemek ve veritabanına koymak
-2. Temel ekran: ilaç seçilir, ihtiyaç yazılır, stok listeden gelir, firmalar sıralanır, nedeni gösterilir
-3. Cümleyle talep girme ve ürünü bulma
-4. Onay ve geçmiş kararlar
-5. Sistemi sınama
-6. Gecikme riski modeli (ML)
+**Bitirme I'de bitenler**
+1. Veri temizleme ve veritabanı
+2. İhtiyaç hesabı, tedarikçi karşılaştırma ve nedeni
+3. Cümleyle talep ve ürünü bulma
+4. Onay, ret ve geçmiş kararlar
+5. Uyarılar: düşük stok, tek firma, artan fiyat, eski sipariş, geç kalma
+6. Gecikme riski modeli
+7. Hazır alım listesi, geçmiş alım analizi, Excel'den stok ve sipariş yükleme
 
-**Sonra kolay ekler.** Zor çıkan ertelenir.
+**Bitirme II'de yapılacaklar (rapordaki iş paketleri, Ocak–Nisan 2027)**
 
-1. **Uyarılar:**
-   - **Düşük stok:** kullanıcı her ürün için en az miktar belirler (örneğin 10 kutu). Stok bu sayıya inince veya altına düşünce sistem uyarır ve "talep oluştur" düğmesi gösterir; kendiliğinden talep veya sipariş açmaz.
-   - Tek üretici var
-   - Son fiyat geçmişe göre yüksek
-2. **Tedarikçi sayfası:** geçmiş fiyat, teslim süresi, zamanında teslim oranı
-3. **Talep takibi:** bekliyor, onaylandı, reddedildi
-4. **Teklif isteme taslağı:** metni hazırlar; kullanıcı kopyalar, sistem göndermez
+| Paket | İş | Önce bitmesi gereken |
+|---|---|---|
+| İP1 | Ekip yeni test talepleri yazar (eksik bilgili ve katalog dışı dahil) | – |
+| İP2 | Puan formülü, "geç" sınırı ve geçici eşikler danışmanla netleşir | – |
+| İP3 | API ve yerel dil modeli karşılaştırılır, biri seçilir | – |
+| İP4 | Dil parçası yeniden ölçülür, hatalar düzeltilir, ilaç sözlüğü kontrol edilir | İP1, İP3 |
+| İP5 | Öneri "yalnızca en ucuz" seçimiyle kıyaslanır | İP2 |
+| İP6 | PostgreSQL'e geçiş, tedarikçi sayfası, talep takibi, teklif isteme taslağı, gerçek şirket dosyasıyla deneme | İP4 |
+| İP7 | Uçtan uca testler, gecikme deneyinin yinelenmesi | İP4–İP6 |
+| İP8 | Final raporu, kullanım belgesi, sunum | İP7 |
 
-**Gelecek planı (bitirmede yapılmayacak)**
-- Fatura işleme
-- Pazarlık desteği
-- İnsan onayıyla sipariş oluşturma
+**En önemli eksik:** Ürün eşleştirme. Kesin bulunması gereken 21 talebin 11'i bulundu. Aynı 30 taleple yeniden ölçülmez.
 
-**Yapılmayacak:** ERP bağlantısı, taranmış belge okuma (OCR).
+**Fikirler (karar verilmedi, raporda yok).** Yapılacaksa önce Ravza'ya ve danışmana sorulur.
+- Firma risk özeti: gecikme, eski sipariş, fiyat artışı ve az kayıt tek kutuda
+- "Şu firma olmazsa?": firma çıkarılıp sıralama yeniden yapılır
+- Genel bakış ekranı
+- Ekranları modüllere ayırma: talep ve ihtiyaç, tedarikçi karşılaştırma, risk ve uyarılar, harcama analizi
+- Sözleşme anlama ya da karbon tahmini; en çok biri. Karbon için gereken ağırlık ve taşıma şekli Global Fund dosyasında yok.
+
+**Bitirmede yapılmayacak:** fatura işleme, pazarlık desteği, insan onayıyla sipariş oluşturma, ERP bağlantısı, taranmış belge okuma (OCR).
 
 ## 5. Sistem nasıl sınanacak?
 
@@ -145,6 +153,8 @@ Firmanın ürün kodu varsa ada göre değil koda göre eşleştirilir. Sayılar
 
 **İlk sınama (13.12.2026, eski kutu bazlı ürünlerle; yeniden yapılacak):** Geçmişte iyi olan firmanın sonraki siparişlerde de iyi çıkma oranı fiyatta %59–72, teslim süresinde %49–63, zamanında teslimde %44–61 (%50 yazı turadır). Geçmiş, geleceği garanti etmez; ekranda da belirtilir.
 
+**Dil ölçümü (14.12.2026, 30 talep):** Bilgi çıkarmada F1 kural %94, dil modeli %95. Ürün eşleştirmede 11/21 kesin bulundu, 23/26 ilk üç adayda, yanlış kesin eşleşme yok. Ayrıntı: `docs/anlatim/dil_05_olcum.md`.
+
 Başarı eşiği önceden uydurulmaz; ilk ölçümlerden sonra danışmanla belirlenir.
 
 ## 6. Teknoloji ve dosyalar
@@ -153,8 +163,10 @@ Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 
 - `docs/ekip/`: `ORTAK.md` (ortak kurallar) ve `GUNLUK_*.md` (günlükler, bekleyen kararlar)
 - `docs/anlatim/`: her bölümün sade anlatımı
-- Biten görev dosyaları ve eski tasarım dosyası 14.12.2026'da silindi; git geçmişinde durur
-- `rapor/`: rapor, kaynaklar ve `NOTLAR.md` (açık işler)
+- `docs/ekran/`: README'deki güncel ekran görüntüleri
+- `rapor/`: teslim raporu, kaynaklar ve `NOTLAR.md` (açık işler)
+- `sunum/`: sunum dosyaları ve Gantt görseli (değişeceği için henüz GitHub'da değil)
+- `Desktop\tedariq-arsiv`: eski raporlar, eski ekran görüntüleri, eski kod
 - `veri/ham/`: indirilen asıl veri, değiştirilmez
 - `Desktop\tedariq`: eski proje; gerektiğinde yalnızca bakılır
 
@@ -168,45 +180,37 @@ Python, Pydantic, SQLite, scikit-learn, Git/GitHub (`busraddmr/bitirme`).
 - Kaynaktaki her sayı doğrulanır; doğrulanamayan açıkça belirtilir.
 - Rakipler övülmez. Fark; açıklanabilirlik, kayda dayalı öneri, "bulamadım" diyebilme ve insan kararıdır.
 
-## 8. Raporda yapılacak değişiklikler
+## 8. Ara rapordan farklar ve onay durumu
 
 | Değişiklik | Durum |
 |---|---|
 | Ana veri olarak USAID yerine Global Fund; USAID "incelendi" diye anlatılır | Danışmana sorulacak |
 | Sağlık satın almasının uygulama alanı olması | Danışmana sorulacak |
 | Sentetik stok yerine stoğu kullanıcının girmesi | Danışmana sorulacak |
-| Düşük stok uyarısının eklenmesi | Ekip önerdi, metin yazılacak |
+| Düşük stok uyarısının eklenmesi | Rapora yazıldı |
 | Girdinin sitede tek cümle olarak yazılması; PDF/Excel talep okumanın şimdilik yapılmaması | Danışmana sorulacak |
 | Ürünün ilaç + doz sayılması, tablet başına fiyatla karşılaştırma | Ekip onayladı, danışmana bilgi verilecek |
-| Gecikme riski modelinin (ML) eklenmesi; riskin nedeni de gösterilir | Ekip onayladı, metin yazılacak |
+| Gecikme riski modelinin (ML) eklenmesi; riskin nedeni de gösterilir | Ekip onayladı, rapora yazıldı |
 | Şirketlere tanıtım yapan açılış sayfası ve demo girişi | Büşra istedi; Ravza onaylayacak, danışmana bilgi verilecek |
 | Excel'den stok yükleme, hazır alım listesi, geçmiş alım analizi | Büşra istedi; Ravza onaylayacak, danışmana bilgi verilecek |
 | Şirketin sipariş geçmişini Excel/CSV ile yüklemesi | Eklendi; Ravza onaylayacak, danışmana bilgi verilecek |
-| Dört kolay ek ve gelecek planı | Ekip onayladı, metin yazılacak |
+| Dört kolay ek ve gelecek planı | Ekip onayladı, rapora yazıldı |
 
 ## 9. Şu anki adım
 
-**Durum (14.12.2026):** İki parça Büşra'nın bilgisayarında birleşti, şirket verisi yükleme eklendi, 382 testin hepsi geçti. Birleşmiş hali GitHub'daki `main` dalındadır. Yeni mavi tasarım ekranlara uygulandı. Ortak kurallar: `docs/ekip/ORTAK.md`.
+**Durum (15.12.2026):** Bitirme I'in kodu bitti, 382 testin hepsi geçiyor. Raporun son düzeltmeleri ve **sunum** kaldı. Sonra Bitirme II başlar.
 
-Büşra'nın tarafında iki ekranlı ilk sürüm:
+- **Site:** `baslat.bat` ile açılır. Altı ekran: Alım listesi, Yeni talep, Stok, Geçmiş alımlar, Kararlar, Veriler. Ana sayfa ve giriş ekranı `tedariq/web/arayuz/site/` içindedir; giriş henüz çalışmıyor.
+- **Cümleyle talep:** Varsayılan olarak kurallarla çalışır; `.env` ile Groq veya Ollama açılır.
+- **Veri yükleme:** Gerçek bir şirket dosyasıyla denenmedi.
+- **Rapor:** `rapor/TedarIQ_Rapor_teslim_v3.docx`. Teslimden önce düzeltilecekler `rapor/NOTLAR.md` başındadır.
+- **Sunum:** `sunum/` klasöründedir.
 
-1. **Stok listesi:** ürün, stok ve en az miktar girilir; azalınca uyarı çıkar.
-2. **Yeni talep:** ilaç listeden seçilir, miktar yazılır; ihtiyaç hesaplanır, firmalar sıralanır, nedeni gösterilir.
+**Teslimden önce**
+- Büşra, Global Fund değişikliğini danışmana sorar ve teslim gününü teyit eder.
+- Rapordaki açık yerler kapatılır, iki kişi raporu baştan sona okur.
 
-Sonradan eklenenler (13.12.2026): hazır alım listesi (ilk açılan ekran), Excel'den stok yükleme, geçmiş alım analizi, gecikme riski ve karar kaydı. Anlatım: `docs/anlatim/06_yeni_ekranlar.md`.
-
-**Veriler ekranı (14.12.2026):** Şirket sipariş geçmişini Excel ya da CSV ile yükler; sütunları eşleştirir, önizler, onaylar. Gerçek bir şirket dosyasıyla denenmedi, yalnızca Global Fund kayıtlarından hazırlanmış deneme dosyasıyla denendi. Anlatım: `docs/anlatim/07_veri_yukleme.md`.
-
-Cümleyle talep yazma (Ravza'nın parçası) siteye eklendi. Varsayılan olarak kurallı yöntemle çalışır; `.env` ile Groq veya Ollama açılabilir (`docs/anlatim/dil_03_dil_modeli.md`). Gerçek modelle küçük bir deneme yapıldı; başarı ölçümü için ekibin 10 talebi bekleniyor (`docs/anlatim/dil_05_olcum.md`). Bekleyen kararlar: `GUNLUK_BUSRA.md`, `GUNLUK_RAVZA.md`. Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
-
-Raporun teslim kopyası `rapor/TedarIQ_Rapor_teslim.docx` dosyasıdır (şekiller eklendi, 14.12.2026). Açık işler: `rapor/NOTLAR.md`.
-
-Ana sayfa ve giriş ekranı `tedariq/web/arayuz/site/` içindedir. Giriş henüz çalışmıyor.
-
-- **Büşra:** Global Fund değişikliğini danışmana sorar, teslim gününü teyit eder.
-- **Ravza:** İlk 10 test talebini doğru cevaplarıyla yazar.
-
-**Sıradaki iş:** Test talepleri ve ölçüm (`docs/anlatim/dil_05_olcum.md`), sonra raporun son kontrolü.
+**Bitirme II'nin ilk işi:** İP1, ekibin yeni test taleplerini yazması.
 
 **Verilen kararlar (Büşra, 13.12.2026)**
 - Karşılaştırmada son 3 yılın siparişleri ve bu dönemin ortanca fiyatı kullanılır. Yeterli sipariş yoksa bütün kayıtlar uyarıyla kullanılır. 3 yılla 57, 2 yılla 43 ürün karşılaştırılabiliyor; bütün kayıtlarla 104.
@@ -215,6 +219,7 @@ Ana sayfa ve giriş ekranı `tedariq/web/arayuz/site/` içindedir. Giriş henüz
 - Gecikme riski için lojistik regresyon kullanılır.
 
 **Karar bekleyenler**
-- `Urun.birim` değerlerine `adet` eklendi; Ravza onaylayacak.
-- Puan formülü ne olacak? Tasarım dosyasındaki formül geçicidir.
+- Ravza: bölüm 8'deki eklemeler; `Urun.birim` değerlerine eklenen `adet`; `tedariq/dil/` içindeki üç değişiklik (`GUNLUK_BUSRA.md`).
+- Puan formülü ve "puanlar yakın" sınırı (5 puan) geçicidir.
 - Planlanan tarihten kaç gün sonrası "geç" sayılacak?
+- Geçmiş alım kuralları (180 gün, %10, 3 kat) geçicidir.

@@ -20,7 +20,7 @@ Groq seçilince yazılan cümle Groq'a gider; gerçek şirket verisiyle kullanı
 
 **Tarih:** Son tarihi önce sabit kural hesaplar; kural tarih bulamazsa modelin tarihi kullanılır. Model gün adlarında ("haftaya cuma") yanlış gün verdi.
 
-**Önemli sınır:** Gerçek modelle yalnızca küçük bir deneme yapıldı (`dil_05_olcum.md`); başarı ölçümü yapılmadı. Testler modelin yerini tutan sahte cevaplarla yapıldı; bunlar bağlantı ve denetim kodunu sınar, **dil modelinin başarısını ölçmez.**
+**Önemli sınır:** Gerçek modelle ölçüm 30 taleple yapıldı (F1 %95, `dil_05_olcum.md`); küçük bir settir. Otomatik testler modelin yerini tutan sahte cevaplarla yapıldı; bunlar bağlantı ve denetim kodunu sınar, **dil modelinin başarısını ölçmez.**
 
 **Hoca ne sorabilir?**
 - *Model uydurursa?* Talimat tahmin etmeyi yasaklar; yine de cevap yapı olarak denetlenir ve kullanıcı "Doğru anladım mı?" ekranında onaylar. Model içerik olarak yanlış ama biçim olarak doğru bir cevap verirse bunu ancak kullanıcı onayı yakalar; bu, ölçümde ayrıca görülecektir.

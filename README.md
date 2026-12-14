@@ -4,7 +4,7 @@ Satın alma yapan kişiye karar desteği veren web uygulaması. Ne kadar alınma
 
 İstanbul Sabahattin Zaim Üniversitesi, Bilgisayar Mühendisliği bitirme projesi.
 
-![Öneri ekranı](docs/ekran/talep_oneri_1440.png)
+![Öneri ekranı](docs/ekran/talep_oneri.png)
 
 ## Kurulum (Windows, Python 3.12)
 

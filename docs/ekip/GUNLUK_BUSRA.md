@@ -82,3 +82,10 @@
 - **KARAR GEREKİYOR (Ravza):** `tedariq/dil/` içinde üç değişiklik: ilaç dışı katalogda çökme düzeltildi; yüklenen veride yalnızca ürün kodu kesin sayılıyor; dil modeli açıkken tarihi önce kural hesaplıyor.
 - **EKSİK:** Ekibin yazacağı 10 talep (`testler/dil/talepler_ekip.csv`). Bu dosya olmadan dil parçasının başarısı ölçülemez.
 - **KARAR GEREKİYOR:** Gerçekleşen teslim tarihi zorunlu tutuldu; `SITE_TASARIM.md` yoksa yalnız fiyatla kıyaslanabileceğini yazıyordu.
+
+## Bitirme I kapanışı (15.12.2026)
+- Test: 382 geçti.
+- Dil parçası 30 taleple ölçüldü; yukarıdaki "EKSİK: 10 talep" notu Bitirme I için kapandı. Yeni talepler İP1'de yazılacak.
+- Rapor v3 oldu: 2. bölüm Ravza'nın metni, kaynakça bağlantılı. Eski raporlar `Desktop\tedariq-arsiv\rapor_eski_2026-12-14` içinde.
+- Sunum dosyaları `sunum/` klasörüne taşındı. Eski yeşil tasarımın ekran görüntüleri arşive kaldırıldı, yenileri kondu.
+- Açık kararlar `PROJE.md` bölüm 9'da toplandı.

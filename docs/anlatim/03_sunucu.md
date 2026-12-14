@@ -17,8 +17,11 @@
 | `GET /api/kararlar`, `/api/kararlar/{no}` | Verilen kararlar ve o günkü karşılaştırma |
 | `GET /api/gecmis-analizi` | Daha ucuz firma kayıtlıyken verilen siparişler |
 | `GET, PUT /api/ayar` | Teslim ülkesi |
+| `GET /api/veriler`, `PUT /api/veriler/secim` | Yüklü veriler ve hangisinin açık olduğu |
+| `GET /api/veriler/sablon` | Boş sipariş şablonu |
+| `POST /api/veriler/dosya`, `/sutunlar`, `/onizle`, `/kaydet` | Şirket verisini yükleme adımları |
 
-**Dosyalar:** `sunucu.py` adresler, `istekler.py` gelen bilginin tanımı, `oneri.py` öneri cevabının hazırlanması, `stok.py` stok ve Excel, `alim.py` alım listesi, kararlar ve geçmiş analizi, `risk.py` gecikme riski.
+**Dosyalar:** `sunucu.py` adresler, `istekler.py` gelen bilginin tanımı, `oneri.py` öneri cevabının hazırlanması, `stok.py` stok ve Excel, `alim.py` alım listesi, kararlar ve geçmiş analizi, `risk.py` gecikme riski, `veriler.py` şirket verisi yükleme.
 
 **Küçük örnek:** Miktar yazılmadan öneri istenirse cevap `Ne kadar gerekiyor?` olur ve hiçbir firma önerilmez. Kutudaki adet bilinmiyorsa `Kutuda kaç tablet var?` diye sorulur.
 

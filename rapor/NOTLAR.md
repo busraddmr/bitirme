@@ -2,8 +2,16 @@
 
 Rapor 14.12.2026'da koda bakılarak yeniden yazıldı ve Word'e geçirildi. Aynı gün son koda göre güncellendi: 3. bölüm kısaltıldı, formüller ve algoritma kutuları çıkarıldı; veri yükleme, ana sayfa ve giriş ekranı eklendi. LaTeX hali `Desktop\tedariq-arsiv\2026-12-14_temizlik\rapor_latex` içindedir.
 
+## Teslimden önce düzeltilecekler (15.12.2026)
+1. **2.9'un son cümlesi:** "Bilgi çıkarma ve eşleştirmenin başarısı henüz ölçülmemiştir." 4.7.3'teki ölçümle çelişiyor.
+2. **Tablo 2.2, TedarIQ satırı:** "Sınır" hücresi boş. Öneri: "Dil ölçümü 30 taleple sınırlı; yalnızca sağlık ürünleri".
+3. **Ticari sistemler (2.9 ve Tablo 2.3):** Önerilerin dayandığı kayıtları göstermedikleri yazıyor. Coupa, önerilerini kanıtıyla gösterdiğini söylüyor; cümle yumuşatılmalı.
+4. **Tarih:** Test ve gecikme deneyi için 10.12.2026 yazıyor, ama veri 12.12.2026'da indirildi. Son test kaydı 14.12.2026.
+5. **Test talepleri:** Raporda 30 talebi yapay zekâ aracının yazdığı belirtilmiyor, geniş sunumun 19. slaydında ise yazıyor; ikisi aynı olmalı. Okulun yapay zekâ kuralına göre karar verilmeli.
+
 ## Dosyalar
-- `TedarIQ_Rapor_teslim.docx` ve `.pdf`: teslim kopyası. Şekil 4.3–4.7 yeni tasarımla yenilendi, 4.8–4.12 eklendi; 53 sayfa. Düzeltmeler bu dosyada yapılır.
+- **`TedarIQ_Rapor_teslim_v3.docx`: güncel hali.** 2. bölüm Ravza'nın metnidir, kaynakça bağlantılıdır. Düzeltmeler bu dosyada yapılır.
+- Eski sürümler: `Desktop\tedariq-arsiv\rapor_eski_2026-12-14`.
 - `test_ciktisi.txt`: son test çıktısı (382 test geçti).
 - `kaynaklar.csv`: 34 kaynağın künyesi, nereden doğrulandığı ve **ne kadarının okunduğu**.
 
@@ -14,24 +22,22 @@ Rapor 14.12.2026'da koda bakılarak yeniden yazıldı ve Word'e geçirildi. Ayn�
 4. **Yapay zekâ aracı kullanımı:** Okulun kuralı bilinmiyor. 4. bölümün başında genel bir cümle var, kurala göre düzenlenmeli.
 5. **Sonuç bölümü:** Şablonda yok. Yorumlar 4.14 "Sonuçların Değerlendirilmesi" alt başlığında. Danışmana sorulmalı.
 6. **Gantt:** Bitirme II tarihleri akademik takvime göre kesinleşmeli. İş paketleri raporda İP1–İP8 diye numaralandı.
-7. **Dil modeli:** Bağlandığı ve 20 cümlelik denemesi rapora yazıldı (Groq / Ollama, varsayılan kapalı; başarı ölçümü değil). Ravza onaylamalı.
+7. **Dil modeli:** Bağlandığı (Groq / Ollama, varsayılan kapalı) ve 30 taleplik ölçümü rapora yazıldı. Ravza onaylamalı.
 8. **Formül:** Ekibin isteğiyle raporda formül yok. Şablondaki "Semboller Listesi" tablolarda geçen işaretlerle dolduruldu; danışman isterse çıkarılabilir.
 9. **Dosya yükleme:** Gerçek bir şirket dosyasıyla denenmedi; raporda böyle yazıyor.
 10. **İlaç sözlüğü:** 52 satırın tamamı yapay zekâ önerisidir ve kontrol edilmedi; raporda böyle yazıyor.
 
 ## Teslimden önce
-- Word'de Ctrl+A, F9 yapılır (içindekiler sorarsa "yalnızca sayfa numaraları"). PDF Word'den yeniden kaydedilir; eldeki PDF LibreOffice ile üretildi.
-- Şekil 4.7 (veri yükleme) okunmayacak kadar küçük, ikiye bölünmeli. 24–33. sayfalardaki boşluklar azaltılmalı.
+- Word'de Ctrl+A, F9 yapılır (içindekiler sorarsa "yalnızca sayfa numaraları"). Sonra PDF Word'den kaydedilir; v3'ün PDF'i henüz yok.
 - Metindeki "Şekil 4.3" gibi göndermeler düz yazıdır; şekil eklenirse elle düzeltilir.
-- Kaynaklar teslim kopyası hazırlanırken dış siteden yeniden doğrulanmadı.
+- 34 kaynağın bağlantısı 14.12.2026'da kontrol edildi. 24'ü açıldı, 9'unun sitesi otomatik erişimi engelledi ama DOI kaydı doğru. Coupa [32] tarayıcıdan bakılmalı.
 
 ## Doğruluk notları
 - **Rapordaki her sayı bir çıktıdan alındı.** Dil sayıları `docs/anlatim/dil_05_olcum.md` ve 13.12.2026 test çıktısından; veri, karar, ML ve geçmiş alım sayıları Büşra'nın `docs/anlatim/01, 02, 05_ml_sonuc, 06_*` dosyalarından ve PROJE.md'den.
 - **Yeniden çalıştırılanlar (14.12.2026, ham verinin olduğu bilgisayar):** testler (382 geçti), eşik ölçümü, RHZE puanları, geçmiş alım analizi. **Gecikme deneyi ve site modeli deneyi de yeniden çalıştırıldı;** iki sonuç dosyası eskisiyle birebir aynı çıktı.
-- **H1 ve H3 ölçülmedi.** Ekip test talepleri yok. Claude'un yazdığı iki 10'luk set raporda "yapay zekâ aracı yardımıyla hazırlanan deneme, başarı ölçümü değildir" diye anlatıldı; "ekip hazırladı" denmedi.
+- **H1 ve H3 30 taleple ölçüldü (14.12.2026).** Talepleri kuralları görmeyen bir yapay zekâ aracı yazdı, iki ekip üyesi kontrol etti. Ekibin isteğiyle raporda talepleri kimin yazdığı belirtilmedi; "ekip yazdı" da denmedi. Ayrıntı: `docs/anlatim/dil_05_olcum.md`.
 - **H5 ön analizi** (%59–72 vb.) eski, kutu bazlı ürünlerle yapılmıştı; raporda böyle belirtildi.
 - **Kaynaklar:** Künyeler Crossref/DataCite'tan doğrulandı. 7 klasik kaynağın (Dickson, Weber, Salton, Chai, Strötgen, Ni, Privett) özetine açık kaynaktan ulaşılamadı. Bunlar metinde yalnızca konu düzeyinde, sonuç sayısı verilmeden anıldı. Okul kütüphanesinden tam metne bakılırsa anlatım zenginleştirilebilir.
-- Coupa sayfası otomatik kontrolde açılmadı (bot koruması); tarayıcıdan bakılmalı.
 - Baton Rouge için "teslim tarihi yok" bilgisi ara rapordaki risk tablosuna dayanıyor; doğrulanmalı.
 - USAID ve Baton Rouge'un neden kullanılmadığı, PROJE.md'deki bilgiye göre yazıldı: farklı kurumlara ait oldukları için tek şirket verisi gibi birleştirilemiyorlar; Global Fund tüm alanları tek dosyada veriyor. Başka bir nedeniniz varsa ekleyin.
 
@@ -41,7 +47,7 @@ Rapor 14.12.2026'da koda bakılarak yeniden yazıldı ve Word'e geçirildi. Ayn�
 - [x] En az 20 akademik çalışma var (25); atıf ve kaynakça birebir eşleşiyor
 - [x] PROJE.md bölüm 8'deki değişiklikler metne işlendi (onay durumu yukarıda)
 - [x] Açıklama modülünü kimin yaptığı görev dağılımıyla uyuşuyor (onay bekliyor)
-- [x] Test talepleri ekip tarafından yazılmadı; raporda bu açıkça yazıldı
+- [ ] Test taleplerini kimin yazdığı raporda belirtilmedi (yukarıda 5. madde)
 - [x] "Her şirkette denendi" gibi kanıtsız ifade yok
 - [ ] Yapay zekâ aracı kullanımı okulun kuralına göre belirtildi
 - [ ] İki ekip üyesi raporu baştan sona okudu

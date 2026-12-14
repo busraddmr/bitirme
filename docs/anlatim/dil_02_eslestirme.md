@@ -26,7 +26,7 @@ Dosyalar: `normallestir.py` (küçük harf, Türkçe harfleri ASCII'ye katlama, 
 | izoniazid 250 mg | bulunamadi: "mevcut dozlar: 100mg, 300mg" |
 | nitril eldiven | bulunamadi |
 
-Geliştirme örneklerinde (a) "klorokin" ve "kinin"i bulamıyor, (c) buluyor. Bu bir ölçüm değildir; ölçüm Aşama 5'te ekip talepleriyle yapılır.
+Geliştirme örneklerinde (a) "klorokin" ve "kinin"i bulamıyor, (c) buluyor. Bu bir ölçüm değildir; ölçüm sonuçları `dil_05_olcum.md` içindedir.
 
 **Hoca ne sorabilir?**
 - *Sözlüğü kim yazdı?* Satırları Claude önerdi; `kontrol_edildi` sütunu boştur, ekip güvenilir kaynaktan kontrol eder. Halk arasındaki ad ("dörtlü verem ilacı") ayrıca işaretlidir.
