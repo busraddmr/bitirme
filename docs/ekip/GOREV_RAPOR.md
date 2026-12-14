@@ -18,7 +18,7 @@
 
 - **Şablon:** Okulun "Güz Dönemi Final Raporu" şablonu (`Güz_Dönemi_Final_Raporu.pdf`). Kapakta "Bitirme Çalışması I Final Raporu, 2026" yazar.
 - **Biçim:** Word (14.12.2026'da LaTeX'ten geçildi). Kaynaklar metinde `[1]` biçiminde gösterilir, künyeleri `rapor/kaynaklar.csv` içindedir.
-- **Çıktı:** `rapor/TedarIQ_Rapor.docx` ve aynı metnin PDF'i.
+- **Çıktı:** `rapor/TedarIQ_Rapor.docx`. PDF istenmiyor (14.12.2026).
 - **İçerik temeli:** `Desktop\Demir_Çalışkan (2).pdf` (ara rapor). Geçerli metinler yeni bölümlere taşınır; asıl dosya değiştirilmez.
 - Yapılmış işler geçmiş zamanla ("geliştirilmiştir"), yapılmamış işler gelecek zamanla yazılır. Yapılmamış iş yapılmış gibi yazılmaz.
 - `bitirme-raporu-satin-alma` yeteneğinin yazım kuralları kullanılır. Çelişki olursa `PROJE.md` geçerlidir: emniyet stoğu formülde yoktur, veri Global Fund'dır, stok kullanıcıdan gelir.
@@ -32,7 +32,7 @@ Kapak, içindekiler, tablolar listesi, şekiller listesi, semboller listesi, kı
 | **ÖZET** | Problem, amaç, sistem, yöntem, ölçülmüş sonuçlar, katkı, anahtar kelimeler. Kaynak, tablo ve şekil konmaz. En son yazılır. |
 | **1. GİRİŞ** | Problem tanımı, amaç ve hedefler (H1–H7), kapsam, önem ve katkı, raporun organizasyonu. Standart, kısıt, etik, veri gizliliği ve çevre konularına kısaca değinilir. |
 | **2. LİTERATÜR VE SAHA ARAŞTIRMASI** | Bölüm 4'teki akademik çalışmalar; Procure AI, Didero, Coupa; karşılaştırma tablosu; boşluk ve projenin farkı. Saha araştırması: mevcut sistemlerin ve açık veri setlerinin incelenmesi. |
-| **3.1 Kullanılan Teknolojiler ve Metotlar** | Araçlar ve seçilme nedenleri, Global Fund verisi, temizleme, ürün tanımı, ihtiyaç ve puan formülleri (değişkenleriyle), eşleştirme yöntemleri, gecikme modeli, ölçütler; USAID ve Baton Rouge'un neden kullanılmadığı |
+| **3.1 Kullanılan Teknolojiler ve Metotlar** | Araçlar ve seçilme nedenleri, Global Fund verisi, temizleme, ürün tanımı, genel adımlar, eşleştirme yöntemleri, gecikme modeli, ölçütler; her yöntemin neden seçildiği. **Formül yazılmaz, bölüm kısa tutulur** (14.12.2026 kararı). USAID ve Baton Rouge'un neden kullanılmadığı 2. bölümdedir |
 | **3.2 Güvenilirlik, Kararlılık, Hata Toleransı ve Veri Bütünlüğü** | Aynı girdide aynı sonuç, Pydantic kontrolü, dil modeli çalışmazsa kurallı yedek, SHA-256, adet sütunu kontrolü, testler |
 | **4. GERÇEKLEŞTİRİLEN ÇALIŞMALAR VE ANA TASARIM DENEYİMİ** | Gereksinimler (FG, FOG), mimari ve akış şeması, veritabanı, modüller, ekran görüntüleri, birleştirme, test sonuçları (H1–H7, basit yöntemlerle kıyas, hata örnekleri), gecikme deneyi, değerlendirilen alternatifler, karşılaşılan sorunlar, standartlar, gerçekçi kısıtlar, öğrenilenler, görev dağılımı |
 | **5. GELECEK ÇALIŞMALAR** | Kalan işler, hangi hedefe katkı verdiği, sırası ve bağımlılığı, Ocak–Nisan 2027 **Gantt şeması**. Proje sonrası fikirler (karbon, fatura, pazarlık) ayrı tutulur. |

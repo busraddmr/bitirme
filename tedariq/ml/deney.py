@@ -94,4 +94,4 @@ def calistir():
 if __name__ == "__main__":
     metin = calistir()
     SONUC.write_text(metin, encoding="utf-8", newline="\n")
-    print(metin)
+    print(f"Yazıldı: {SONUC.name}".encode("ascii", "replace").decode())

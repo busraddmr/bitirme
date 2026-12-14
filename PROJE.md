@@ -198,7 +198,9 @@ Sonradan eklenenler (13.12.2026): hazır alım listesi (ilk açılan ekran), Exc
 
 Cümleyle talep yazma (Ravza'nın parçası) siteye eklendi. Varsayılan olarak kurallı yöntemle çalışır; `.env` ile Groq veya Ollama açılabilir (`docs/anlatim/dil_03_dil_modeli.md`). Gerçek modelle küçük bir deneme yapıldı; başarı ölçümü için ekibin 10 talebi bekleniyor (`docs/anlatim/dil_05_olcum.md`). Bekleyen kararlar: `GUNLUK_BUSRA.md`, `GUNLUK_RAVZA.md`. Site `baslat.bat` ile açılır. Eski, kutu bazlı halleri `Desktop\tedariq-arsiv\kutu_bazli` içindedir.
 
-Rapor Word olarak `rapor/` klasöründedir (`GOREV_RAPOR.md`). Açık işler: `rapor/NOTLAR.md`.
+Rapor Word olarak `rapor/` klasöründedir (`GOREV_RAPOR.md`); 14.12.2026'da son koda göre güncellendi. Açık işler: `rapor/NOTLAR.md`, eklenecek şekiller: `rapor/SEKIL_LISTESI.md`.
+
+Ana sayfa ve giriş ekranı `tedariq/web/arayuz/site/` içindedir. Giriş henüz çalışmıyor.
 
 - **Büşra:** Global Fund değişikliğini danışmana sorar, teslim gününü teyit eder.
 - **Ravza:** İlk 10 test talebini doğru cevaplarıyla yazar.
